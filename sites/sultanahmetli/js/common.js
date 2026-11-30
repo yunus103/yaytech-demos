@@ -33,7 +33,7 @@
     const setOpen = (open) => {
       document.body.classList.toggle("nav-open", open);
       toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", open ? "Menüyü kapat" : "Menüyü aç");
+      toggle.setAttribute("aria-label", open ? "Menüyü kapatın" : "Menüyü açın");
       if (open) header?.classList.remove("is-hidden");
     };
     toggle.addEventListener("click", () => setOpen(!document.body.classList.contains("nav-open")));

@@ -5,13 +5,15 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Menü | Sultanahmetli Başakşehir</title>
-  <meta name="description" content="Sultanahmetli menüsü: serpme kahvaltı, ocakbaşı, taş fırın, dünya mutfağı, tatlılar ve içecekler. Fotoğraflı menü.">
-  <meta name="theme-color" content="#110d09">
+  <meta name="description" content="Sultanahmetli menüsü: serpme kahvaltı, ocakbaşı, taş fırın, dünya mutfağı, tatlılar ve içecekler.">
+  <meta name="theme-color" content="#0b0806">
   <link rel="icon" href="img/emblem/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/boska-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/menu.css">
+  <link rel="preload" href="img/table/walnut-dark.webp" as="image">
+  <link rel="stylesheet" href="css/base.css?v=13">
+  <link rel="stylesheet" href="css/menu.css?v=17">
+  <script>if (new URLSearchParams(location.search).get("tema") === "gunduz") document.documentElement.dataset.theme = "day";</script>
 </head>
 <body class="page-menu">
 
@@ -22,6 +24,7 @@
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
     <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4.5 19.5l1.1-3.9A8 8 0 1 1 8.6 18.6l-4.1.9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.2 8.6c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.4.5c-.1.1-.1.3 0 .5a5.4 5.4 0 0 0 2.4 2.2c.2.1.4 0 .5-.1l.5-.6c.2-.2.4-.2.6-.1l1.5.7c.2.1.3.3.3.5 0 .9-.7 1.7-1.7 1.7-2.8 0-6.1-3-6.1-5.6 0-.6.1-1.2.1-1.7Z" fill="currentColor"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5.5 18.5C5 10.5 10 5.5 19 5c.4 8.6-4.6 13.6-13.5 13.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5.5 18.5 14 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
     <symbol id="seal-ring" viewBox="0 0 200 200">
       <circle cx="100" cy="100" r="97" fill="none" stroke="currentColor" stroke-width="2.2"/>
@@ -37,9 +40,9 @@
   </defs>
 </svg>
 
-<a class="sr-only" href="#menu-body">Menüye geç</a>
+<a class="sr-only" href="#menu-body">Menüye geçin</a>
 
-<header class="site-header is-solid" data-header>
+<header class="site-header" data-header>
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="Sultanahmetli ana sayfa">
       <span class="seal" aria-hidden="true"><svg><use href="#seal-ring"/></svg><span class="eagle"></span></span>
@@ -52,8 +55,10 @@
       <a href="index.html#ziyaret">Ziyaret</a>
     </nav>
     <div class="header-actions">
-      <a class="btn btn-ghost" href="tel:+902124859495"><svg><use href="#i-phone"/></svg><span class="hide-sm">0212 485 94 95</span><span class="show-sm" data-i18n="call">Ara</span></a>
-      <button class="menu-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false" data-nav-toggle><span></span></button>
+      <a class="btn btn-ghost m-call" href="tel:+902124859495" aria-label="Arayın: 0212 485 94 95"><svg><use href="#i-phone"/></svg><span class="m-show-md">0212 485 94 95</span></a>
+      <a class="btn btn-ghost m-home-pill" href="index.html">Ana sayfa</a>
+      <a class="btn btn-gold m-show-lg" href="index.html#rezervasyon">Masa ayırtın</a>
+      <button class="menu-toggle" type="button" aria-label="Menüyü açın" aria-expanded="false" data-nav-toggle><span></span></button>
     </div>
   </div>
 </header>
@@ -63,6 +68,7 @@
     <li><a href="index.html">Ana sayfa</a></li>
     <li><a href="index.html#serpme">Kahvaltı</a></li>
     <li><a href="index.html#keyif">Keyif</a></li>
+    <li><a href="index.html#rezervasyon">Masa ayırtın</a></li>
     <li><a href="index.html#ziyaret">Ziyaret</a></li>
   </ul>
   <div class="mn-foot">
@@ -71,21 +77,20 @@
   </div>
 </div>
 
-<main>
+<main class="m-table">
+  <!-- Same fixed lamp as the homepage: the pages brighten as they pass under it -->
+  <div class="m-lamp" aria-hidden="true"></div>
+
   <section class="m-hero">
-    <div class="wrap m-hero-grid">
-      <div class="m-hero-copy">
-        <h1 class="display" data-i18n="title">Menü</h1>
-        <p data-i18n="lede">Sabah kahvaltısından gece kahvesine kadar, mutfağımızdan çıkan her şey. Bir tabağa dokunun, yakından görün.</p>
-        <div class="lang" role="group" aria-label="Dil, Language, اللغة">
-          <button type="button" data-lang="tr" aria-pressed="true">Türkçe</button>
-          <button type="button" data-lang="en" aria-pressed="false" lang="en">English</button>
-          <button type="button" data-lang="ar" aria-pressed="false" lang="ar">العربية</button>
-        </div>
+    <img class="m-hero-cup cast" src="img/gen/coffee.webp" alt="" width="564" height="538" aria-hidden="true">
+    <div class="wrap m-hero-copy">
+      <h1 class="display m-inlay" data-i18n="title">Menü</h1>
+      <div class="lang" role="group" aria-label="Dil, Language, اللغة">
+        <button type="button" data-lang="tr" aria-pressed="true" aria-label="Türkçe">TR</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en" aria-label="English">EN</button>
+        <button type="button" data-lang="ar" aria-pressed="false" lang="ar" aria-label="العربية">عربي</button>
       </div>
-      <figure class="m-hero-arch" aria-hidden="true">
-        <img src="img/menu/serpme.webp" alt="" width="1400" height="933" onerror="this.src='img/photo/davet-masa.webp'">
-      </figure>
+      <p class="m-lede" data-i18n="lede">Bir tabağa dokunarak yakından görebilirsiniz.</p>
     </div>
   </section>
 
@@ -93,37 +98,38 @@
     <div class="m-bar-inner">
       <nav class="m-cats" aria-label="Menü bölümleri" data-cats></nav>
       <div class="m-search" data-search>
-        <button class="m-search-btn" type="button" aria-label="Menüde ara" data-i18n-label="searchLabel" data-search-open><svg><use href="#i-search"/></svg></button>
-        <label class="sr-only" for="q" data-i18n="searchLabel">Menüde ara</label>
-        <input id="q" type="search" placeholder="Menüde ara: künefe, pide, latte" data-i18n-ph="search" autocomplete="off" enterkeyhint="search" data-search-input>
-        <button class="m-search-close" type="button" aria-label="Aramayı kapat" data-search-close><svg><use href="#i-close"/></svg></button>
+        <button class="m-search-btn" type="button" aria-label="Menüde arayın" data-i18n-label="searchLabel" data-search-open><svg><use href="#i-search"/></svg></button>
+        <label class="sr-only" for="q" data-i18n="searchLabel">Menüde arayın</label>
+        <input id="q" type="search" placeholder="Menüde arayın" data-i18n-ph="search" autocomplete="off" enterkeyhint="search" data-search-input>
+        <button class="m-search-close" type="button" aria-label="Aramayı kapatın" data-i18n-label="close" data-search-close><svg><use href="#i-close"/></svg></button>
       </div>
     </div>
   </div>
 
   <div class="m-body" id="menu-body">
-    <div class="wrap" data-menu>
+    <div class="m-book" data-menu>
       <noscript><p class="m-empty">Menüyü görüntülemek için JavaScript gerekli. Bize 0212 485 94 95 numarasından ulaşabilirsiniz.</p></noscript>
     </div>
-    <p class="wrap m-empty" data-empty data-i18n="empty" hidden>Aradığınızı bulamadık. Garsonumuza sorun, belki mutfakta vardır.</p>
-    <div class="wrap m-foot-note">
-      <p data-i18n="foot">Fiyatlara KDV dahildir. Alerjiniz varsa lütfen sipariş öncesinde bize bildirin.</p>
+    <div class="m-empty" data-empty hidden>
+      <p data-i18n="empty">Aradığınızı bulamadık. Garsonumuza sorun, belki mutfakta vardır.</p>
+      <button class="btn m-clear" type="button" data-search-clear data-i18n="clear">Aramayı temizleyin</button>
+    </div>
+    <div class="m-foot-note">
+      <p><svg class="m-leaf" aria-hidden="true"><use href="#i-leaf"/></svg><span data-i18n="legend">Yaprak işaretli tabaklar vejetaryendir.</span></p>
+      <p data-i18n="foot">Alerjiniz varsa lütfen sipariş vermeden önce bize söyleyin.</p>
     </div>
   </div>
+  <div class="m-table-edge" aria-hidden="true"></div>
 </main>
 
 <dialog class="m-sheet" data-sheet aria-labelledby="sheet-title">
   <div class="m-sheet-inner">
-    <button class="m-sheet-close" type="button" aria-label="Kapat" data-i18n-label="close" data-sheet-close><svg><use href="#i-close"/></svg></button>
-    <figure class="m-sheet-media" data-sheet-media></figure>
+    <button class="m-sheet-close" type="button" aria-label="Kapatın" data-i18n-label="close" data-sheet-close><svg><use href="#i-close"/></svg></button>
+    <figure class="m-sheet-stage" data-sheet-stage></figure>
     <div class="m-sheet-body">
-      <p class="m-sheet-cat" data-sheet-cat></p>
       <h2 class="display" id="sheet-title" data-sheet-title></h2>
       <p class="m-sheet-desc" data-sheet-desc></p>
-      <div class="m-sheet-meta">
-        <span class="m-sheet-price" data-sheet-price></span>
-        <span class="m-tags" data-sheet-tags></span>
-      </div>
+      <p class="m-sheet-meta" data-sheet-meta></p>
     </div>
   </div>
 </dialog>
@@ -146,15 +152,15 @@
 </footer>
 
 <nav class="dock" data-dock aria-label="Hızlı erişim">
-  <a href="tel:+902124859495"><svg><use href="#i-phone"/></svg><span data-i18n="call">Ara</span></a>
+  <a href="tel:+902124859495"><svg><use href="#i-phone"/></svg><span data-i18n="call">Arayın</span></a>
   <a href="https://www.google.com/maps/dir/?api=1&destination=Sultanahmetli+Cafe+Restaurant+Ortaçgil+Sk+No+2+Başakşehir+İstanbul" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg><span data-i18n="directions">Yol tarifi</span></a>
-  <a class="primary" href="https://wa.me/905330523853?text=Merhaba%2C%20paket%20sipari%C5%9F%20vermek%20istiyorum." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i18n="order">Sipariş ver</span></a>
+  <a class="primary" href="https://wa.me/905330523853?text=Merhaba%2C%20paket%20sipari%C5%9F%20vermek%20istiyorum." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i18n="order">Sipariş verin</span></a>
 </nav>
 
-<script src="js/common.js" defer></script>
-<script src="js/menu-data.js" defer></script>
-<script src="js/menu-i18n.js" defer></script>
-<script src="js/menu.js" defer></script>
+<script src="js/common.js?v=13" defer></script>
+<script src="js/menu-data.js?v=3" defer></script>
+<script src="js/menu-i18n.js?v=4" defer></script>
+<script src="js/menu.js?v=8" defer></script>
 <script src="/_shared/preview-badge.js" defer></script>
 <script src="/_shared/preview.js" defer></script>
 </body>

@@ -102,6 +102,7 @@
    1. Arrival
    ============================================================ */
 .arrive {
+  min-height: 100vh;
   min-height: 100svh;
   display: flex; align-items: flex-end;
   padding: calc(var(--header-h) + 78vw) 0 64px;
@@ -113,23 +114,17 @@
   aspect-ratio: 1;
   -webkit-mask: radial-gradient(closest-side at 46% 47%, #000 52%, rgba(0,0,0,.6) 70%, transparent 100%);
   mask: radial-gradient(closest-side at 46% 47%, #000 52%, rgba(0,0,0,.6) 70%, transparent 100%);
-  animation: pour-in 1.2s var(--ease-out) both;
 }
 .pour-video { width: 100%; height: 100%; object-fit: cover; filter: brightness(.86) contrast(1.06) saturate(.92); }
-@keyframes pour-in { from { opacity: 0; scale: 1.04; } to { opacity: 1; scale: 1; } }
 
 .arrive-copy { position: relative; z-index: 4; }
 .arrive-title { font-size: clamp(4.4rem, 22vw, 11.5rem); line-height: .9; }
 .arrive-title .line { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
-.arrive-title .line > span { display: inline-block; animation: rise .95s var(--ease-out) both; }
-.arrive-title .line:nth-child(2) > span { animation-delay: .1s; }
-@keyframes rise { from { translate: 0 105%; } to { translate: 0 0; } }
+.arrive-title .line > span { display: inline-block; }
 .arrive-lede { margin-top: 22px; max-width: 32ch; font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.6; color: rgba(236,226,205,.84); text-shadow: 0 1px 12px rgba(0,0,0,.7); }
 .arrive-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .arrive-cta .btn-ghost { background: rgba(10,8,6,.4); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .arrive .status { margin-top: 22px; }
-.arrive-copy > :not(h1) { animation: fade-up .9s var(--ease-out) .2s both; }
-@keyframes fade-up { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
 
 @media (min-width: 720px) and (max-width: 959px) {
   .arrive { padding-top: calc(var(--header-h) + 54vw); }
@@ -188,6 +183,9 @@
 .serpme-foot p { max-width: 40ch; }
 .serpme-foot .link-arrow { color: var(--gold-bright); }
 
+@media (min-width: 720px) and (max-width: 959px) {
+  .spread { width: min(100%, 700px); margin-top: 48px; }
+}
 @media (min-width: 960px) {
   .serpme { padding: 160px 0 70px; }
   .spread { width: min(100%, 1500px); aspect-ratio: 2.25 / 1; margin-top: 30px; }
@@ -213,6 +211,20 @@
 .p-lahmacun { width: 44vw; left: -12vw; bottom: 0; --r: 0deg; }
 .p-kunefe   { width: 56vw; right: -20vw; bottom: -20px; --r: 6deg; }
 .kitchen-board.has-focus .plate:not(.is-active) { opacity: .5; }
+/* On phones the open book covers the middle of the table, so these two would only show a sliver */
+@media (max-width: 719px) { .p-burger, .p-baklava { display: none; } }
+@media (min-width: 720px) and (max-width: 959px) {
+  .kitchen-board { padding-top: 110px; }
+  .p-adana    { width: 46vw; left: -8vw; top: -10px; }
+  .p-pide     { width: 20vw; right: 3vw; top: -40px; }
+  .p-burger   { width: 34vw; left: -17vw; top: 42%; }
+  .p-baklava  { width: 30vw; right: -13vw; top: 40%; }
+  .p-lahmacun { width: 32vw; left: -5vw; bottom: 10px; }
+  .p-kunefe   { width: 38vw; right: -10vw; bottom: -10px; }
+  .book { --page-w: 540px; }
+  .book-page { padding: 44px 44px 40px; }
+  .cover-back { padding: 52px 48px; }
+}
 .plate.is-active { scale: 1.03; }
 
 .book {
@@ -322,6 +334,15 @@
 .comforts li span { color: var(--ink-soft); }
 .keyif-board .print { width: min(70%, 300px); justify-self: end; rotate: 4deg; }
 .k-coffee { width: 44%; justify-self: start; margin-top: -120px; rotate: -10deg; position: relative; z-index: 2; }
+/* The coffee cutout has a water glass in its top-right corner; clip it off */
+.k-coffee { -webkit-clip-path: polygon(-20% -20%, 67% -20%, 67% 28%, 75% 37%, 120% 37%, 120% 120%, -20% 120%); clip-path: polygon(-20% -20%, 67% -20%, 67% 28%, 75% 37%, 120% 37%, 120% 120%, -20% 120%); }
+@media (min-width: 720px) and (max-width: 959px) {
+  .keyif-board { grid-template-columns: 1.25fr 1fr; grid-template-areas: "tavla tavla" "comforts print" "comforts coffee"; column-gap: 36px; }
+  .k-tavla { grid-area: tavla; width: 86%; margin-left: -4%; }
+  .comforts { grid-area: comforts; margin-top: -170px; }
+  .keyif-board .print { grid-area: print; width: 100%; margin-top: 30px; justify-self: stretch; }
+  .k-coffee { grid-area: coffee; width: 78%; margin-top: -10px; justify-self: center; }
+}
 
 @media (min-width: 960px) {
   .keyif { padding: 120px 0 40px; }
@@ -405,7 +426,7 @@
 .chips::-webkit-scrollbar { display: none; }
 .chip { flex: none; min-width: 62px; padding: 8px 10px; border-radius: 2px; border: 1px solid rgba(42,31,23,.22); color: var(--ink); text-align: center; line-height: 1.2; transition: background-color .2s, color .2s, border-color .2s; }
 .chip b { display: block; font-weight: 500; font-size: 13px; }
-.chip span { font-size: 19px; font-family: var(--serif); }
+.chip span { font-size: 17px; font-weight: 500; font-family: var(--sans); font-variant-numeric: lining-nums tabular-nums; }
 .chip[aria-checked="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .rsv select, .rsv input {
   width: 100%; height: 48px; padding: 0 14px;
@@ -430,6 +451,15 @@
 .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(.4) sepia(.35) brightness(.92) contrast(1.05); }
 .map-load { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 500; color: var(--gold-bright); }
 
+@media (min-width: 720px) and (max-width: 959px) {
+  .visit-board { grid-template-columns: 1.1fr 1fr; grid-template-areas: "plaque placecard" "rsv rsv" "facade map"; align-items: center; gap: 44px 32px; }
+  .rsv { max-width: 560px; }
+  .plaque { grid-area: plaque; }
+  .placecard { grid-area: placecard; }
+  .rsv { grid-area: rsv; }
+  .print-facade { grid-area: facade; width: 100%; }
+  .map-frame { grid-area: map; }
+}
 @media (min-width: 960px) {
   .visit { padding: 90px 0 150px; }
   .visit-board {
