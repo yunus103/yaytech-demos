@@ -1,0 +1,117 @@
+/* Kapı variant: loaded after home.css. New entrance, signage type, plain copy. */
+@font-face { font-family: "Jost"; src: url("fonts/jost-latin-ext.woff2") format("woff2"); font-weight: 400 600; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Jost"; src: url("fonts/jost-latin.woff2") format("woff2"); font-weight: 400 600; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+.page-kapi { --serif: "Jost", "Switzer", system-ui, sans-serif; }
+
+/* Headings follow the lettering on the gate: spaced capitals, no italics */
+.page-kapi .display { font-weight: 500; letter-spacing: .14em; text-transform: uppercase; line-height: 1.15; }
+.page-kapi em.it { font-style: normal; }
+.page-kapi .h-xl { font-size: clamp(1.55rem, 4.4vw, 3.4rem); }
+.page-kapi .visit-title { font-size: clamp(1.3rem, 3.6vw, 2.8rem); }
+.page-kapi .brand-name { font-size: 15px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; }
+.page-kapi .mobile-nav ul li a { font-size: clamp(1.3rem, 6vw, 1.7rem); font-weight: 500; letter-spacing: .16em; text-transform: uppercase; padding: 10px 0; }
+.page-kapi .f-brand p { font-size: 1rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; line-height: 1.5; max-width: 22ch; }
+.page-kapi .cover-name { font-size: clamp(1.05rem, 4.6vw, 1.35rem); font-weight: 500; letter-spacing: .22em; text-transform: uppercase; }
+.page-kapi .cb-title, .page-kapi .comforts h2, .page-kapi .rsv h3 { font-size: clamp(1.25rem, 2.2vw, 1.6rem); }
+.page-kapi .mc-name { font-size: 1.3rem; font-weight: 500; letter-spacing: .02em; }
+.page-kapi .mc-no { font-weight: 500; letter-spacing: .08em; }
+.page-kapi .comforts li b { font-weight: 500; font-size: 1.08rem; }
+.page-kapi .pc-name { font-style: normal; font-weight: 500; font-size: 1.35rem; letter-spacing: .04em; }
+.page-kapi .dish-tag { font-style: normal; font-family: var(--sans); font-size: 15px; }
+.page-kapi .zone .lede { letter-spacing: .04em; }
+
+/* ---------- The gate ---------- */
+.gate { position: relative; z-index: 6; height: 150vh; height: 150svh; margin-bottom: -55vh; pointer-events: none; }
+.gate-stage {
+  position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+  background: rgb(4 3 2 / calc(1 - var(--q, 0)));
+}
+.gate-film { position: absolute; inset: 0; }
+.gate-film video {
+  width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%;
+  transform-origin: 50% 82%;
+  scale: calc(1 + var(--p, 0) * .75);
+  opacity: calc(1 - var(--q, 0) * 1.25);
+  will-change: scale, opacity;
+}
+.gate-film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,3,2,.55) 0, transparent 16%, transparent 62%, rgba(4,3,2,.9) 92%); opacity: calc(1 - var(--p, 0) * 2); }
+
+.gate-line, .gate-info { position: absolute; z-index: 2; opacity: calc(1 - var(--p, 0) * 3.2); pointer-events: auto; }
+.gate.is-through .gate-line, .gate.is-through .gate-info { pointer-events: none; visibility: hidden; }
+.gate-line {
+  top: calc(var(--header-h) + 5svh); left: 0; right: 0; margin: 0 auto; max-width: 15em; text-align: center;
+  font-family: var(--serif); font-weight: 500; font-size: clamp(.95rem, 4.3vw, 1.15rem); letter-spacing: .24em; line-height: 1.7; text-transform: uppercase;
+  color: #e9cf8e;
+}
+.gate-info { left: var(--gutter); right: var(--gutter); bottom: calc(28px + env(safe-area-inset-bottom)); text-align: center; }
+.gate-facts { font-size: .95rem; line-height: 1.7; letter-spacing: .03em; color: rgba(240,232,214,.86); font-variant-numeric: lining-nums; }
+.gate-cta { display: flex; justify-content: center; gap: 10px; margin-top: 18px; }
+.gate-cta .btn { flex: 1 1 0; max-width: 190px; justify-content: center; }
+.gate-cta .btn-ghost { background: rgba(10,8,6,.5); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+
+@media (min-width: 960px) {
+  .gate-stage { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: clamp(28px, 4vw, 72px); }
+  .gate-film {
+    position: relative; inset: auto; grid-column: 2; height: 100vh; aspect-ratio: 9 / 16;
+    -webkit-mask: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+    mask: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+  }
+  .gate-film video { object-position: 50% 50%; }
+  .gate-film::after { background: linear-gradient(180deg, rgba(4,3,2,.4) 0, transparent 14%, transparent 80%, rgba(4,3,2,.85) 100%); }
+  .gate-line, .gate-info { position: static; margin: 0; grid-row: 1; }
+  .gate-line { grid-column: 1; justify-self: end; text-align: right; max-width: 11em; font-size: clamp(1.15rem, 1.75vw, 1.9rem); letter-spacing: .22em; line-height: 1.75; }
+  .gate-info { grid-column: 3; justify-self: start; text-align: left; }
+  .gate-facts { font-size: 1.05rem; }
+  .gate-cta { justify-content: flex-start; margin-top: 26px; }
+  .gate-cta .btn { flex: 0 0 auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gate { height: 100vh; height: 100svh; margin-bottom: 0; }
+  .gate-film video { scale: 1; opacity: 1; }
+  .gate-stage { background: rgb(4 3 2); }
+  .gate-line, .gate-info { opacity: 1; }
+}
+
+/* Sticky needs non-scrolling ancestors: clip instead of hidden */
+body.page-kapi { overflow-x: clip; }
+.page-kapi .table-top { overflow: clip; }
+
+.gate-line { max-width: none; }
+.br-d { display: none; }
+@media (min-width: 960px) {
+  .br-d { display: inline; }
+  .gate-line { max-width: none; font-size: clamp(1.2rem, 1.9vw, 2.3rem); }
+  .gate-facts { font-size: clamp(1.05rem, 1.15vw, 1.35rem); }
+  .gate-cta .btn { font-size: clamp(.95rem, 1vw, 1.15rem); padding: .9em 1.6em; }
+}
+
+/* --- After critique --- */
+/* Card titles and nav in mixed case; capitals stay on the gold section titles only */
+.page-kapi .cb-title, .page-kapi .comforts h2, .page-kapi .rsv h3 { text-transform: none; letter-spacing: .01em; font-size: 1.7rem; }
+.page-kapi .mobile-nav ul li a { text-transform: none; letter-spacing: .02em; font-weight: 400; font-size: clamp(1.7rem, 8vw, 2.2rem); padding: 6px 0; }
+.page-kapi .plaque dt { color: #33230a; }
+.page-kapi .placecard { display: none; }
+.page-kapi .f-brand .seal { width: 96px; height: 96px; }
+
+@media (min-width: 720px) and (max-width: 959px) {
+  .page-kapi .visit-board { grid-template-areas: "plaque rsv" "facade map"; align-items: start; }
+}
+@media (min-width: 960px) {
+  /* The whole gate grows toward you instead of zooming inside its column */
+  .gate-film { transform-origin: 50% 78%; scale: calc(1.1 + var(--p, 0) * 1.1); opacity: calc(1 - var(--q, 0) * 1.25); translate: 0 -3vh; }
+  .gate-film video { scale: 1; opacity: 1; }
+  .page-kapi .visit-board { grid-template-areas: "plaque rsv facade" "plaque rsv map"; }
+}
+/* Very wide screens: scale the table and everything on it rather than leaving bare wood */
+@media (min-width: 1800px) {
+  .page-kapi .table-top { background-size: 2200px auto; }
+  .page-kapi .zone:not(.gate), .page-kapi .site-footer, .page-kapi .site-header .wrap { zoom: 1.2; }
+}
+@media (min-width: 2300px) {
+  .page-kapi .table-top { background-size: 2900px auto; }
+  .page-kapi .zone:not(.gate), .page-kapi .site-footer, .page-kapi .site-header .wrap { zoom: 1.5; }
+}
+@media (prefers-reduced-motion: reduce) { .gate-film { scale: 1.1; opacity: 1; } }
+.page-kapi .serpme { padding-top: 40px; }
