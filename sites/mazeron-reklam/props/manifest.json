@@ -1,0 +1,23 @@
+[
+  {
+    "id": "sunglasses",
+    "file": "sunglasses.glb",
+    "license": "CC-BY-4.0",
+    "author": "Eric Chadwick (Darmstadt Graphics Group GmbH) / Khronos Group — SunglassesKhronos, folded and re-materialled",
+    "source": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/SunglassesKhronos"
+  },
+  {
+    "id": "sunglasses-2",
+    "file": "sunglasses-2.glb",
+    "license": "CC-BY-4.0",
+    "author": "Eric Chadwick (Darmstadt Graphics Group GmbH) / Khronos Group — SunglassesKhronos, folded, gold-frame recolour",
+    "source": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/SunglassesKhronos"
+  },
+  {
+    "id": "sunglasses-3",
+    "file": "sunglasses-3.glb",
+    "license": "CC-BY-4.0",
+    "author": "Eric Chadwick (Darmstadt Graphics Group GmbH) / Khronos Group — SunglassesKhronos, folded, gunmetal-frame recolour",
+    "source": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/SunglassesKhronos"
+  }
+]

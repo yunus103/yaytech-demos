@@ -1,0 +1,50 @@
+{
+  "set": "set.glb",
+  "env": "env.hdr",
+  "envLow": "env_1k.hdr",
+  "envBySurface": {
+    "oak": {
+      "env": "env.hdr",
+      "envLow": "env_1k.hdr"
+    },
+    "travertine": {
+      "env": "env_travertine.hdr",
+      "envLow": "env_travertine_1k.hdr"
+    }
+  },
+  "lightmaps": {
+    "oak": "lightmap_oak.hdr",
+    "travertine": "lightmap_travertine.hdr",
+    "Wall": "lightmap_oak.hdr"
+  },
+  "wallLightmaps": {
+    "oak": "lightmap_oak.hdr",
+    "travertine": "lightmap_travertine.hdr"
+  },
+  "contact": {
+    "gozluk-standi-6": {
+      "oak": {
+        "image": "contact_gozluk-standi-6_oak.png",
+        "size": [
+          0.5869,
+          0.4106
+        ],
+        "center": [
+          0.0228,
+          0.0416
+        ]
+      },
+      "travertine": {
+        "image": "contact_gozluk-standi-6_travertine.png",
+        "size": [
+          0.5869,
+          0.4188
+        ],
+        "center": [
+          0.0228,
+          0.0388
+        ]
+      }
+    }
+  }
+}
