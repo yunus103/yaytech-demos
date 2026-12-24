@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<!-- Crawlers (WhatsApp previews) do not run JS: title, description and OG tags must be filled in here, not from config.js. -->
+<title>__TITLE__</title>
+<meta name="description" content="__DESCRIPTION__">
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#2FA84F">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="__TITLE__">
+<meta property="og:description" content="__DESCRIPTION__">
+<meta property="og:url" content="__SITE_URL__/">
+<meta property="og:image" content="__SITE_URL__/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js"></script>
+<!-- Theme and hero preload before first paint: no palette flash, and only the photo this screen uses is fetched. -->
+<script>
+  for (const [k, v] of Object.entries(SITE.theme)) document.documentElement.style.setProperty(`--${k.replace(/[A-Z]/g, c => "-" + c.toLowerCase())}`, v);
+  document.querySelector('meta[name="theme-color"]').content = SITE.theme.ink;
+  if (SITE.images.logo) document.head.append(Object.assign(document.createElement("link"), { rel: "icon", href: SITE.images.logo }));
+  for (const [image, media] of [[SITE.images.hero, "(max-width: 1179px)"], [SITE.images.heroTall, "(min-width: 1180px)"]])
+    if (image) document.head.append(Object.assign(document.createElement("link"), { rel: "preload", as: "image", href: image.src, media }));
+</script>
+<script src="/_shared/booking.js" defer></script>
+<script src="app.js" defer></script>
+<script src="/_shared/preview-badge.js" defer></script>
+<script src="/_shared/preview.js" defer></script>
+</head>
+<body>
+
+<main>
+  <section class="tool" id="saatler">
+    <div class="intro">
+      <picture id="hero"></picture>
+      <header class="top">
+        <a class="brand" href="#saatler" id="brand"></a>
+        <a class="call" data-tel>Ara</a>
+      </header>
+      <div class="intro-text">
+        <h1 data-text="copy.hero.title"></h1>
+        <p data-text="copy.hero.text"></p>
+      </div>
+    </div>
+
+    <div class="play" id="boslar">
+      <nav class="links" aria-label="Bölümler">
+        <a href="#kadro">Kadro mesajı</a>
+        <a href="#okul">Futbol okulu</a>
+        <a href="#yorumlar">Yorumlar</a>
+        <a href="#adres">Adres</a>
+        <a class="links-tel" data-tel><span data-text="business.phone"></span></a>
+      </nav>
+
+      <div class="days" id="days" role="group" aria-label="Gün"></div>
+      <div class="periods" id="periods" role="group" aria-label="Saat aralığı"></div>
+
+      <div class="play-body">
+        <div class="ground">
+          <div class="full" id="full" hidden></div>
+          <div class="pitches" id="pitches"></div>
+          <p class="legend" id="legend"></p>
+        </div>
+
+        <div class="ask" id="talep">
+          <div class="ask-empty" id="ask-empty">
+            <h2>Sahadan bir saat seçin</h2>
+            <p>Işığı yanan saatler boş. Seçtiğiniz saat burada görünür, kadroyu ve telefonunuzu yazıp talebi gönderirsiniz.</p>
+            <h3>En yakın boş saatler</h3>
+            <ul id="soon"></ul>
+          </div>
+
+          <form id="ask" novalidate hidden>
+            <div class="ask-head">
+              <h2 id="ask-when" tabindex="-1"></h2>
+              <p id="ask-where"></p>
+              <button type="button" class="link" id="ask-change">Saati değiştirin</button>
+            </div>
+            <fieldset class="squads"><legend>Kaça kaç oynayacaksınız?</legend><div id="squads"></div></fieldset>
+            <p class="price" id="ask-price" aria-live="polite"></p>
+            <label class="check"><input type="checkbox" name="weekly"><i aria-hidden="true"></i><span>Her hafta aynı saatte oynamak istiyoruz</span></label>
+            <p class="weekly" id="weekly" aria-live="polite" hidden></p>
+            <div class="field">
+              <label for="f-name">Ad soyad</label>
+              <input id="f-name" name="name" autocomplete="name" aria-describedby="e-name">
+              <p class="err" id="e-name" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="f-phone">Cep telefonu</label>
+              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" aria-describedby="e-phone">
+              <p class="err" id="e-phone" role="alert"></p>
+            </div>
+            <div class="terms" id="terms"></div>
+            <p class="err" id="e-slot" role="alert"></p>
+            <button class="btn">Maç talebini gönderin</button>
+            <p class="hint">Sonraki ekranda kadro listesi hazır olur, arkadaş grubunuza tek dokunuşla gönderirsiniz.</p>
+          </form>
+
+          <div class="sent" id="sent" hidden></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="note" id="note" hidden>
+    <h2 data-text="highlight.title"></h2>
+    <p data-text="highlight.text"></p>
+  </section>
+
+  <section class="squad" id="kadro">
+    <div class="squad-text">
+      <h2>Kadroyu WhatsApp grubunuzda toplayın</h2>
+      <p>Talebinizi gönderdiğinizde bu mesaj hazır olur. Gruba atarsınız, gelen adını yazıp listeyi tekrar gönderir.</p>
+      <div class="sheet" id="sheet"></div>
+    </div>
+    <figure class="squad-photo" id="match-photo"></figure>
+  </section>
+
+  <section class="school" id="okul" hidden>
+    <figure class="school-photo" id="school-photo"></figure>
+    <div class="school-text">
+      <h2 data-text="school.title"></h2>
+      <dl id="school-facts"></dl>
+      <p data-text="school.text"></p>
+    </div>
+    <div class="school-box">
+      <form id="lesson" novalidate>
+        <div class="pair">
+          <div class="field">
+            <label for="l-age">Çocuğun yaşı</label>
+            <input id="l-age" name="age" inputmode="numeric" maxlength="2" autocomplete="off" aria-describedby="e-age">
+            <p class="err" id="e-age" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="l-date">Size uyan gün</label>
+            <select id="l-date" name="date"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="l-name">Veli adı soyadı</label>
+          <input id="l-name" name="name" autocomplete="name" aria-describedby="e-lname">
+          <p class="err" id="e-lname" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="l-phone">Cep telefonu</label>
+          <input id="l-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" aria-describedby="e-lphone">
+          <p class="err" id="e-lphone" role="alert"></p>
+        </div>
+        <button class="btn">Deneme dersi isteyin</button>
+      </form>
+      <div class="sent" id="lesson-sent" hidden></div>
+    </div>
+  </section>
+
+  <section class="reviews" id="yorumlar" hidden>
+    <h2>Google yorumlarından</h2>
+    <div id="reviews"></div>
+  </section>
+
+  <section class="place" id="adres">
+    <div class="place-pitch">
+      <div class="place-half">
+        <h2>Adres</h2>
+        <p class="place-main" data-text="business.address"></p>
+        <p id="facts"></p>
+        <a class="btn" data-maps target="_blank" rel="noopener">Yol tarifi alın</a>
+      </div>
+      <div class="place-half">
+        <h2>Telefon ve saatler</h2>
+        <p class="place-main"><a data-tel data-text="business.phone"></a></p>
+        <p id="hours-text"></p>
+        <p id="rating" hidden><span></span> <a class="link" data-maps target="_blank" rel="noopener">Google yorumlarını okuyun</a></p>
+        <div class="place-links">
+          <a class="btn" data-wa target="_blank" rel="noopener">WhatsApp'tan yazın</a>
+          <a class="link" data-instagram target="_blank" rel="noopener" hidden>Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span data-text="business.name"></span>
+  <a href="panel" data-yt-action="panel">İşletme paneli</a>
+  <span data-yt-preview>Tasarım: <a href="https://yaytechstudio.com">YayTech Studio</a></span>
+</footer>
+
+<div class="bar" id="bar">
+  <p id="bar-pick" aria-live="polite"></p>
+  <p id="bar-hint"></p>
+  <a class="btn" id="bar-main" href="#boslar"></a>
+  <a class="btn line" id="bar-wa" data-wa target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+</body>
+</html>
