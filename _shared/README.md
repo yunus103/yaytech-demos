@@ -25,7 +25,8 @@ panel: {
                                 // times: [{ label: "Akşam", time: "19:00", minutes: 300 }] makes "Kayıt ekle" ask for a session
   itemLabel: "Hizmet", itemsTitle: "Hizmetler ve fiyatlar", itemsTab: "Fiyatlar", prices: true, // false: no price fields, only the on/off switch
   dateLabel: "etkinlik tarihi", // optional, Müşteriler tab; default "son <noun>"
-  rowFields: ["Araç", "Plaka"], // optional, summary labels shown in every record row
+  rowFields: ["Araç", "Plaka"], // optional, summary labels shown in every record row; "Kayıt ekle" asks for them too
+  weekly: true,                 // optional: "Kayıt ekle" offers "Her hafta aynı saat"
   rangeWords: ["Araç gelecek", "Araç teslim edilecek"],   // optional, "range" only: what happens on the first and last day
   messages: {                   // WhatsApp texts; placeholders {ad} {tarih} {bitis} {saat} {hizmet} {sonraki} {isletme} and any summary label, e.g. {Araç}
     confirm: { label: "Onay mesajı", text: "Merhaba {ad}, …" },   // after "Onayla"; decline: after "Reddet" or "İptal et" (has a default)
@@ -45,7 +46,7 @@ panel: {
 ## API used by templates
 - `YT.items()` visible items with the owner's prices. Listen to `yt:change` on `window` and re-render prices and availability.
 - `YT.slots({ date, minutes, step, resource })` → `[{ time, free }]`; `YT.isFree({ date, time?, minutes?, endDate?, resource? })`; `YT.hoursFor(date)` → `[open, close]` or `null`.
-- `const rec = YT.add({ name, phone, note, date, time?, minutes?, endDate?, resource?, items: [id], summary: [["Kişi sayısı", "250"]], photos?, due?, weekly? })` (`weekly: true` repeats on the same weekday, for regular teams or classes), then link to `panel?yeni=${rec.id}` with `data-yt-action="panel"`.
+- `const rec = YT.add({ name, phone, note, date, time?, minutes?, endDate?, resource?, items: [id], summary: [["Kişi sayısı", "250"]], photos?, due?, dates?, weekly? })` (`weekly: true` repeats on the same weekday, for regular teams or classes; `dates` are the visits of a series: the panel shows them as the row "Plan", also `{Plan}` in messages, and moves them with the date), then link to `panel?yeni=${rec.id}` with `data-yt-action="panel"`.
 - A summary row labelled `Adres` opens Google Maps from the panel: use exactly this label for the customer's address.
 - `panel?sekme=fiyat` opens the price list directly (also `takvim`, `musteri`).
 - Helpers: `today addDays fmt money wa(phone, text) digits esc photo(file)`.

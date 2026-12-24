@@ -1,7 +1,7 @@
 // Demo booking store shared by every template that has an owner panel.
 // Records live in this browser's localStorage only: nothing reaches the business. A sold site swaps this file for a real backend.
 //
-// Record: { id, status, createdAt, name, phone, note, date, endDate?, time?, minutes?, resource?, items: [id], summary: [[label, value]], photos?: [dataURL], due?, weekly?, sample?, blocked? }
+// Record: { id, status, createdAt, name, phone, note, date, endDate?, time?, minutes?, resource?, items: [id], summary: [[label, value]], photos?: [dataURL], due?, dates?, weekly?, sample?, blocked? }
 //   status: "new" | "ok" | "done" | "off". blocked: true marks time the owner closed (no customer).
 //   due is the day to call this customer back (next vaccine, next service); without it the panel uses repeatDays of the items.
 //   date/endDate are "YYYY-MM-DD", time is "HH:MM". Without a time the record takes the whole day; endDate makes it a range (inclusive).

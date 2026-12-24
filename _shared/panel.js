@@ -29,10 +29,13 @@
     && !people().some(x => x.date > r.date && x.status !== "off" && sameCustomer(x, r) && (!r.items.length || x.items.some(id => r.items.includes(id))))).sort((a, b) => dueOf(a).localeCompare(dueOf(b)));
   const isRecall = r => recalls().some(x => x.id === r.id);
 
+  // The visits planned with this one (`dates`) make a "Plan" row; like `due` they move along when the owner changes the date.
+  const facts = r => [...r.summary, ...(r.dates ? [["Plan", r.dates.map(d => fmt(d, { day: "numeric", month: "long" })).join(", ")]] : [])];
+
   // {ad} {tarih} {bitis} {saat} {hizmet} {sonraki} {isletme} and {<summary label>}, e.g. {Araç}, are the placeholders messages may use.
   const message = (key, r) => (P.messages[key]?.text || "")
     .replace("{ad}", r.name).replace("{tarih}", long(r.date)).replace("{saat}", r.time || "").replace("{bitis}", long(r.endDate || r.date)).replace("{sonraki}", dueOf(r) ? long(dueOf(r)) : "").replace("{hizmet}", itemNames(r) || resName(r.resource)).replace("{isletme}", SITE.business.name)
-    .replace(/\{([^{}]+)\}/g, (_, label) => r.summary.find(([k]) => k === label)?.[1] || "")
+    .replace(/\{([^{}]+)\}/g, (_, label) => facts(r).find(([k]) => k === label)?.[1] || "")
     .replace(/ {2,}/g, " ").replace(/ ([.,])(?!\.)/g, "$1");
 
   // ---- pieces ----
@@ -62,7 +65,7 @@
       const now = all.filter(r => r.status === "ok" && covers(r, today())).sort(byTime);
       const tomorrow = addDays(today(), 1);
       const next = all.filter(r => r.status === "ok" && covers(r, tomorrow)).sort(byTime);
-      const later = all.filter(r => r.status === "ok" && r.date > tomorrow).sort((a, b) => a.date.localeCompare(b.date));
+      const later = all.filter(r => r.status === "ok" && r.date > tomorrow).sort((a, b) => a.date.localeCompare(b.date) || byTime(a, b));
       const due = P.recall ? recalls() : [];
       return `
         <section><h2>Onay bekleyenler${fresh.length ? ` (${fresh.length})` : ""}</h2>${listOf(fresh, `Şu an bekleyen ${P.noun} yok. Siteden gelen talepler buraya düşer.`)}</section>
@@ -104,14 +107,14 @@
       const map = new Map();
       for (const r of people()) {
         const key = YT.digits(r.phone) || r.name;
-        const c = map.get(key) || { name: r.name, phone: r.phone, sample: r.sample, visits: 0, last: r.date };
+        const c = map.get(key) || { name: r.name, phone: r.phone, sample: r.sample, visits: 0, last: "", next: "" };
         if (r.status !== "off") c.visits++;
-        if (r.date > c.last) c.last = r.date;
+        if (r.date <= today() ? r.date > c.last : r.status !== "off" && (!c.next || r.date < c.next)) c[r.date <= today() ? "last" : "next"] = r.date;
         map.set(key, c);
       }
       const all = [...map.values()].sort((a, b) => a.name.localeCompare(b.name, "tr"));
       return `<section><h2>Müşteriler</h2>${all.length ? `<ul class="recs">${all.map(c => `
-        <li class="rec person"><span class="rec-body"><b>${esc(c.name)}</b><small>${c.visits} ${P.noun}, ${P.dateLabel || `son ${P.noun}`} ${fmt(c.last, { day: "numeric", month: "long" })}</small></span>
+        <li class="rec person"><span class="rec-body"><b>${esc(c.name)}</b><small>${[`${c.visits} ${P.noun}`, c.last && `${P.dateLabel || `son ${P.noun}`} ${short(c.last)}`, c.next && `sıradaki ${short(c.next)}`].filter(Boolean).join(", ")}</small></span>
         <span class="mark">${c.sample ? "örnek" : ""}${YT.digits(c.phone) ? `<a class="btn small line" href="${YT.wa(c.phone, `Merhaba ${c.name}, `)}" target="_blank" rel="noopener">Mesaj yaz</a>` : ""}</span></li>`).join("")}</ul>` : `<p class="empty">Müşteri bilgileri gelen taleplerden kendiliğinden oluşur.</p>`}</section>`;
     },
     fiyat() {
@@ -128,7 +131,7 @@
   const detail = id => {
     const r = YT.list().find(x => x.id === id);
     if (!r) return "";
-    const rows = [["Tarih", when(r)], itemNames(r) && [P.itemLabel || "Hizmet", itemNames(r)], resName(r.resource) && [P.resourceLabel || "Kişi", resName(r.resource)], ...r.summary, r.note && ["Not", r.note]].filter(Boolean);
+    const rows = [["Tarih", when(r)], itemNames(r) && [P.itemLabel || "Hizmet", itemNames(r)], resName(r.resource) && [P.resourceLabel || "Kişi", resName(r.resource)], ...facts(r), r.note && ["Not", r.note]].filter(Boolean);
     const shown = { confirm: ["ok"], remind: ["ok"], decline: ["off"] };
     const keys = Object.keys(P.messages).filter(k => (P.messages[k].on || shown[k] || ["ok", "done"]).includes(r.status) && (!P.messages[k].resources || P.messages[k].resources.includes(r.resource)));
     const recall = P.recall && isRecall(r);
@@ -139,7 +142,7 @@
     return `
       <h2 tabindex="-1" autofocus>${esc(r.name)}</h2>
       <p class="state" data-status="${r.status}">${stateText(r)}${r.was ? `<button type="button" data-undo>Geri al</button>` : ""}</p>
-      <dl>${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${k === "Adres" ? `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v)}" target="_blank" rel="noopener">${esc(v)}</a>` : esc(v)}</dd></div>`).join("")}${r.phone ? `<div><dt>Telefon</dt><dd><a href="tel:${esc(r.phone.replace(/[^\d+]/g, ""))}">${esc(r.phone)}</a></dd></div>` : ""}</dl>
+      <dl>${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${k === "Adres" ? `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v)}" target="_blank" rel="noopener">${esc(v)}</a>` : esc(v)}</dd></div>`).join("")}${r.phone ? `<div><dt>Telefon</dt><dd><a href="tel:${YT.digits(r.phone) ? `+${YT.digits(r.phone)}` : esc(r.phone.replace(/[^\d+]/g, ""))}">${esc(r.phone)}</a></dd></div>` : ""}</dl>
       ${r.photos?.length ? `<div class="photos">${r.photos.map(p => `<button type="button" data-zoom aria-expanded="false" aria-label="Fotoğrafı büyüt"><img src="${p}" alt="Müşterinin gönderdiği fotoğraf"></button>`).join("")}</div>` : ""}
       ${clash ? `<p class="closed-note">Bu zaman dolu, kapalı veya geçmişte. Onaylamadan önce takvime bakın.</p>` : ""}
       ${r.status === "new" ? `<div class="actions"><button type="button" class="btn" data-set="ok">Onayla</button><button type="button" class="btn line" data-set="off">Reddet</button><button type="button" class="btn line" data-move>Tarihi değiştir</button></div>` : ""}
@@ -164,20 +167,30 @@
       <p class="error" role="alert"></p>
       <button class="btn">Kaydet</button>
     </form>`;
-  const addForm = () => `
+  // Proposes the first free hour; the rows the owner reads in every record can be typed here too.
+  const firstFree = (date, resource) => YT.slots({ date, step: 60, resource }).find(s => s.free)?.time;
+  const typed = (P.rowFields || []).filter(k => !(k === "Tekrar" && P.weekly) && !(k === "Saat" && P.mode === "time"));
+  const addForm = () => {
+    const res = P.resources[0]?.id;
+    const over = P.mode === "time" && state.day === today() && !firstFree(today(), res);   // today has no hour left
+    const day = over ? addDays(today(), 1) : state.day;
+    return `
     <h2 tabindex="-1" autofocus>Kayıt ekle</h2>
     <form id="add-form">
       <label>Ad soyad<input name="name" required autocomplete="off"></label>
       <label>Telefon<input name="phone" type="tel" autocomplete="off" placeholder="05xx xxx xx xx"></label>
-      <label>Tarih<input name="date" type="date" value="${state.day}" required></label>
+      <label>Tarih<input name="date" type="date" value="${day}" required></label>
       ${P.mode === "range" ? `<label>Bitiş tarihi<input name="endDate" type="date" value="${state.day}" required></label>` : ""}
       ${P.resources.length ? `<label>${esc(P.resourceLabel || "Kişi")}<select name="resource">${P.resources.map(r => `<option value="${r.id}">${esc(r.name)}</option>`).join("")}</select></label>` : ""}
-      <div data-times>${timeField(P.resources[0]?.id)}</div>
+      <div data-times>${timeField(res, firstFree(day, res))}</div>
+      ${P.weekly ? `<label class="check"><input name="weekly" type="checkbox">Her hafta aynı saat</label>` : ""}
       ${(SITE.items || []).length && !sameList ? `<label>${esc(P.itemLabel || "Hizmet")}<select name="item"><option value="">Seçilmedi</option>${YT.items({ all: true }).map(i => `<option value="${i.id}">${esc(i.name)}</option>`).join("")}</select></label>` : ""}
+      ${typed.map(k => `<label>${esc(k)}<input name="row:${esc(k)}" autocomplete="off"></label>`).join("")}
       <label>Not<input name="note" autocomplete="off"></label>
       <p class="error" role="alert"></p>
       <button class="btn">Kaydet</button>
     </form>`;
+  };
 
   const dialog = document.createElement("dialog");
   dialog.className = "sheet";
@@ -222,7 +235,7 @@
   });
   document.addEventListener("change", e => {
     const { price, visible } = e.target.dataset;
-    if (e.target.name === "resource") dialog.querySelector("[data-times]").innerHTML = timeField(e.target.value);
+    if (e.target.name === "resource") dialog.querySelector("[data-times]").innerHTML = timeField(e.target.value, firstFree(e.target.form.elements.date.value, e.target.value));
     if (price) { const n = parseInt(e.target.value.replace(/\D/g, ""), 10); YT.editItem(price, { price: Number.isNaN(n) ? null : n }); }
     if (visible) YT.editItem(visible, { hidden: !e.target.checked });
   });
@@ -230,7 +243,10 @@
     if (!["add-form", "move-form"].includes(e.target.id)) return;
     e.preventDefault();
     const moved = state.move && YT.list().find(r => r.id === state.sheet);
-    const { item, slot, ...f } = Object.fromEntries(new FormData(e.target));
+    const { item, slot, weekly, ...fields } = Object.fromEntries(new FormData(e.target));
+    const isRow = ([k]) => k.startsWith("row:");
+    const f = Object.fromEntries(Object.entries(fields).filter(x => !isRow(x)));
+    const rows = Object.entries(fields).filter(x => isRow(x) && x[1].trim()).map(([k, v]) => [k.slice(4), v.trim()]);
     if (moved) Object.assign(f, { id: moved.id, resource: moved.resource });
     const chosen = timesOf(f.resource)?.[slot];
     if (chosen) f.time = chosen.time;
@@ -243,11 +259,12 @@
     if (moved) {
       // Rows that repeat the old session or the old length would now be wrong; the date row shows the new range.
       const summary = moved.summary.map(row => row[0] === "Seans" && chosen?.label ? ["Seans", chosen.label] : row).filter(([k]) => !moved.endDate || !["Süre", "Teslim"].includes(k));
-      YT.patch(moved.id, { ...f, minutes, summary });
+      const by = Math.round((YT.parse(f.date) - YT.parse(moved.date)) / 864e5);
+      YT.patch(moved.id, { ...f, minutes, summary, ...(moved.due && { due: addDays(moved.due, by) }), ...(moved.dates && { dates: moved.dates.map(d => addDays(d, by)) }) });
       state.move = false;
       return drawSheet();
     }
-    YT.add({ ...f, minutes, items: item ? [item] : [], summary: chosen?.label ? [["Seans", chosen.label]] : [], status: "ok", manual: true });
+    YT.add({ ...f, minutes, items: item ? [item] : [], weekly: Boolean(weekly), summary: [chosen?.label && ["Seans", chosen.label], ...rows, weekly && ["Tekrar", "Her hafta aynı saat"]].filter(Boolean), status: "ok", manual: true });
     state.day = f.date;
     state.month = f.date.slice(0, 7);
     dialog.close();
