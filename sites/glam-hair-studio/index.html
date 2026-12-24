@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<!-- Crawlers (WhatsApp previews) do not run JS: title, description and OG tags must be filled in here, not from config.js. -->
+<title>GLAM Hair Studio, Beylikdüzü kuaför</title>
+<meta name="description" content="Beylikdüzü Brand İstanbul Park'ta saç kesimi, boya ve röfle. Boş saatleri görün, randevunuzu siteden isteyin.">
+<meta name="theme-color" content="#7A1230">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="GLAM Hair Studio, Beylikdüzü kuaför">
+<meta property="og:description" content="Beylikdüzü Brand İstanbul Park'ta saç kesimi, boya ve röfle. Boş saatleri görün, randevunuzu siteden isteyin.">
+<meta property="og:url" content="https://glam-hair-studio.yaytechstudio.com/">
+<meta property="og:image" content="https://glam-hair-studio.yaytechstudio.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js"></script>
+<!-- Before first paint: theme colours (no flash of the default palette), hero image preload, favicon in the brand colour. -->
+<script>
+  (() => {
+    const { theme, images, business } = SITE;
+    for (const [k, v] of Object.entries(theme)) document.documentElement.style.setProperty(`--${k.replace(/[A-Z]/g, c => "-" + c.toLowerCase())}`, v);
+    document.querySelector('meta[name="theme-color"]').content = theme.accent;
+    const link = attrs => document.head.append(Object.assign(document.createElement("link"), attrs));
+    const { src, wide } = images.hero;
+    link({ rel: "preload", as: "image", href: src, media: wide ? "(max-width: 599px)" : "" });
+    if (wide) link({ rel: "preload", as: "image", href: wide, media: "(min-width: 600px)" });
+    const letter = business.shortName.charAt(0).toLocaleUpperCase("tr");
+    link({ rel: "icon", href: images.logo?.src || `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="5" fill="${theme.accent}"/><text x="16" y="23" font-family="sans-serif" font-weight="700" font-size="20" text-anchor="middle" fill="${theme.onAccent}">${letter}</text></svg>`)}` });
+  })();
+</script>
+<script src="/_shared/booking.js" defer></script>
+<script src="app.js" defer></script>
+<script src="/_shared/preview-badge.js" defer></script>
+<script src="/_shared/preview.js" defer></script>
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="brand" id="brand" href="#top"></a>
+  <nav aria-label="Bölümler">
+    <a href="#renkler">Renkler</a><a href="#hizmetler">Hizmetler</a><a href="#salon">Salon</a><a href="#yorumlar">Yorumlar</a><a href="#adres">Adres ve saatler</a>
+  </nav>
+  <a class="call js-call" href="#">Ara</a>
+  <a class="btn btn-accent top-book" href="#randevu">Randevu al</a>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-photo" id="hero-photo"></div>
+    <div class="hero-panel">
+      <h1 id="hero-title" data-text="copy.hero.title"></h1>
+      <p data-text="copy.hero.text"></p>
+      <div id="hero-free"></div>
+    </div>
+  </section>
+
+  <section class="highlight" id="highlight" hidden>
+    <h2 data-text="highlight.title"></h2>
+    <p data-text="highlight.text"></p>
+  </section>
+
+  <section class="tones" id="renkler" aria-labelledby="tones-title" hidden>
+    <div class="tones-head">
+      <h2 id="tones-title">Renk kartelası</h2>
+      <p data-text="copy.tones"></p>
+    </div>
+    <div class="fan-box"><div class="fan" id="fan" role="group" aria-label="Saç tonları"></div></div>
+    <div class="tones-pick" id="tone-pick"></div>
+  </section>
+
+  <section class="services" id="hizmetler" aria-labelledby="services-title">
+    <div class="services-head">
+      <h2 id="services-title">Hizmetler</h2>
+      <p>Yaptırmak istediklerinizi işaretleyin. Toplam süreyi hesaplayıp size o süreye uygun boş saatleri gösterelim.</p>
+      <div class="services-total" id="services-total" aria-live="polite"></div>
+    </div>
+    <div class="services-list">
+      <div id="price-list"></div>
+      <p class="price-note" id="price-note"></p>
+    </div>
+  </section>
+
+  <section class="booking" id="randevu" aria-labelledby="booking-title">
+    <div class="booking-in">
+      <h2 id="booking-title" tabindex="-1">Randevu</h2>
+
+      <form id="book" novalidate>
+        <div class="steps">
+          <fieldset id="step-items">
+            <legend>Ne yaptırmak istiyorsunuz?</legend>
+            <div class="chips" id="b-items"></div>
+            <p class="error" id="e-items" role="alert"></p>
+          </fieldset>
+          <fieldset id="step-person" hidden>
+            <legend>Kimden randevu istersiniz?</legend>
+            <div class="chips" id="b-person"></div>
+          </fieldset>
+          <fieldset id="step-day">
+            <legend>Hangi gün?</legend>
+            <div class="days" id="b-days"></div>
+          </fieldset>
+          <fieldset id="step-time">
+            <legend>Saat kaçta?</legend>
+            <div id="b-times" aria-live="polite"></div>
+            <p class="error" id="e-time" role="alert"></p>
+            <p class="fine" id="samples-note" hidden>Önizleme: dolu görünen saatler örnektir.</p>
+            <p class="fine" id="hours-note" hidden>Önizleme: çalışma saatleri henüz girilmediği için saatler örnektir.</p>
+          </fieldset>
+        </div>
+
+        <div class="ticket">
+          <h3>Randevunuz</h3>
+          <div id="summary" aria-live="polite"></div>
+
+          <div class="field" id="step-contact">
+            <label for="f-name">Adınız soyadınız</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" maxlength="60" aria-describedby="e-name">
+            <p class="error" id="e-name" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="f-phone">Cep telefonunuz</label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" maxlength="20" aria-describedby="e-phone">
+            <p class="error" id="e-phone" role="alert"></p>
+          </div>
+          <div class="field">
+            <span class="label" id="photo-label">Fotoğraf <i>isteğe bağlı</i></span>
+            <div class="photos-in" id="b-photos"></div>
+            <p class="error" id="e-photo" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="f-note">Notunuz <i>isteğe bağlı</i></label>
+            <textarea id="f-note" name="note" rows="2" maxlength="300"></textarea>
+          </div>
+          <button class="btn btn-accent" id="submit">Randevu talebini gönder</button>
+        </div>
+      </form>
+
+      <div class="done" id="done" hidden></div>
+    </div>
+  </section>
+
+  <section class="gallery" id="salon" aria-labelledby="gallery-title" hidden>
+    <div class="gallery-text">
+      <h2 id="gallery-title" data-text="copy.photos.title"></h2>
+      <p data-text="copy.photos.text"></p>
+    </div>
+  </section>
+
+  <section class="reviews" id="yorumlar" aria-labelledby="reviews-title" hidden>
+    <div class="reviews-head">
+      <h2 id="reviews-title">Google yorumları</h2>
+      <p id="rating"></p>
+    </div>
+    <div class="reviews-list" id="reviews"></div>
+  </section>
+
+  <section class="visit" id="adres">
+    <div class="visit-hours" id="hours-box" hidden>
+      <h2>Çalışma saatleri</h2>
+      <p class="state" id="open-state"></p>
+      <dl class="week" id="hours"></dl>
+    </div>
+    <div class="visit-address">
+      <h2>Adres</h2>
+      <address data-text="business.address"></address>
+      <div class="visit-links" id="visit-links"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <b data-text="business.name"></b>
+  <p><a href="panel" data-yt-action="panel">İşletme paneli</a><span data-yt-preview>Tasarım: <a href="https://yaytechstudio.com" target="_blank" rel="noopener">YayTech Studio</a></span></p>
+</footer>
+
+<div class="bar" id="bar"></div>
+
+</body>
+</html>
