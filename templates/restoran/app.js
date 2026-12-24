@@ -383,7 +383,7 @@ function letter(rec, order) {
   return [
     opening,
     ...order.dishes,
-    order.total && `Toplam: ${order.total}`,
+    order.dishes.length > 0 && order.total && `Toplam: ${order.total}`,
     rec.resource === "gelal" && `Alacağım saat: ${rec.time ? `${day} ${rec.time}` : "En kısa sürede"}`,
     order.allergy && `Alerjim: ${order.allergy}`,
     rec.note && `Not: ${rec.note}`,

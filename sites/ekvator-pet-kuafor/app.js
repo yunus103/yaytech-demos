@@ -229,8 +229,6 @@ function check() {
   return Object.keys(errors).find(id => errors[id]);
 }
 
-const UNKNOWN = "Belirtmedi";
-
 function bookingRecord() {
   const base = { name: $("#name").value.trim(), phone: $("#phone").value.trim(), note: $("#note").value.trim() };
   const animal = [["Hayvan", $("#pet").value.trim()], ["Cinsi", $("#breed").value.trim()]];
@@ -242,7 +240,7 @@ function bookingRecord() {
   return { ...base, resource: GROOM, items: [chosenItem().id], date: state.date, time: state.time, minutes: minutesNeeded(),
     photos: photos.map(([k]) => state.photos[k]),
     // "İş" repeats the service without the size for the messages to the customer.
-    summary: [...animal, ["İş", serviceName(chosenItem())], ["Süre", duration(minutesNeeded())], ...questionsOf(state.service).map(q => [q.row, q.options[state.answers[q.id]]?.name || UNKNOWN]), ["Fotoğraflar", photos.map(([, label]) => label).join(", ")]].filter(([, v]) => v) };
+    summary: [...animal, ["İş", serviceName(chosenItem()).toLocaleLowerCase("tr")], ["Süre", duration(minutesNeeded())], ...questionsOf(state.service).map(q => [q.row, q.options[state.answers[q.id]]?.name]), ["Fotoğraflar", photos.map(([, label]) => label).join(", ")]].filter(([, v]) => v) };
 }
 
 function send() {
@@ -285,7 +283,7 @@ function dayList(rec) {
   return `<div class="daylist"><h3>${esc(fmt(rec.date))} listesi</h3><ol>${rows.map(r => `<li class="${r.id === rec.id ? "own" : ""}"><b>${r.time}</b><span>${r.id === rec.id ? esc([petOf(r), jobOf(r), r.status === "new" && "onay bekliyor"].filter(Boolean).join(", ")) : "Dolu"}</span></li>`).join("")}</ol></div>`;
 }
 
-const requestText = r => [`Merhaba ${B.name}, ${r.endDate ? "otel için yer" : "randevu"} istiyorum.`, whenOf(r), itemName(r), ...r.summary.filter(([k, v]) => !["Fotoğraflar", "İş"].includes(k) && v !== UNKNOWN).map(([k, v]) => `${k}: ${v}`), r.note && `Not: ${r.note}`, `${r.name}, ${r.phone}`].filter(Boolean).join("\n");
+const requestText = r => [`Merhaba ${B.name}, ${r.endDate ? "otel için yer" : "randevu"} istiyorum.`, whenOf(r), itemName(r), ...r.summary.filter(([k]) => !["Fotoğraflar", "İş"].includes(k)).map(([k, v]) => `${k}: ${v}`), r.note && `Not: ${r.note}`, `${r.name}, ${r.phone}`].filter(Boolean).join("\n");
 
 function renderDone() {
   const r = YT.list().find(x => x.id === state.sent);

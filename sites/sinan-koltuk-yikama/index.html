@@ -55,8 +55,20 @@
         <canvas aria-hidden="true"></canvas>
         <div class="nozzle" aria-hidden="true">
           <svg viewBox="0 0 150 100">
-            <defs><linearGradient id="steel" x2="0" y2="1"><stop offset="0" stop-color="#4a5356"/><stop offset=".28" stop-color="#dfe4e5"/><stop offset=".55" stop-color="#8e979a"/><stop offset="1" stop-color="#3d4649"/></linearGradient></defs>
-            <path class="shade" d="M5 5h8L58 41h92v22H58L13 101H5z"/><path fill="url(#steel)" d="M60 40h86q4 0 4 4v12q0 4-4 4H60z"/><path class="head" d="M4 1h9L58 36h8v28h-8L13 99H4z"/><path class="water" d="M9 9h3l45 34v14L12 91H9z"/><path class="rib" d="M10 30L56 45M10 50h46M10 70L56 55"/><path class="lip" d="M0 0h4.500v100H0z"/>
+            <defs>
+              <linearGradient id="steel" x2="0" y2="1"><stop offset="0" stop-color="#5d6669"/><stop offset=".22" stop-color="#f2f5f5"/><stop offset=".5" stop-color="#a3abad"/><stop offset=".8" stop-color="#5a6366"/><stop offset="1" stop-color="#2c3436"/></linearGradient>
+              <linearGradient id="grip" x2="0" y2="1"><stop offset="0" stop-color="#3a4346"/><stop offset=".2" stop-color="#6b7578"/><stop offset=".42" stop-color="#262d2f"/><stop offset="1" stop-color="#0b0f10"/></linearGradient>
+              <linearGradient id="clear" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".78"/><stop offset=".16" stop-color="#eef4f4" stop-opacity=".3"/><stop offset=".6" stop-color="#dfe8e8" stop-opacity=".2"/><stop offset=".86" stop-color="#52605f" stop-opacity=".34"/><stop offset="1" stop-color="#1c2626" stop-opacity=".5"/></linearGradient>
+            </defs>
+            <path fill="url(#steel)" d="M74 41h48v18H74z"/>
+            <path fill="url(#grip)" d="M118 36h74q9 0 9 9v10q0 9-9 9h-74q-3 0-3-3V39q0-3 3-3z"/>
+            <path class="notch" d="M130 38v24M138 38v24M146 38v24M154 38v24"/>
+            <path class="water" d="M8 7c8 2 14 7 22 16 11 13 20 18 34 19v16c-14 1-23 6-34 19-8 9-14 14-22 16z"/>
+            <path fill="url(#clear)" d="M4 1c12 0 19 7 28 17 11 13 20 18 34 19h4v26h-4c-14 1-23 6-34 19-9 10-16 17-28 17z"/>
+            <path class="rim" d="M5 2c11 1 18 7 27 17 11 13 20 18 34 19"/>
+            <path class="rib" d="M9 26c16 3 28 14 50 19M9 50h50M9 74c16-3 28-14 50-19"/>
+            <path fill="url(#grip)" d="M66 34h12q3 0 3 3v26q0 3-3 3H66z"/>
+            <path class="lip" d="M0 2q0-2 2-2h2q3 0 3 3v94q0 3-3 3H2q-2 0-2-2z"/><path class="shine" d="M1.700 4v92"/>
           </svg>
         </div>
         <span class="sample" hidden>Örnek görsel</span>

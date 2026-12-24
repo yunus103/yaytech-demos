@@ -19,7 +19,7 @@ Filled example with comments: `config.example.js`. Placeholders in `config.js` l
 | Field | Required | Source | Notes |
 | --- | --- | --- | --- |
 | business.name | yes | lead-finder | Exactly as on Google. The type (klinik, poliklinik, hastane) must match the licence; never upgrade it. |
-| business.shortName | yes | agent | Brand in the header, ≤ 14 characters looks best, two lines on phones at most. |
+| business.shortName | yes | agent | Brand in the header, ≤ 16 characters looks best, with the word "Veteriner", two lines on phones at most. |
 | business.phone | yes | lead-finder | Shown as given, `tel:` is derived. |
 | business.whatsapp | no | lead-finder | Digits only, starts with `90`. `""` when the number is a landline: the buttons turn into call buttons. |
 | business.address, mapsQuery | yes | lead-finder | `mapsQuery` = name + district, as typed into Google Maps. |

@@ -287,7 +287,7 @@ function visitRow(visit, i, plan, told) {
 }
 
 function planTitle(plan) {
-  const name = pet.name || `${cap(speciesName(plan.kind))}niz`;
+  const name = pet.name || { kedi: "Kediniz", kopek: "Köpeğiniz" }[plan.kind] || "Hayvanınız";
   if (isExample()) return [`Örnek: ${SITE.copy.calendar.exampleWeeks} haftalık bir ${speciesName(plan.kind)}`, "Doğum tarihini yazdığınızda günler sizinkine göre değişir."];
   const next = plan.visits[0];
   const missed = plan.past.filter(d => !d.done).length;

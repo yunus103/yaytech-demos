@@ -65,7 +65,7 @@ function initWipe() {
     const w = frame.clientWidth, h = frame.clientHeight, mid = (laneNo + 0.5) / LANES;
     const [x, y, len] = axis === "x" ? [at * w, mid * h, h / LANES] : [mid * w, at * h, w / LANES];
     nozzle.style.cssText = `--len:${len}px;transform:translate(${x}px,${y - len / 2}px)`;
-    nozzle.firstElementChild.style.transform = `rotate(${turn}deg)`;
+    nozzle.firstElementChild.style.transform = turn === 180 ? "scaleX(-1)" : `rotate(${turn}deg)`; // mirrored, so the light still comes from above
   }
 
   function begin(axis, laneNo, at) {
@@ -469,7 +469,7 @@ function submit() {
   state.sent = true; // before add: the store change it causes must not free the chosen slot
   const rec = YT.add({
     name: field("name"), phone: field("phone"), note: field("note"),
-    date: state.date, time: state.time, minutes: workMinutes() + (SITE.roadMinutes || 0),
+    date: state.date, time: state.time, window: windowText(w), minutes: workMinutes() + (SITE.roadMinutes || 0),
     // items stays empty: the panel would list the names a second time, without the counts.
     summary: [["Parçalar", piecesText()], ["Adres", field("address").replace(/\s+/g, " ")], ["Süre", `yaklaşık ${durationText(workMinutes())}`], ["İstenen saat", windowText(w)], price && ["Tutar", price]].filter(Boolean),
     ...(repeat && { due: addDays(state.date, repeat) }),

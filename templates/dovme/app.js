@@ -105,9 +105,9 @@ function renderSections() {
   $("#care").innerHTML = care.map(c => `<div><dt>${esc(c.when)}</dt><dd>${esc(c.text)}</dd></div>`).join("");
   $("#care-warning").textContent = careWarning || "";
 
-  const { rating, reviewCount } = SITE.business;
+  const { rating, reviewCount, ratingDate } = SITE.business;
   const reviews = SITE.reviews || [];
-  const score = rating && reviewCount ? `Google'da ${String(rating).replace(".", ",")} puan, ${reviewCount} yorum` : "";
+  const score = rating && reviewCount ? `Google'da ${String(rating).replace(".", ",")} puan, ${reviewCount} yorum${ratingDate ? ` (${ratingDate})` : ""}` : "";
   $("#rating").hidden = !score || reviews.length > 0;
   $("#score").textContent = score;
   $("#yorumlar").hidden = !reviews.length;
@@ -518,7 +518,8 @@ function renderBooking() {
 }
 
 function summaryRows() {
-  const artist = RESOURCES.length > 1 && ["Sanatçı tercihi", RESOURCES.find(r => r.id === state.artist)?.name || "Fark etmez"];
+  // The panel shows the artist of the booking itself, only an open choice is worth a row.
+  const artist = RESOURCES.length > 1 && !RESOURCES.some(r => r.id === state.artist) && ["Sanatçı tercihi", "Fark etmez"];
   const rows = isTattoo() ? [
     ["Bölge", state.touched ? areaName() : "Görüşmede belli olacak"],
     state.touched && ["Boyut", `${state.cm} cm`],

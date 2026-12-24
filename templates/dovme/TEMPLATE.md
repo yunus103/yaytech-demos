@@ -27,7 +27,7 @@ A demo with only name, phone, address and hours is complete: areas, styles, text
 | business.address, mapsQuery | yes | lead-finder | Use commas in the address, no slashes. mapsQuery: name + neighbourhood, as typed into Google Maps. |
 | business.instagram | no | lead-finder | Handle without `@`. `""` hides the button. |
 | business.mapsUrl | no | lead-finder | The Google listing, such as `https://maps.google.com/?cid=…`. Used for directions and for "Google yorumlarını okuyun". `""`: a search link is built from `mapsQuery`. |
-| business.rating, reviewCount | no | lead-finder | With both, one line under "Randevu alın": "Google'da 4,9 puan, 337 yorum" and a link to the reviews. Copy the current numbers from Google. Leave `null` if the rating is below 4.5. |
+| business.rating, reviewCount, ratingDate | no | lead-finder | `ratingDate` is the day the numbers were read ("24 Aralık 2026"). With both, one line under "Randevu alın": "Google'da 4,9 puan, 337 yorum" and a link to the reviews. Copy the current numbers from Google. Leave `null` if the rating is below 4.5. |
 | hours | no | lead-finder | Monday-first bookable hours, `[11, 24]`, `null` for a closed day. The calendar cannot pass midnight: a studio open until 01:00 gets 24 here and the true hour in `hoursText`. `null` when unknown (10 to 19 is then used). |
 | hoursText | no | agent | "Cumartesi 11:00 – 02:00, diğer günler 11:00 – 01:00": name the exception first and never write "her gün" beside it. Lines break only after ", ". `""` hides it. |
 | openPastMidnight | no | agent | `true` when the studio closes after midnight: "Daha geç saatler için WhatsApp'tan yazın." appears under the times, because the calendar ends at 24:00. |

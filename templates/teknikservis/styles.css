@@ -222,8 +222,10 @@ cite { display: block; margin-top: 6px; font-style: normal; color: var(--muted);
 .bar.away { transform: translateY(110%); visibility: hidden; transition: transform .2s, visibility 0s .2s; }
 .bar .btn { min-height: 50px; padding: 6px 14px; }
 .bar [data-bar="form"] { flex: 1; background: var(--ink); border-color: var(--ink); color: var(--bg); }
-.bar [data-bar="call"], .call-first .bar [data-bar="wa"] { display: none; }
+.bar [data-bar="call"], .bar [data-bar="wa"] svg, .call-first .bar [data-bar="wa"] span { display: none; }
 .call-first .bar [data-bar="call"] { display: inline-flex; flex: 1; }
+.call-first .bar [data-bar="wa"] { flex: 0 0 54px; padding: 0; }
+.call-first .bar [data-bar="wa"] svg { display: block; width: 28px; height: 28px; }
 .call-first .bar [data-bar="form"] { background: none; border-color: var(--rule); color: var(--ink); }
 
 /* Phones with the browser's own bars on screen. */

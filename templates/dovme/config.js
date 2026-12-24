@@ -11,7 +11,8 @@ const SITE = {
     mapsUrl: "",   // the Google listing; without it a search link is built from mapsQuery
     instagram: "",
     rating: null,
-    reviewCount: null
+    reviewCount: null,
+    ratingDate: ""
   },
 
   // Monday first, bookable hours: [open, close] or null for a closed day, 24 at the latest. The whole field is null when unknown (10 to 19 is then used).

@@ -26,7 +26,7 @@ panel: {
   itemLabel: "Hizmet", itemsTitle: "Hizmetler ve fiyatlar", itemsTab: "Fiyatlar", prices: true, // false: no price fields, only the on/off switch
   dateLabel: "etkinlik tarihi", // optional, Müşteriler tab; default "son <noun>"
   rowFields: ["Araç", "Plaka"], // optional, summary labels shown in every record row; "Kayıt ekle" asks for them too, or for addFields: [...] if given
-  arrival: 180,                 // optional, home visits: the time is the start of an arrival window of so many minutes, shown as "09:00 – 12:00", {aralik} in messages
+  arrival: 180,                 // optional, home visits: the time is the start of an arrival window of so many minutes, shown as "09:00 – 12:00", {aralik} in messages. A record can carry its own `window` text for {aralik} instead
   weekly: true,                 // optional: "Kayıt ekle" offers "Her hafta aynı saat"
   rangeWords: ["Araç gelecek", "Araç teslim edilecek"],   // optional, "range" only: what happens on the first and last day
   messages: {                   // WhatsApp texts; placeholders {ad} {tarih} {bitis} {saat} {aralik} {hizmet} {sonraki} {isletme} {adres} and any summary label, e.g. {Araç}

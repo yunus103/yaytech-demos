@@ -2,7 +2,7 @@
 // SITE.panel (see _shared/README.md) sets the wording, the resources and the WhatsApp messages per sector.
 (() => {
   const P = { noun: "randevu", itemsTitle: "Fiyatlar", prices: true, resources: [], messages: {}, ...SITE.panel };
-  P.messages = { decline: { label: "Başka gün öner", text: "Merhaba {ad}, {tarih} için yerimiz dolu. Size uyan başka bir günü yazar mısınız? {isletme}" }, ...P.messages };
+  P.messages = { decline: { label: "Başka gün öner", text: "Merhaba {ad}, {tarih} günü programımız dolu. Size uyan başka bir günü yazar mısınız? {isletme}" }, ...P.messages };
   const { esc, fmt, today, addDays, money, covers } = YT;
   const root = document.getElementById("panel");
   const cap = s => s.charAt(0).toLocaleUpperCase("tr") + s.slice(1);
@@ -42,7 +42,7 @@
   // A weekly record is about its next date, not its first one.
   const nextDate = r => { let day = r.date; while (r.weekly && day < today()) day = addDays(day, 7); return day; };
   const message = (key, r) => (P.messages[key]?.text || "")
-    .replace("{ad}", r.name).replace("{tarih}", long(nextDate(r))).replace("{saat}", r.time || "").replace("{aralik}", r.time ? span(r) : "").replace("{bitis}", long(r.endDate || r.date)).replace("{sonraki}", dueOf(r) ? long(dueOf(r)) : "").replace("{hizmet}", itemNames(r) || resName(r.resource)).replace("{isletme}", SITE.business.name).replace("{adres}", SITE.business.address || "")
+    .replace("{ad}", r.name).replace("{tarih}", long(nextDate(r))).replace("{saat}", r.time || "").replace("{aralik}", r.window || (r.time ? span(r) : "")).replace("{bitis}", long(r.endDate || r.date)).replace("{sonraki}", dueOf(r) ? long(dueOf(r)) : "").replace("{hizmet}", itemNames(r) || resName(r.resource)).replace("{isletme}", SITE.business.name).replace("{adres}", SITE.business.address || "")
     .replace(/\{([^{}]+)\}/g, (_, label) => facts(r).find(([k]) => k === label)?.[1] || "")
     .replace(/ {2,}/g, " ").replace(/ ([.,])(?!\.)/g, "$1");
 
@@ -274,7 +274,7 @@
       // Rows that repeat the old session or the old length would now be wrong; the date row shows the new range.
       const summary = moved.summary.map(row => row[0] === "Seans" && chosen?.label ? ["Seans", chosen.label] : row).filter(([k]) => !moved.endDate || !["Süre", "Teslim"].includes(k));
       const by = Math.round((YT.parse(f.date) - YT.parse(moved.date)) / 864e5);
-      YT.patch(moved.id, { ...f, minutes, summary, ...(moved.due && { due: addDays(moved.due, by) }), ...(moved.dates && { dates: moved.dates.map(d => addDays(d, by)) }) });
+      YT.patch(moved.id, { ...f, minutes, summary, window: "", ...(moved.due && { due: addDays(moved.due, by) }), ...(moved.dates && { dates: moved.dates.map(d => addDays(d, by)) }) });
       state.move = false;
       return drawSheet();
     }

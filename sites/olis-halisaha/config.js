@@ -72,7 +72,7 @@ const SITE = {
   panel: {
     noun: "maç", mode: "time", capacity: 1,
     weekly: true,
-    resourceLabel: "Saha",
+    resourceLabel: "Yer",
     resources: [...PITCHES, ...(SCHOOL ? [{ id: "okul", name: "Futbol okulu", capacity: 30 }] : [])],
     itemLabel: "Ücret grubu", itemsTitle: "Saha ücretleri", itemsTab: "Fiyatlar",
     rowFields: ["Kadro", "Tekrar", "Yaş"],

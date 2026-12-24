@@ -86,7 +86,7 @@ const SITE = {
   panel: {
     noun: "maç", mode: "time", capacity: 1,
     weekly: true,   // "Kayıt ekle" offers "Her hafta aynı saat"
-    resourceLabel: "Saha",
+    resourceLabel: "Yer",
     resources: [...PITCHES, ...(SCHOOL ? [{ id: "okul", name: "Futbol okulu", capacity: 30 }] : [])],   // the school never takes a pitch hour
     itemLabel: "Ücret grubu", itemsTitle: "Saha ücretleri", itemsTab: "Fiyatlar",
     rowFields: ["Kadro", "Tekrar", "Yaş"],

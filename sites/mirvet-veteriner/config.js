@@ -1,7 +1,7 @@
 const SITE = {
   business: {
     name: "Mirvet Veteriner Kliniği",
-    shortName: "Mirvet",
+    shortName: "Mirvet Veteriner",
     phone: "0532 669 98 38",
     whatsapp: "905326699838",
     address: "Marmara Mahallesi, Yurt Caddesi, Asmalı Hayat Sitesi, 20/1 Dükkan, 34524 Beylikdüzü / İstanbul",

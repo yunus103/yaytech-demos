@@ -11,7 +11,8 @@ const SITE = {
     mapsUrl: "https://maps.google.com/?cid=14885487535082125296",   // the Google listing; without it a search link is built from mapsQuery
     instagram: "",
     rating: 4.9,
-    reviewCount: 337
+    reviewCount: 337,
+    ratingDate: "24 Aralık 2026"
   },
 
   // Monday first, bookable hours. The studio is open until 01:00 (Saturday 02:00); the calendar cannot pass midnight, so 24 is the end here.

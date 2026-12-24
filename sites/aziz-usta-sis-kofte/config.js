@@ -47,7 +47,7 @@ const SITE = {
       image: { src: "/_t/restoran/media/sis-kofte.webp", alt: "Tabakta şiş köfte, közlenmiş biber ve domates, sumaklı soğan ve lavaş", sample: true }
     },
     {
-      id: "sis-kofte-bucuk", group: "Izgara", name: "Şiş köfte, bir buçuk porsiyon", unit: "", price: null,
+      id: "sis-kofte-bucuk", group: "Izgara", name: "Bir buçuk porsiyon şiş köfte", unit: "", price: null,
       desc: "Aynı tabak, bir buçuk porsiyon köfteyle.",
       ingredients: "Dana ve kuzu kıyma, soğan, galeta unu (buğday), tuz, kimyon, karabiber, pul biber. Yanında lavaş (buğday unu, su, tuz), domates, sivri biber, maydanoz, sumak.",
       allergens: ["gluten"], kcal: null
@@ -166,7 +166,7 @@ const SITE = {
       decline: { label: "Yer yok", resources: ["masa"], text: "Merhaba {ad}, {tarih} saat {saat} için boş masamız kalmadı. Size uyan başka bir saat yazarsanız bakalım. {isletme}" },
       accepted: { label: "Sipariş alındı", on: ["ok"], resources: ["gelal"], text: "Merhaba {ad}, siparişinizi aldık: {Sipariş}. Toplam: {Toplam}. Alacağınız saat: {Alacağı saat}. Hazır olunca haber vereceğiz. {isletme}" },
       ready: { label: "Sipariş hazır", resources: ["gelal"], text: "Merhaba {ad}, siparişiniz hazır, gelip alabilirsiniz. {isletme}" },
-      refused: { label: "Hazırlanamıyor", on: ["off"], resources: ["gelal"], text: "Merhaba {ad}, siparişinizi bugün hazırlayamıyoruz, kusura bakmayın. {isletme}" }
+      refused: { label: "Hazırlanamıyor", on: ["off"], resources: ["gelal"], text: "Merhaba {ad}, {tarih} için istediğiniz siparişi hazırlayamıyoruz, kusura bakmayın. {isletme}" }
     },
     samples: [
       { name: "Masa 5", inDays: 0, resource: "salon", status: "new", summary: [["İstek", "Garson çağırıyor"], ["Saat", "13:20"], ["Nereden", "Masadaki karekodu okutup \"Garson çağırın\" düğmesine bastı"]] },

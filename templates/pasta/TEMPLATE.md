@@ -50,7 +50,7 @@ A demo with only name, phone, address and hours is complete: fillings, sizes, ph
 | startItem | no | agent | id of the slice shown large at the start. The middle of the row looks best. |
 | gallery[] | no | inbox | See below. |
 | panel.capacity | yes | user | Cakes that can be made for one day. Default 4. |
-| panel.rowFields | no | template | Keep. The words must match the `summary` labels in `app.js`: Kişi, Boy, Ne için, Model, Renk ve tema, Yazı, Yanında (extras), Alerji or Alerji bilgisi, Teslim, Adres. |
+| panel.rowFields | no | template | Keep. The words must match the `summary` labels in `app.js`: Kişi, Boy, Ne için, Model, Renk ve tema, Yazı, Yanında (extras), Dikkat (allergy) or Alerji bilgisi, Teslim, Adres. |
 | panel.messages | no | template | Placeholders: `{ad} {tarih} {saat} {hizmet} {isletme}` and the labels above, each once per message. `ready` is for customers who come, `onWay` for deliveries. "Fiyatı ... TL" in `design` is the gap the owner fills in. |
 | panel.samples | no | template | Sample orders, marked "örnek". Use only item ids that exist. Four on one day show a full day; if you change `capacity`, change their number too. The two with `dueInDays` fill the list "Geçen yılın pastaları". |
 | reviews[] | no | leave `[]` | `{ who, text }`. Off by default, see "Reviews". |

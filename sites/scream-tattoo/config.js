@@ -9,7 +9,8 @@ const SITE = {
     mapsUrl: "https://maps.google.com/?cid=14885487535082125296",
     instagram: "",
     rating: 4.9,
-    reviewCount: 337
+    reviewCount: 337,
+    ratingDate: "24 Aralık 2026"
   },
 
   hours: [[11, 24], [11, 24], [11, 24], [11, 24], [11, 24], [11, 24], [11, 24]],

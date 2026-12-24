@@ -50,15 +50,16 @@ h2 { font-size: 29px; }
 .wipe-dirty { z-index: 1; }
 .wipe-dirty.under { z-index: -1; }
 .wipe .sample { z-index: 2; }
-.nozzle { position: absolute; z-index: 3; left: 0; top: 0; height: var(--len); width: 0; opacity: 0; transition: opacity .2s; pointer-events: none; will-change: transform; }
+.nozzle { position: absolute; z-index: 3; left: 0; top: 0; height: var(--len); width: 0; opacity: 0; transition: opacity .2s; pointer-events: none; will-change: transform; filter: drop-shadow(0 5px 4px rgb(0 0 0 / .38)); }
 .nozzle.on { opacity: 1; }
 .nozzle svg { position: absolute; left: 0; top: 0; height: 100%; width: auto; transform-origin: 0 50%; transition: transform .16s ease-out; overflow: visible; }
-.nozzle .head { fill: rgb(255 255 255 / .34); stroke: rgb(255 255 255 / .95); stroke-width: 2; stroke-linejoin: round; }
-.nozzle .rib { fill: none; stroke: rgb(255 255 255 / .55); stroke-width: 1.2; }
+.nozzle .rim { fill: none; stroke: rgb(255 255 255 / .9); stroke-width: 1.6; stroke-linecap: round; }
+.nozzle .rib { fill: none; stroke: rgb(255 255 255 / .38); stroke-width: 1.4; stroke-linecap: round; }
+.nozzle .notch { fill: none; stroke: rgb(0 0 0 / .45); stroke-width: 2; }
 .nozzle .water { fill: #6d4d2a; opacity: 0; transition: opacity .5s; }
 .nozzle.dirty .water { opacity: .72; transition-duration: .08s; }
-.nozzle .lip { fill: var(--ink); }
-.nozzle .shade { fill: rgb(0 0 0 / .2); }
+.nozzle .lip { fill: #14191a; }
+.nozzle .shine { fill: none; stroke: rgb(255 255 255 / .28); stroke-width: 1; }
 .wipe-line { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 var(--pad); font-size: 15px; font-weight: 600; background: var(--ink); color: var(--bg); }
 .wipe-line button { min-height: 44px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .wipe-line input { position: absolute; left: var(--pad); right: var(--pad); bottom: 100%; width: calc(100% - 2 * var(--pad)); height: 44px; margin: 0; accent-color: var(--accent); z-index: 4; }

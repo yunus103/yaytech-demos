@@ -85,8 +85,8 @@ const SITE = {
     itemLabel: "Parça", itemsTitle: "Parça fiyatları", itemsTab: "Fiyatlar",
     rowFields: ["Parçalar", "Adres"],
     messages: {
-      confirm: { label: "Onay mesajı", text: "Merhaba {ad}, randevunuz onaylandı. {tarih} günü saat {saat} civarında adresinizde oluruz. Biz gelmeden koltuğun üstünü boşaltmanız yeterli, yakında bir priz ve su olsun. {isletme}" },
-      remind: { label: "Hatırlatma", text: "Merhaba {ad}, {tarih} günü saat {saat} civarında yıkama için geliyoruz. Bir değişiklik varsa bu mesaja yazmanız yeterli. {isletme}" },
+      confirm: { label: "Onay mesajı", text: "Merhaba {ad}, randevunuz onaylandı. {tarih} günü adresinize geliyoruz, geliş saatimiz {aralik}. Biz gelmeden koltuğun üstünü boşaltmanız yeterli, yakında bir priz ve su olsun. {isletme}" },
+      remind: { label: "Hatırlatma", text: "Merhaba {ad}, {tarih} günü yıkama için geliyoruz, geliş saatimiz {aralik}. Bir değişiklik varsa bu mesaja yazmanız yeterli. {isletme}" },
       road: { label: "Yoldayız", on: ["ok"], text: "Merhaba {ad}, yola çıktık, adresinize geliyoruz. {isletme}" },
       dry: { label: "Kuruma bilgisi", on: ["done"], text: "Merhaba {ad}, yıkama bitti. Pencereyi açık tutun, kumaş tamamen kuruyana kadar oturmayın ve üstüne örtü sermeyin. Bir sorunuz olursa bu numaraya yazabilirsiniz. {isletme}" },
       again: { label: "Yıllık yıkama", on: ["done"], text: "Merhaba {ad}, {tarih} günü evinize yıkama için gelmiştik, üzerinden yaklaşık bir yıl geçti. Yeniden yıkatmak isterseniz size uyan günü yazın, yer ayıralım. {isletme}" }

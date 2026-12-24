@@ -14,7 +14,7 @@ const SITE = {
   },
 
   hours: [[8, 24], [8, 24], [8, 24], [8, 24], [8, 24], [8, 24], [8, 24]],
-  hoursText: "Her gün 08:00 – 24:00, perşembe 24 saat açık",
+  hoursText: "Perşembe 24 saat, diğer günler 08:00 – 24:00",
 
   theme: { bg: "#FFFFFF", surface: "#C9DB9A", accent: "#B3123F", onAccent: "#FFFFFF", ink: "#35180F" },
 
@@ -103,10 +103,10 @@ const SITE = {
     resources: [],
     itemLabel: "İç", itemsTitle: "İçler ve kişi başı fiyatlar", itemsTab: "Fiyatlar",
     dateLabel: "son teslim",
-    rowFields: ["Kişi", "Boy", "Yanında", "Alerji"],
+    rowFields: ["Kişi", "Boy", "Yanında", "Dikkat"],
 
     messages: {
-      confirm: { label: "Sipariş onayı", text: "Merhaba {ad}, siparişinizi aldık. {tarih}, saat {saat}. İç: {hizmet}. Pasta: {Kişi}, {Boy} {Yanında}. Üzerindeki yazı: {Yazı}. Alerji: {Alerji}{Alerji bilgisi}. Teslim: {Teslim}. Yanlış bir şey varsa bugün yazmanız yeterli. {isletme}" },
+      confirm: { label: "Sipariş onayı", text: "Merhaba {ad}, siparişinizi aldık. {tarih}, saat {saat}. İç: {hizmet}. Pasta: {Kişi}, {Boy} {Yanında}. Üzerindeki yazı: {Yazı}. {Dikkat}{Alerji bilgisi}. Teslim: {Teslim}. Yanlış bir şey varsa bugün yazmanız yeterli. {isletme}" },
       design: { label: "Tasarım onayı", on: ["new", "ok"], text: "Merhaba {ad}, pastanızın tasarımını gönderiyorum. Fiyatı ... TL. Renk, yazı ve boy uygunsa \"onaylıyorum\" yazın, hazırlığa ona göre başlayalım. {isletme}" },
       deposit: { label: "Kapora", on: ["ok"], text: "Merhaba {ad}, {tarih} tarihli pastanız için günü ayırdık. Siparişin kesinleşmesi için kapora bilgisini birazdan yazıyorum. {isletme}" },
       ready: { label: "Pasta hazır, müşteri alacak", on: ["ok"], text: "Merhaba {ad}, pastanız hazır, saat {saat} için bekliyoruz. Kutuyu arabada düz zeminde taşıyın, koltuğa koymayın. Servise kadar buzdolabında saklayın. {isletme}" },
@@ -121,16 +121,16 @@ const SITE = {
     },
     samples: [
       { name: "Gizem A.", inDays: 6, time: "15:00", minutes: 30, items: ["meyve"], status: "new", note: "",
-        summary: [["Kişi", "25 kişi"], ["Boy", "tek kat, 28 cm"], ["Ne için", "Doğum günü"], ["Renk ve tema", "Açık mavi ve beyaz, üzerinde balina"], ["Yazı", "İyi ki doğdun Mert"], ["Alerji", "Bir çocukta fındık alerjisi var"], ["Teslim", "işletmeden alınacak"]] },
-      { name: "Sevgi D.", inDays: 0, time: "13:00", minutes: 30, items: ["fistik"], summary: [["Kişi", "20 kişi"], ["Boy", "tek kat, 24 cm"], ["Ne için", "Doğum günü"], ["Yazı", "Nice yıllara Ali"], ["Alerji bilgisi", "belirtilmedi"], ["Teslim", "işletmeden alınacak"]] },
-      { name: "Merve K.", inDays: 0, time: "17:30", minutes: 30, items: ["cikolata"], summary: [["Kişi", "35 kişi"], ["Boy", "iki kat, 26 ve 18 cm"], ["Ne için", "Nişan ve söz"], ["Yazı", "Merve ve Can"], ["Alerji bilgisi", "belirtilmedi"], ["Teslim", "adrese teslim"]] },
-      { name: "Hakan T.", inDays: 1, time: "12:00", minutes: 30, items: ["cikolata"], summary: [["Kişi", "15 kişi"], ["Boy", "tek kat, 22 cm"], ["Ne için", "Doğum günü"], ["Yazı", "Defne 5 yaşında"], ["Yanında", "+ 18 butik kurabiye"], ["Alerji bilgisi", "belirtilmedi"], ["Teslim", "işletmeden alınacak"]] },
-      { name: "Esra Y.", inDays: 1, time: "16:00", minutes: 30, items: ["limon"], summary: [["Kişi", "10 kişi"], ["Boy", "tek kat, 18 cm"], ["Ne için", "Yıl dönümü"], ["Yazı", "yok"], ["Alerji bilgisi", "belirtilmedi"], ["Teslim", "işletmeden alınacak"]] },
+        summary: [["Kişi", "25 kişi"], ["Boy", "tek kat, 28 cm"], ["Ne için", "Doğum günü"], ["Renk ve tema", "Açık mavi ve beyaz, üzerinde balina"], ["Yazı", "İyi ki doğdun Mert"], ["Dikkat", "Bir çocukta fındık alerjisi var"], ["Teslim", "işletmeden alınacak"]] },
+      { name: "Sevgi D.", inDays: 0, time: "13:00", minutes: 30, items: ["fistik"], summary: [["Kişi", "20 kişi"], ["Boy", "tek kat, 24 cm"], ["Ne için", "Doğum günü"], ["Yazı", "Nice yıllara Ali"], ["Alerji bilgisi", "Alerji belirtilmedi"], ["Teslim", "işletmeden alınacak"]] },
+      { name: "Merve K.", inDays: 0, time: "17:30", minutes: 30, items: ["cikolata"], summary: [["Kişi", "35 kişi"], ["Boy", "iki kat, 26 ve 18 cm"], ["Ne için", "Nişan ve söz"], ["Yazı", "Merve ve Can"], ["Alerji bilgisi", "Alerji belirtilmedi"], ["Teslim", "adrese teslim"]] },
+      { name: "Hakan T.", inDays: 1, time: "12:00", minutes: 30, items: ["cikolata"], summary: [["Kişi", "15 kişi"], ["Boy", "tek kat, 22 cm"], ["Ne için", "Doğum günü"], ["Yazı", "Defne 5 yaşında"], ["Yanında", "+ 18 butik kurabiye"], ["Alerji bilgisi", "Alerji belirtilmedi"], ["Teslim", "işletmeden alınacak"]] },
+      { name: "Esra Y.", inDays: 1, time: "16:00", minutes: 30, items: ["limon"], summary: [["Kişi", "10 kişi"], ["Boy", "tek kat, 18 cm"], ["Ne için", "Yıl dönümü"], ["Yazı", "yok"], ["Alerji bilgisi", "Alerji belirtilmedi"], ["Teslim", "işletmeden alınacak"]] },
 
-      { name: "Buse Ç.", inDays: 9, time: "11:00", minutes: 30, items: ["meyve"], summary: [["Kişi", "20 kişi"], ["Boy", "tek kat, 24 cm"], ["Ne için", "Baby shower"], ["Yazı", "yok"], ["Alerji bilgisi", "belirtilmedi"], ["Teslim", "işletmeden alınacak"]] },
-      { name: "Onur S.", inDays: 9, time: "13:00", minutes: 30, items: ["fistik"], summary: [["Kişi", "50 kişi"], ["Boy", "iki kat, 30 ve 20 cm"], ["Ne için", "Nişan ve söz"], ["Yazı", "yok"], ["Alerji bilgisi", "belirtilmedi"], ["Teslim", "işletmeden alınacak"]] },
-      { name: "Nihal B.", inDays: 9, time: "15:00", minutes: 30, items: ["karamel"], summary: [["Kişi", "12 kişi"], ["Boy", "tek kat, 22 cm"], ["Ne için", "Doğum günü"], ["Yazı", "yok"], ["Alerji bilgisi", "belirtilmedi"], ["Teslim", "işletmeden alınacak"]] },
-      { name: "Tolga E.", inDays: 9, time: "18:00", minutes: 30, items: ["cikolata"], summary: [["Kişi", "30 kişi"], ["Boy", "tek kat, 28 cm"], ["Ne için", "Doğum günü"], ["Yazı", "yok"], ["Alerji bilgisi", "belirtilmedi"], ["Teslim", "işletmeden alınacak"]] },
+      { name: "Buse Ç.", inDays: 9, time: "11:00", minutes: 30, items: ["meyve"], summary: [["Kişi", "20 kişi"], ["Boy", "tek kat, 24 cm"], ["Ne için", "Baby shower"], ["Yazı", "yok"], ["Alerji bilgisi", "Alerji belirtilmedi"], ["Teslim", "işletmeden alınacak"]] },
+      { name: "Onur S.", inDays: 9, time: "13:00", minutes: 30, items: ["fistik"], summary: [["Kişi", "50 kişi"], ["Boy", "iki kat, 30 ve 20 cm"], ["Ne için", "Nişan ve söz"], ["Yazı", "yok"], ["Alerji bilgisi", "Alerji belirtilmedi"], ["Teslim", "işletmeden alınacak"]] },
+      { name: "Nihal B.", inDays: 9, time: "15:00", minutes: 30, items: ["karamel"], summary: [["Kişi", "12 kişi"], ["Boy", "tek kat, 22 cm"], ["Ne için", "Doğum günü"], ["Yazı", "yok"], ["Alerji bilgisi", "Alerji belirtilmedi"], ["Teslim", "işletmeden alınacak"]] },
+      { name: "Tolga E.", inDays: 9, time: "18:00", minutes: 30, items: ["cikolata"], summary: [["Kişi", "30 kişi"], ["Boy", "tek kat, 28 cm"], ["Ne için", "Doğum günü"], ["Yazı", "yok"], ["Alerji bilgisi", "Alerji belirtilmedi"], ["Teslim", "işletmeden alınacak"]] },
 
       { name: "Aylin M.", inDays: -355, dueInDays: 1, time: "14:00", minutes: 30, items: ["fistik"], status: "done", summary: [["Kişi", "20 kişi"], ["Boy", "tek kat, 24 cm"], ["Ne için", "Doğum günü"], ["Yazı", "İyi ki doğdun Ege"]] },
       { name: "Serkan U.", inDays: -347, dueInDays: 9, time: "16:00", minutes: 30, items: ["cikolata"], status: "done", summary: [["Kişi", "30 kişi"], ["Boy", "tek kat, 28 cm"], ["Ne için", "Doğum günü"], ["Yazı", "Nice yıllara Zeynep"]] }

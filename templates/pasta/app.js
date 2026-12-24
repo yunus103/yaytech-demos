@@ -325,7 +325,7 @@ const summary = () => [
   ["Renk ve tema", order.look],
   ["Yazı", order.text || "yok"],
   ["Yanında", extrasText()],
-  allergyText() ? ["Alerji", allergyText()] : ["Alerji bilgisi", "belirtilmedi"],
+  allergyText() ? ["Dikkat", allergyText()] : ["Alerji bilgisi", "Alerji belirtilmedi"],
   ["Teslim", order.delivery ? "adrese teslim" : "işletmeden alınacak"],
   order.delivery && ["Adres", order.address],
   isYearly() && ["Seneye hatırlatma", "istiyor"],
@@ -334,7 +334,7 @@ const extrasText = () => extras().filter(i => order.extras[i.id]).map(i => `+ ${
 // The panel's day list shows the value without its label, and "fındık" alone would read like an ingredient.
 function allergyText() {
   const text = order.allergy.replace(/[.\s]+$/, "");
-  return text && !/alerji/i.test(text) ? `${text} (alerji)` : text;
+  return text && !/alerji/i.test(text) ? `Alerji: ${text}` : text;
 }
 const isYearly = () => Boolean(occasion()?.yearly && $("#yearly").checked);
 
