@@ -16,15 +16,24 @@
   const sameList = P.resources.length > 0 && P.resources.every(r => (SITE.items || []).some(i => i.id === r.id));
   const stateText = r => ({ new: "Onay bekliyor", ok: "Onaylandı", done: "Tamamlandı", off: r.was === "new" ? "Reddedildi" : "İptal edildi" })[r.status];
   const resName = id => P.resources.find(r => r.id === id)?.name || "";
-  const itemNames = r => r.items.map(id => (SITE.items || []).find(i => i.id === id)?.name).filter(Boolean).join(", ");
+  const itemNames = r => r.items.map(id => itemOf(id)?.name).filter(Boolean).join(", ");
   const when = r => [fmt(r.date, { day: "numeric", month: "long", weekday: "short", ...(isFar(r.date) && { year: "numeric" }) }), r.endDate && `– ${fmt(r.endDate, { day: "numeric", month: "long" })}`, r.time].filter(Boolean).join(" ");
   const people = () => YT.list().filter(r => !r.blocked);
   const covers = (r, day) => r.date <= day && (r.endDate || r.date) >= day;
   const byTime = (a, b) => (a.time || "").localeCompare(b.time || "");
 
-  // {ad} {tarih} {bitis} {saat} {hizmet} {isletme} are the only placeholders messages may use.
+  // Past customers to call back: a record's own `due` date, or its date plus the longest `repeatDays` of its items.
+  const itemOf = id => (SITE.items || []).find(i => i.id === id);
+  const dueOf = r => { const days = Math.max(0, ...r.items.map(id => itemOf(id)?.repeatDays || 0)); return r.due || (days ? addDays(r.endDate || r.date, days) : ""); };
+  const sameCustomer = (a, b) => (YT.digits(a.phone) || a.name) === (YT.digits(b.phone) || b.name);
+  const recalls = () => people().filter(r => ["ok", "done"].includes(r.status) && !r.recalled && r.date < today() && dueOf(r) && dueOf(r) <= addDays(today(), 14)
+    && !people().some(x => x.date > r.date && x.status !== "off" && sameCustomer(x, r) && (!r.items.length || x.items.some(id => r.items.includes(id))))).sort((a, b) => dueOf(a).localeCompare(dueOf(b)));
+  const isRecall = r => recalls().some(x => x.id === r.id);
+
+  // {ad} {tarih} {bitis} {saat} {hizmet} {sonraki} {isletme} and {<summary label>}, e.g. {Araç}, are the placeholders messages may use.
   const message = (key, r) => (P.messages[key]?.text || "")
-    .replace("{ad}", r.name).replace("{tarih}", long(r.date)).replace("{saat}", r.time || "").replace("{bitis}", long(r.endDate || r.date)).replace("{hizmet}", itemNames(r) || resName(r.resource)).replace("{isletme}", SITE.business.name)
+    .replace("{ad}", r.name).replace("{tarih}", long(r.date)).replace("{saat}", r.time || "").replace("{bitis}", long(r.endDate || r.date)).replace("{sonraki}", dueOf(r) ? long(dueOf(r)) : "").replace("{hizmet}", itemNames(r) || resName(r.resource)).replace("{isletme}", SITE.business.name)
+    .replace(/\{([^{}]+)\}/g, (_, label) => r.summary.find(([k]) => k === label)?.[1] || "")
     .replace(/ {2,}/g, " ").replace(/ ([.,])/g, "$1");
 
   // ---- pieces ----
@@ -55,12 +64,16 @@
       const tomorrow = addDays(today(), 1);
       const next = all.filter(r => r.status === "ok" && covers(r, tomorrow)).sort(byTime);
       const later = all.filter(r => r.status === "ok" && r.date > tomorrow).sort((a, b) => a.date.localeCompare(b.date));
+      const due = P.recall ? recalls() : [];
       return `
         <section><h2>Onay bekleyenler${fresh.length ? ` (${fresh.length})` : ""}</h2>${listOf(fresh, `Şu an bekleyen ${P.noun} yok. Siteden gelen talepler buraya düşer.`)}</section>
         <section><h2>Bugün</h2>${listOf(now, `Bugün için onaylı ${P.noun} yok.`, today())}</section>
         <section><h2>Yarın</h2>${listOf(next, `Yarın için onaylı ${P.noun} yok.`, tomorrow)}
           ${next.length && P.messages.remind ? `<p class="hint">Hatırlatma göndermek için bir kayda dokunun.</p>` : ""}</section>
-        ${later.length ? `<section><h2>Sonraki günler</h2>${listOf(later, "")}</section>` : ""}`;
+        ${later.length ? `<section><h2>Sonraki günler</h2>${listOf(later, "")}</section>` : ""}
+        ${due.length ? `<section><h2>${esc(P.recall.title)}</h2><p class="hint">${esc(P.recall.hint)}</p><ul class="recs">${due.map(r => `
+          <li class="rec"><button type="button" class="rec-main" data-open="${r.id}"><span class="rec-when"><small>${short(dueOf(r))}</small></span>
+            <span class="rec-body"><b>${esc(r.name)}</b><small>${esc([itemNames(r), ...r.summary.filter(([k]) => P.rowFields?.includes(k)).map(([, v]) => v)].filter(Boolean).join(", "))}</small></span><span class="mark">${r.sample ? "örnek" : ""}</span></button></li>`).join("")}</ul></section>` : ""}`;
     },
     takvim() {
       const first = YT.parse(`${state.month}-01`);
@@ -104,9 +117,9 @@
     },
     fiyat() {
       return `<section><h2>${P.itemsTitle}</h2><p class="hint">Yazdığınız fiyat sitede hemen görünür, boş bırakırsanız fiyat yazmaz. Sağdaki anahtarı kapatırsanız o satır sitede görünmez.</p>
-        <ul class="recs prices">${YT.items({ all: true }).map(it => `
+        <ul class="recs prices">${YT.items({ all: true }).map((it, i, all) => `${it.group && it.group !== all[i - 1]?.group ? `<li class="group">${esc(it.group)}</li>` : ""}
           <li class="rec"><span class="rec-body"><b>${esc(it.name)}</b>${it.unit ? `<small>${esc(it.unit)}</small>` : ""}</span>
-            <label class="price"><input inputmode="numeric" data-price="${it.id}" value="${it.price ?? ""}" placeholder="Fiyat" aria-label="${esc(it.name)} fiyatı"><span>TL</span></label>
+            <label class="price"><input inputmode="numeric" data-price="${it.id}" value="${it.price?.toLocaleString("tr-TR") ?? ""}" placeholder="Fiyat" aria-label="${esc(it.name)} fiyatı"><span>TL</span></label>
             <label class="switch"><input type="checkbox" data-visible="${it.id}" ${it.hidden ? "" : "checked"} aria-label="${esc(it.name)} sitede görünsün"><i></i></label></li>`).join("")}</ul></section>`;
     },
   };
@@ -119,18 +132,21 @@
     const rows = [["Tarih", when(r)], itemNames(r) && [P.itemLabel || "Hizmet", itemNames(r)], resName(r.resource) && [P.resourceLabel || "Kişi", resName(r.resource)], ...r.summary, r.note && ["Not", r.note]].filter(Boolean);
     const shown = { confirm: ["ok"], remind: ["ok"], decline: ["off"] };
     const keys = Object.keys(P.messages).filter(k => (P.messages[k].on || shown[k] || ["ok", "done"]).includes(r.status) && (!P.messages[k].resources || P.messages[k].resources.includes(r.resource)));
+    const recall = P.recall && isRecall(r);
+    if (P.recall) keys.splice(0, keys.length, ...(recall ? [P.recall.message] : keys.filter(k => k !== P.recall.message)));
     const send = (k, main) => !YT.digits(r.phone) ? `<small>${r.sample ? "Örnek kayıt olduğu için telefon numarası yok." : "Telefon numarası girilmemiş."}</small>`
       : `<a class="btn ${main ? "" : "small line"}" href="${YT.wa(r.phone, message(k, r))}" target="_blank" rel="noopener">WhatsApp'tan gönder</a>`;
     const clash = r.status === "new" && !YT.isFree(r);
     return `
       <h2 tabindex="-1" autofocus>${esc(r.name)}</h2>
       <p class="state" data-status="${r.status}">${stateText(r)}${r.was ? `<button type="button" data-undo>Geri al</button>` : ""}</p>
-      <dl>${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}${r.phone ? `<div><dt>Telefon</dt><dd><a href="tel:${esc(r.phone.replace(/[^\d+]/g, ""))}">${esc(r.phone)}</a></dd></div>` : ""}</dl>
+      <dl>${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${k === "Adres" ? `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v)}" target="_blank" rel="noopener">${esc(v)}</a>` : esc(v)}</dd></div>`).join("")}${r.phone ? `<div><dt>Telefon</dt><dd><a href="tel:${esc(r.phone.replace(/[^\d+]/g, ""))}">${esc(r.phone)}</a></dd></div>` : ""}</dl>
       ${r.photos?.length ? `<div class="photos">${r.photos.map(p => `<img src="${p}" alt="Müşterinin gönderdiği fotoğraf">`).join("")}</div>` : ""}
       ${clash ? `<p class="closed-note">Bu zaman dolu, kapalı veya geçmişte. Onaylamadan önce takvime bakın.</p>` : ""}
       ${r.status === "new" ? `<div class="actions"><button type="button" class="btn" data-set="ok">Onayla</button><button type="button" class="btn line" data-set="off">Reddet</button><button type="button" class="btn line" data-move>Tarihi değiştir</button></div>` : ""}
       ${keys.length ? `<h3>${r.status === "new" ? "Hazır mesaj" : "Müşteriye hazır mesaj"}</h3>${keys.map((k, i) => `
         <div class="msg"><b>${esc(P.messages[k].label)}</b><p>${esc(message(k, r))}</p>${send(k, i === 0)}</div>`).join("")}` : ""}
+      ${recall ? `<div class="actions"><button type="button" class="btn line" data-recalled>Haber verdim, listeden çıkar</button></div>` : ""}
       ${r.status === "ok" ? `<div class="actions"><button type="button" class="btn line" data-move>Tarihi değiştir</button>${r.date <= today() ? `<button type="button" class="btn line" data-set="done">İşi tamamlandı say</button>` : ""}<button type="button" class="btn line" data-set="off">İptal et</button></div>` : ""}`;
   };
   // Halls work in sessions and visits in fixed times: a resource may list its own `times`.
@@ -195,6 +211,7 @@
     set: v => { YT.patch(state.sheet, { status: v, was: YT.list().find(r => r.id === state.sheet).status }); drawSheet(); },
     undo: () => { YT.patch(state.sheet, { status: YT.list().find(r => r.id === state.sheet).was, was: null }); drawSheet(); },
     move: () => { state.move = true; drawSheet(); },
+    recalled: () => { YT.patch(state.sheet, { recalled: true }); dialog.close(); },
     close: () => dialog.close(),
     clear: () => YT.clearSamples(),
   };

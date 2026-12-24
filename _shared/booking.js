@@ -1,8 +1,9 @@
 // Demo booking store shared by every template that has an owner panel.
 // Records live in this browser's localStorage only: nothing reaches the business. A sold site swaps this file for a real backend.
 //
-// Record: { id, status, createdAt, name, phone, note, date, endDate?, time?, minutes?, resource?, items: [id], summary: [[label, value]], photos?: [dataURL], sample?, blocked? }
+// Record: { id, status, createdAt, name, phone, note, date, endDate?, time?, minutes?, resource?, items: [id], summary: [[label, value]], photos?: [dataURL], due?, sample?, blocked? }
 //   status: "new" | "ok" | "done" | "off". blocked: true marks time the owner closed (no customer).
+//   due is the day to call this customer back (next vaccine, next service); without it the panel uses repeatDays of the items.
 //   date/endDate are "YYYY-MM-DD", time is "HH:MM". Without a time the record takes the whole day; endDate makes it a range (inclusive).
 const YT = (() => {
   const KEY = `yt_book_${SITE.business.name}`;
@@ -25,9 +26,9 @@ const YT = (() => {
     for (let i = 0; i < 7; i++) if (hoursFor(addDays(date, i))) return addDays(date, i);
     return date;
   };
-  const sampleDates = ({ inDays = 0, days }) => {
+  const sampleDates = ({ inDays = 0, days, dueInDays }) => {
     const date = nextOpenDay(addDays(today(), inDays));
-    return { date, ...(days > 1 && { endDate: addDays(date, days - 1) }) };
+    return { date, ...(days > 1 && { endDate: addDays(date, days - 1) }), ...(dueInDays != null && { due: addDays(today(), dueInDays) }) };
   };
   const seed = () => ({
     records: (CONF.samples || []).map((sample, i) => {

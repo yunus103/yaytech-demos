@@ -11,7 +11,9 @@ Templates own their booking UI; only the store and the panel are shared. Nothing
 ## Config
 ```js
 items: [ // services, packages or cars; the owner edits price and visibility in the panel
-  { id: "kesim", name: "Saç kesimi", price: null, minutes: 45, unit: "kişi başı" }
+  { id: "kesim", name: "Saç kesimi", price: null, minutes: 45, unit: "kişi başı",
+    group: "Saç",               // optional heading in the panel's price list; keep items of one group together
+    repeatDays: 180 }           // optional: call the customer back this many days later (see recall)
 ],
 panel: {
   noun: "randevu",              // lowercase, used in sentences: "Bugün için onaylı randevu yok."
@@ -25,13 +27,16 @@ panel: {
   dateLabel: "etkinlik tarihi", // optional, Müşteriler tab; default "son <noun>"
   rowFields: ["Araç", "Plaka"], // optional, summary labels shown in every record row
   rangeWords: ["Araç gelecek", "Araç teslim edilecek"],   // optional, "range" only: what happens on the first and last day
-  messages: {                   // WhatsApp texts; placeholders {ad} {tarih} {bitis} {saat} {hizmet} {isletme}
+  messages: {                   // WhatsApp texts; placeholders {ad} {tarih} {bitis} {saat} {hizmet} {sonraki} {isletme} and any summary label, e.g. {Araç}
     confirm: { label: "Onay mesajı", text: "Merhaba {ad}, …" },   // after "Onayla"; decline: after "Reddet" or "İptal et" (has a default)
     remind: { label: "Hatırlatma", text: "…" },
     ready: { label: "Araç hazır", text: "…" },  // any other key shows on confirmed and completed records
     care: { label: "Bakım kontrolü", on: ["done"], text: "…" }   // on: the statuses it shows for ("new", "ok", "done"); resources: ["gezi"] limits it to records of those resources
   },
-  samples: [                    // shown as "örnek" in the panel; inDays is relative to today, days > 1 makes a range
+  recall: {                     // optional list at the end of "Talepler": past customers whose repeatDays or own `due` date is near (14 days) or past
+    title: "Bakım zamanı gelenler", hint: "Son bakımı üzerinden 6 ay geçen müşteriler. Dokunun, mesajı gönderin.", message: "care"   // care: a key of messages, sent only from this list
+  },
+  samples: [                    // shown as "örnek" in the panel; inDays is relative to today (negative = past, for recall), days > 1 makes a range, dueInDays sets `due`
     { name: "Ayşe K.", inDays: 0, time: "14:00", minutes: 45, resource: "a", items: ["kesim"], status: "ok" }
   ]
 }
@@ -40,5 +45,6 @@ panel: {
 ## API used by templates
 - `YT.items()` visible items with the owner's prices. Listen to `yt:change` on `window` and re-render prices and availability.
 - `YT.slots({ date, minutes, step, resource })` → `[{ time, free }]`; `YT.isFree({ date, time?, minutes?, endDate?, resource? })`; `YT.hoursFor(date)` → `[open, close]` or `null`.
-- `const rec = YT.add({ name, phone, note, date, time?, minutes?, endDate?, resource?, items: [id], summary: [["Kişi sayısı", "250"]], photos? })`, then link to `panel?yeni=${rec.id}` with `data-yt-action="panel"`.
+- `const rec = YT.add({ name, phone, note, date, time?, minutes?, endDate?, resource?, items: [id], summary: [["Kişi sayısı", "250"]], photos?, due? })`, then link to `panel?yeni=${rec.id}` with `data-yt-action="panel"`.
+- A summary row labelled `Adres` opens Google Maps from the panel: use exactly this label for the customer's address.
 - Helpers: `today addDays fmt money wa(phone, text) digits esc photo(file)`.
