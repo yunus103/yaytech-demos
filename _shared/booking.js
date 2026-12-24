@@ -1,7 +1,7 @@
 // Demo booking store shared by every template that has an owner panel.
 // Records live in this browser's localStorage only: nothing reaches the business. A sold site swaps this file for a real backend.
 //
-// Record: { id, status, createdAt, name, phone, note, date, endDate?, time?, minutes?, resource?, items: [id], summary: [[label, value]], photos?: [dataURL], due?, sample?, blocked? }
+// Record: { id, status, createdAt, name, phone, note, date, endDate?, time?, minutes?, resource?, items: [id], summary: [[label, value]], photos?: [dataURL], due?, weekly?, sample?, blocked? }
 //   status: "new" | "ok" | "done" | "off". blocked: true marks time the owner closed (no customer).
 //   due is the day to call this customer back (next vaccine, next service); without it the panel uses repeatDays of the items.
 //   date/endDate are "YYYY-MM-DD", time is "HH:MM". Without a time the record takes the whole day; endDate makes it a range (inclusive).
@@ -90,11 +90,13 @@ const YT = (() => {
     if (r.time) return [day + toMin(r.time), day + toMin(r.time) + (r.minutes || 60)];
     return [day, parse(addDays(r.endDate || r.date, 1)).getTime() / 6e4];
   };
+  // weekly: true also covers the same weekday in every later week.
+  const covers = (r, day) => r.date <= day && (day <= (r.endDate || r.date) || (Boolean(r.weekly) && parse(day).getDay() === parse(r.date).getDay()));
   const overlapping = ({ resource, ...slot }) => {
     const [a, b] = span(slot);
     return list().filter(r => {
       if (r.id === slot.id || r.status === "off" || (r.status === "new" && CONF.holdNew === false) || (resource && r.resource && r.resource !== resource)) return false;
-      const [c, d] = span(r);
+      const [c, d] = span(r.weekly && covers(r, slot.date) ? { ...r, date: slot.date } : r);
       return a < d && c < b;
     });
   };
@@ -145,5 +147,5 @@ const YT = (() => {
   // Another tab (site and panel side by side) changed the store.
   addEventListener("storage", e => { if (e.key === KEY) dispatchEvent(new CustomEvent("yt:change")); });
 
-  return { iso, parse, addDays, today, fmt, toMin, toTime, money, list, add, patch, remove, clearSamples, items, editItem, isFree, overlapping, hoursFor, slots, digits, wa, esc, photo };
+  return { iso, parse, addDays, today, fmt, toMin, toTime, money, list, add, patch, remove, clearSamples, items, editItem, isFree, overlapping, covers, hoursFor, slots, digits, wa, esc, photo };
 })();

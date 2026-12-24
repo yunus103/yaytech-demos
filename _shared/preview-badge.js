@@ -10,6 +10,6 @@
   bar.className = "yt-bar";
   bar.innerHTML = '<span>Size özel bir önizleme</span> <a href="panel" data-yt-action="panel">İşletme panelini gör</a>';
   bar.style.cssText = "display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 14px;padding:0 12px;background:#16181d;color:#fff;font:400 14px/1.35 system-ui,sans-serif;text-align:center";
-  bar.lastElementChild.style.cssText = "display:inline-flex;align-items:center;min-height:40px;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px";
+  bar.lastElementChild.style.cssText = "display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px";
   document.body.prepend(bar);
 })();

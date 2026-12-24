@@ -86,7 +86,10 @@ li.group { padding: 14px 14px 4px; font-weight: 600; color: var(--p-soft); font-
 .sheet dd { margin: 0; flex: 1; overflow-wrap: anywhere; }
 .sheet .closed-note { margin-top: 12px; }
 .photos { display: flex; gap: 8px; overflow-x: auto; margin-top: 10px; }
-.photos img { height: 110px; border-radius: 8px; }
+.photos button { flex: none; padding: 0; border: 0; background: none; }
+.photos img { display: block; height: 110px; border-radius: 8px; }
+.photos [aria-expanded="true"] { flex: 0 0 100%; }
+.photos [aria-expanded="true"] img { width: 100%; height: auto; }
 .msg { background: var(--p-bg); border-radius: 12px; padding: 12px 14px; margin-top: 8px; }
 .msg p { margin: 4px 0 10px; font-size: 15px; }
 .msg small { color: var(--p-soft); }

@@ -23,7 +23,7 @@ panel: {
   resourceLabel: "Çalışan",     // what a resource is
   resources: [{ id: "a", name: "…" }],   // staff, halls or cars; [] if none. capacity on one of them overrides the general one;
                                 // times: [{ label: "Akşam", time: "19:00", minutes: 300 }] makes "Kayıt ekle" ask for a session
-  itemLabel: "Hizmet", itemsTitle: "Hizmetler ve fiyatlar", itemsTab: "Fiyatlar",
+  itemLabel: "Hizmet", itemsTitle: "Hizmetler ve fiyatlar", itemsTab: "Fiyatlar", prices: true, // false: no price fields, only the on/off switch
   dateLabel: "etkinlik tarihi", // optional, Müşteriler tab; default "son <noun>"
   rowFields: ["Araç", "Plaka"], // optional, summary labels shown in every record row
   rangeWords: ["Araç gelecek", "Araç teslim edilecek"],   // optional, "range" only: what happens on the first and last day
@@ -45,6 +45,6 @@ panel: {
 ## API used by templates
 - `YT.items()` visible items with the owner's prices. Listen to `yt:change` on `window` and re-render prices and availability.
 - `YT.slots({ date, minutes, step, resource })` → `[{ time, free }]`; `YT.isFree({ date, time?, minutes?, endDate?, resource? })`; `YT.hoursFor(date)` → `[open, close]` or `null`.
-- `const rec = YT.add({ name, phone, note, date, time?, minutes?, endDate?, resource?, items: [id], summary: [["Kişi sayısı", "250"]], photos?, due? })`, then link to `panel?yeni=${rec.id}` with `data-yt-action="panel"`.
+- `const rec = YT.add({ name, phone, note, date, time?, minutes?, endDate?, resource?, items: [id], summary: [["Kişi sayısı", "250"]], photos?, due?, weekly? })` (`weekly: true` repeats on the same weekday, for regular teams or classes), then link to `panel?yeni=${rec.id}` with `data-yt-action="panel"`.
 - A summary row labelled `Adres` opens Google Maps from the panel: use exactly this label for the customer's address.
 - Helpers: `today addDays fmt money wa(phone, text) digits esc photo(file)`.
