@@ -24,7 +24,7 @@ For building or changing a template, read `templates/README.md` instead; the rul
 9. **Optional touch.** If the business has a distinctive trait (e.g. "sadece kadınlara", "fizyoterapist eşliğinde"), bring it into the hero. Do not touch the areas `TEMPLATE.md` marks as careful.
 10. **Check.** Go through the `TEMPLATE.md` checklist item by item. Make one test booking and open `/panel`: the request must be there. Report anything that could not be satisfied.
 11. **Publish.** `git add sites/<slug>` (plus cleanup deletions) and `git commit -m "demo: <slug>"`. Show the user the changed files and ask before `git push`, every time. If anything outside `sites/` changed (`templates/`, `_shared/`, `scripts/`, `vercel.json`), say so explicitly.
-12. **Report to lead-finder.** After the push: `node scripts/notify.mjs saved <slug>`. If it fails, show the error and tell the user to paste the link into the lead's Demo card instead.
+12. **Report to lead-finder.** Write the WhatsApp texts (rules below) to `inbox/<slug>/pitch.json`: `{ "name", "short", "detailed", "ask" }`. `name` is the business name as a person would say it, `ask` is one line with what the demo assumes and the owner has to confirm. After the push: `node scripts/notify.mjs saved <slug>`; it sends the texts along and they appear on the Demolar page of lead-finder. If it fails, show the error and tell the user to paste the link into the lead's Demo card instead.
 13. **Hand over.**
     - Check link: `https://<slug>.yaytechstudio.com?me=1` (ready ~1 minute after push). The user opens this one on their phone; `?me=1` stops their own visits from being counted on every demo.
     - Link to send: `https://<slug>.yaytechstudio.com`, without `?me=1`.

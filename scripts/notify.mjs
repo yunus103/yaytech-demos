@@ -1,5 +1,6 @@
 // Usage: node scripts/notify.mjs saved <slug>
 //        node scripts/notify.mjs deleted <slug> [<slug> ...]
+// "saved" also sends the WhatsApp texts in inbox/<slug>/pitch.json when that file exists.
 // Tells lead-finder about a published or removed demo. Reads LEAD_FINDER_URL and DEMOS_API_TOKEN from .env.
 import fs from "node:fs";
 import path from "node:path";
@@ -30,7 +31,9 @@ async function post(payload) {
 export async function notifySaved(slug) {
   const meta = JSON.parse(fs.readFileSync(path.join(ROOT, "sites", slug, "site.json"), "utf8"));
   if (!meta.leadId) throw new Error(`sites/${slug}/site.json has no leadId`);
-  await post({ action: "saved", leadId: meta.leadId, slug, template: meta.template });
+  const pitchPath = path.join(ROOT, "inbox", slug, "pitch.json");
+  const pitch = fs.existsSync(pitchPath) ? JSON.parse(fs.readFileSync(pitchPath, "utf8")) : undefined;
+  await post({ action: "saved", leadId: meta.leadId, slug, template: meta.template, pitch });
 }
 
 export async function notifyDeleted(slugs) {
