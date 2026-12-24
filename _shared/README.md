@@ -47,4 +47,5 @@ panel: {
 - `YT.slots({ date, minutes, step, resource })` → `[{ time, free }]`; `YT.isFree({ date, time?, minutes?, endDate?, resource? })`; `YT.hoursFor(date)` → `[open, close]` or `null`.
 - `const rec = YT.add({ name, phone, note, date, time?, minutes?, endDate?, resource?, items: [id], summary: [["Kişi sayısı", "250"]], photos?, due?, weekly? })` (`weekly: true` repeats on the same weekday, for regular teams or classes), then link to `panel?yeni=${rec.id}` with `data-yt-action="panel"`.
 - A summary row labelled `Adres` opens Google Maps from the panel: use exactly this label for the customer's address.
+- `panel?sekme=fiyat` opens the price list directly (also `takvim`, `musteri`).
 - Helpers: `today addDays fmt money wa(phone, text) digits esc photo(file)`.

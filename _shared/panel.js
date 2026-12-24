@@ -173,7 +173,7 @@
       ${P.mode === "range" ? `<label>Bitiş tarihi<input name="endDate" type="date" value="${state.day}" required></label>` : ""}
       ${P.resources.length ? `<label>${esc(P.resourceLabel || "Kişi")}<select name="resource">${P.resources.map(r => `<option value="${r.id}">${esc(r.name)}</option>`).join("")}</select></label>` : ""}
       <div data-times>${timeField(P.resources[0]?.id)}</div>
-      ${(SITE.items || []).length && !sameList ? `<label>${esc(P.itemLabel || "Hizmet")}<select name="item">${YT.items({ all: true }).map(i => `<option value="${i.id}">${esc(i.name)}</option>`).join("")}</select></label>` : ""}
+      ${(SITE.items || []).length && !sameList ? `<label>${esc(P.itemLabel || "Hizmet")}<select name="item"><option value="">Seçilmedi</option>${YT.items({ all: true }).map(i => `<option value="${i.id}">${esc(i.name)}</option>`).join("")}</select></label>` : ""}
       <label>Not<input name="note" autocomplete="off"></label>
       <p class="error" role="alert"></p>
       <button class="btn">Kaydet</button>
@@ -256,8 +256,10 @@
   addEventListener("yt:change", render);
 
   document.title = `${SITE.business.name} işletme paneli`;
+  // panel?sekme=fiyat opens a tab (ids in TABS), panel?yeni=<id> opens a booking just made on the site.
+  const query = new URLSearchParams(location.search);
+  if (TABS.some(([id]) => id === query.get("sekme"))) state.tab = query.get("sekme");
   render();
-  // A booking just made on the site opens straight away: panel?yeni=<id>
-  const fresh = new URLSearchParams(location.search).get("yeni");
+  const fresh = query.get("yeni");
   if (fresh && YT.list().some(r => r.id === fresh)) { state.sheet = fresh; drawSheet(); }
 })();

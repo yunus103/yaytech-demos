@@ -59,7 +59,7 @@
   const ACTIONS = [
     [/^https:\/\/wa\.me\//, "whatsapp"],
     [/^tel:/, "call"],
-    [/google\.[a-z.]+\/maps/, "maps"],
+    [/google\.[a-z.]+\/maps|maps\.google\./, "maps"],
     [/instagram\.com/, "instagram"],
   ];
   document.addEventListener("click", e => {
