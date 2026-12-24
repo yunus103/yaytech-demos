@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<!-- Crawlers (WhatsApp previews) do not run JS: title, description and OG tags must be filled in here, not from config.js. -->
+<title>__TITLE__</title>
+<meta name="description" content="__DESCRIPTION__">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="__TITLE__">
+<meta property="og:description" content="__DESCRIPTION__">
+<meta property="og:url" content="__SITE_URL__/">
+<meta property="og:image" content="__SITE_URL__/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@400..900&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js"></script>
+<!-- Theme and hero preload before first paint: no palette flash, and only the photo this screen uses is fetched. -->
+<script>
+  for (const [k, v] of Object.entries(SITE.theme)) document.documentElement.style.setProperty(`--${k.replace(/[A-Z]/g, c => "-" + c.toLowerCase())}`, v);
+  document.querySelector('meta[name="theme-color"]').content = SITE.theme.bg;
+  document.head.append(Object.assign(document.createElement("link"), { rel: "icon", href: SITE.images.logo || "data:," }));
+  for (const [image, media] of [[SITE.images.heroTall || SITE.images.hero, "(max-width: 899px)"], [SITE.images.hero, "(min-width: 900px)"]])
+    document.head.append(Object.assign(document.createElement("link"), { rel: "preload", as: "image", href: image.src, media }));
+</script>
+<script src="/_shared/booking.js" defer></script>
+<script src="app.js" defer></script>
+<script src="/_shared/preview-badge.js" defer></script>
+<script src="/_shared/preview.js" defer></script>
+</head>
+<body>
+<header class="top wrap">
+  <a class="brand" href="#ust" id="brand"></a>
+  <nav aria-label="Bölümler">
+    <a href="#program">Ders programı</a>
+    <a href="#cocuklar">Çocuklar</a>
+    <a href="#branslar">Branşlar</a>
+    <a href="#sorular">Sorular</a>
+    <a href="#yorumlar">Yorumlar</a>
+    <a href="#adres">Adres</a>
+  </nav>
+  <a class="btn line call" data-tel><span class="call-short">Arayın</span><span class="call-long" data-text="business.phone"></span></a>
+</header>
+
+<main id="ust">
+  <section class="hero" id="hero">
+    <div class="hero-photo" id="hero-photo"></div>
+    <div class="hero-text wrap">
+      <h1 id="title"></h1>
+      <p data-text="copy.hero.text"></p>
+    </div>
+  </section>
+
+  <form class="mat" id="secim" aria-label="Size uyan dersi bulun">
+    <div class="wrap mat-in">
+      <fieldset class="ask-group"><legend>Kim için?</legend><div class="opts" id="group-opts"></div></fieldset>
+      <fieldset class="ask-branch"><legend>Hangi branş?</legend><div class="opts" id="branch-opts"></div></fieldset>
+      <div class="answer">
+        <p id="answer" aria-live="polite"></p>
+        <button type="button" class="btn dark" id="answer-go" hidden></button>
+      </div>
+    </div>
+  </form>
+
+  <section class="floor" id="program" aria-labelledby="program-title">
+    <div class="wrap">
+      <div class="floor-head">
+        <h2 id="program-title">Haftalık ders programı</h2>
+        <p class="sample-line" id="preview-note" hidden></p>
+        <p>Derse dokunup deneme yeri ayırın.</p>
+        <button type="button" class="link" id="clear" hidden>Bütün dersleri gösterin</button>
+      </div>
+      <div class="week" id="week"></div>
+      <button type="button" class="btn line more" id="more" hidden>Haftanın kalanını gösterin</button>
+    </div>
+  </section>
+
+  <section class="fact" id="fact" hidden>
+    <div class="wrap">
+      <h2 data-text="highlight.title"></h2>
+      <p data-text="highlight.text"></p>
+    </div>
+  </section>
+
+  <section class="kids wrap" id="cocuklar" hidden>
+    <figure id="kids-photo"></figure>
+    <div class="kids-text">
+      <h2 data-text="kids.title"></h2>
+      <p data-text="kids.text"></p>
+      <div id="belts" hidden>
+        <h3>Kuşakların sırası</h3>
+        <ol class="belts" id="belt-list"></ol>
+      </div>
+      <button type="button" class="btn" id="kids-go">Çocuk derslerini görün</button>
+    </div>
+  </section>
+
+  <section class="branches" id="branslar">
+    <div class="wrap">
+      <h2>Derslerde ne çalışılıyor?</h2>
+      <ul id="branch-list"></ul>
+      <p class="note" id="price-note" hidden></p>
+      <figure id="branches-photo"></figure>
+    </div>
+  </section>
+
+  <section class="faq wrap" id="sorular" hidden>
+    <h2>Kayıttan önce sorulanlar</h2>
+    <dl id="faq-list"></dl>
+  </section>
+
+  <section class="reviews wrap" id="yorumlar" hidden>
+    <h2>Google yorumları</h2>
+    <ul id="review-list"></ul>
+  </section>
+
+  <section class="place" id="adres">
+    <figure id="place-photo"></figure>
+    <div class="mat">
+      <div class="wrap place-in">
+        <div>
+          <h2>Adres</h2>
+          <p class="big" id="address"></p>
+          <a class="btn dark" data-maps target="_blank" rel="noopener">Yol tarifi alın</a>
+        </div>
+        <div>
+          <h2 id="contact-title"></h2>
+          <p class="big"><a data-tel data-text="business.phone"></a></p>
+          <p class="hours" id="hours"></p>
+          <div class="pair"><a class="btn dark" data-wa target="_blank" rel="noopener">WhatsApp'tan yazın</a><a class="btn on-mat" data-instagram target="_blank" rel="noopener">Instagram</a></div>
+        </div>
+        <p class="rating" id="rating" hidden></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span data-text="business.name"></span>
+  <a href="panel" data-yt-action="panel">İşletme paneli</a>
+  <span data-yt-preview>Tasarım: <a href="https://yaytechstudio.com">YayTech Studio</a></span>
+</footer>
+
+<div class="bar" id="bar">
+  <p id="bar-answer" aria-live="polite" hidden></p>
+  <button type="button" class="btn" id="bar-go"></button>
+  <a class="btn line" data-wa target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title"></dialog>
+</body>
+</html>
