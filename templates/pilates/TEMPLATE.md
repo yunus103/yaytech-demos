@@ -50,7 +50,7 @@ The logo sits in a circle with `object-fit: cover`. For a wide or text-only logo
 
 ## Head tags
 WhatsApp and other crawlers do not run JS, so these are written directly into the site's `index.html`:
-- `__TITLE__` (twice: `<title>`, `og:title`): `<Business name> · <Neighbourhood>`
+- `__TITLE__` (twice: `<title>`, `og:title`): `<Business name>, <Neighbourhood>`
 - `__DESCRIPTION__` (twice): one sentence, ≤ 155 chars: what, where, for whom.
 - `__SITE_URL__` is filled by `new-site.mjs`. `og:image` expects `assets/og.jpg`.
 

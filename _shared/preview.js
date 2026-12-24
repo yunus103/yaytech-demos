@@ -1,5 +1,6 @@
 // View tracking for lead-finder: one "open" beacon per page load, an "end" beacon with visible time and
-// scroll depth whenever the tab is hidden, and an "action" beacon for WhatsApp / call / Maps / Instagram clicks.
+// scroll depth whenever the tab is hidden, and an "action" beacon for WhatsApp / call / Maps / Instagram clicks,
+// owner panel visits (links with data-yt-action="panel") and test bookings ("yt:booking" from booking.js).
 // Open any demo once with ?me=1 to stop counting this browser on every demo (?me=0 undoes it).
 (() => {
   const ENDPOINT = "https://panel.yaytechstudio.com/api/demo-view";
@@ -63,7 +64,9 @@
   ];
   document.addEventListener("click", e => {
     const link = e.target instanceof Element ? e.target.closest("a[href]") : null;
-    const hit = link && ACTIONS.find(([re]) => re.test(link.href));
-    if (hit) send({ t: "action", a: hit[1] });
+    if (!link) return;
+    const action = link.dataset.ytAction || ACTIONS.find(([re]) => re.test(link.href))?.[1];
+    if (action) send({ t: "action", a: action });
   }, true);
+  addEventListener("yt:booking", () => send({ t: "action", a: "booking" }));
 })();
