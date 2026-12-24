@@ -25,10 +25,11 @@ panel: {
                                 // times: [{ label: "Akşam", time: "19:00", minutes: 300 }] makes "Kayıt ekle" ask for a session
   itemLabel: "Hizmet", itemsTitle: "Hizmetler ve fiyatlar", itemsTab: "Fiyatlar", prices: true, // false: no price fields, only the on/off switch
   dateLabel: "etkinlik tarihi", // optional, Müşteriler tab; default "son <noun>"
-  rowFields: ["Araç", "Plaka"], // optional, summary labels shown in every record row; "Kayıt ekle" asks for them too
+  rowFields: ["Araç", "Plaka"], // optional, summary labels shown in every record row; "Kayıt ekle" asks for them too, or for addFields: [...] if given
+  arrival: 180,                 // optional, home visits: the time is the start of an arrival window of so many minutes, shown as "09:00 – 12:00", {aralik} in messages
   weekly: true,                 // optional: "Kayıt ekle" offers "Her hafta aynı saat"
   rangeWords: ["Araç gelecek", "Araç teslim edilecek"],   // optional, "range" only: what happens on the first and last day
-  messages: {                   // WhatsApp texts; placeholders {ad} {tarih} {bitis} {saat} {hizmet} {sonraki} {isletme} {adres} and any summary label, e.g. {Araç}
+  messages: {                   // WhatsApp texts; placeholders {ad} {tarih} {bitis} {saat} {aralik} {hizmet} {sonraki} {isletme} {adres} and any summary label, e.g. {Araç}
     confirm: { label: "Onay mesajı", text: "Merhaba {ad}, …" },   // after "Onayla"; decline: after "Reddet" or "İptal et" (has a default)
     remind: { label: "Hatırlatma", text: "…" },
     ready: { label: "Araç hazır", text: "…" },  // any other key shows on confirmed and completed records

@@ -19,7 +19,9 @@
   const stateText = r => ({ new: isCall(r) ? "Bekliyor" : "Onay bekliyor", ok: "Onaylandı", done: "Tamamlandı", off: r.was === "new" ? "Reddedildi" : "İptal edildi" })[r.status];
   const resName = id => P.resources.find(r => r.id === id)?.name || "";
   const itemNames = r => r.items.map(id => itemOf(id)?.name).filter(Boolean).join(", ");
-  const when = r => [fmt(r.date, { day: "numeric", month: "long", weekday: "short", ...(isFar(r.date) && { year: "numeric" }) }), r.endDate && `– ${fmt(r.endDate, { day: "numeric", month: "long" })}`, r.time].filter(Boolean).join(" ");
+  // Home visits come within a window: with P.arrival (minutes) the time reads "09:00 – 12:00".
+  const span = r => `${r.time} – ${YT.toTime((YT.toMin(r.time) + (r.minutes || P.arrival || 60)) % 1440)}`;
+  const when = r => [fmt(r.date, { day: "numeric", month: "long", weekday: "short", ...(isFar(r.date) && { year: "numeric" }) }), r.endDate && `– ${fmt(r.endDate, { day: "numeric", month: "long" })}`, r.time && P.arrival ? span(r) : r.time].filter(Boolean).join(" ");
   const people = () => YT.list().filter(r => !r.blocked);
   const byTime = (a, b) => (a.time || "").localeCompare(b.time || "");
 
@@ -36,11 +38,11 @@
   // The visits planned with this one (`dates`) make a "Plan" row; like `due` they move along when the owner changes the date.
   const facts = r => [...r.summary, ...(r.dates ? [["Plan", r.dates.map(d => fmt(d, { day: "numeric", month: "long" })).join(", ")]] : [])];
 
-  // {ad} {tarih} {bitis} {saat} {hizmet} {sonraki} {isletme} {adres} and {<summary label>}, e.g. {Araç}, are the placeholders messages may use.
+  // {ad} {tarih} {bitis} {saat} {aralik} {hizmet} {sonraki} {isletme} {adres} and {<summary label>}, e.g. {Araç}, are the placeholders messages may use.
   // A weekly record is about its next date, not its first one.
   const nextDate = r => { let day = r.date; while (r.weekly && day < today()) day = addDays(day, 7); return day; };
   const message = (key, r) => (P.messages[key]?.text || "")
-    .replace("{ad}", r.name).replace("{tarih}", long(nextDate(r))).replace("{saat}", r.time || "").replace("{bitis}", long(r.endDate || r.date)).replace("{sonraki}", dueOf(r) ? long(dueOf(r)) : "").replace("{hizmet}", itemNames(r) || resName(r.resource)).replace("{isletme}", SITE.business.name).replace("{adres}", SITE.business.address || "")
+    .replace("{ad}", r.name).replace("{tarih}", long(nextDate(r))).replace("{saat}", r.time || "").replace("{aralik}", r.time ? span(r) : "").replace("{bitis}", long(r.endDate || r.date)).replace("{sonraki}", dueOf(r) ? long(dueOf(r)) : "").replace("{hizmet}", itemNames(r) || resName(r.resource)).replace("{isletme}", SITE.business.name).replace("{adres}", SITE.business.address || "")
     .replace(/\{([^{}]+)\}/g, (_, label) => facts(r).find(([k]) => k === label)?.[1] || "")
     .replace(/ {2,}/g, " ").replace(/ ([.,])(?!\.)/g, "$1");
 
@@ -55,7 +57,7 @@
     return `
     <li class="rec" data-status="${r.status}">
       <button type="button" class="rec-main" data-open="${r.id}">
-        <span class="rec-when">${r.time ? `<b>${r.time}</b>` : ""}${!r.time || !day ? `<small>${short(r.date)}${r.endDate > r.date ? ` – ${short(r.endDate)}` : ""}</small>` : ""}</span>
+        <span class="rec-when">${r.time ? `<b>${r.time}</b>${P.arrival ? `<small>${span(r).slice(6)}</small>` : ""}` : ""}${!r.time || !day ? `<small>${short(r.date)}${r.endDate > r.date ? ` – ${short(r.endDate)}` : ""}</small>` : ""}</span>
         <span class="rec-body"><b>${esc(r.name)}</b><small>${esc([itemNames(r) || (!extra.length && r.summary[0]?.[1]), resName(r.resource), ...extra].filter(Boolean).join(", "))}</small></span>
         <span class="mark">${mark(r, day)}</span>
       </button>
@@ -176,7 +178,7 @@
     </form>`;
   // Proposes the first free hour; the rows the owner reads in every record can be typed here too.
   const firstFree = (date, resource) => YT.slots({ date, step: 60, resource }).find(s => s.free)?.time;
-  const typed = (P.rowFields || []).filter(k => !(k === "Tekrar" && P.weekly) && !(k === "Saat" && P.mode === "time"));
+  const typed = (P.addFields || P.rowFields || []).filter(k => !(k === "Tekrar" && P.weekly) && !(k === "Saat" && P.mode === "time"));
   const addForm = () => {
     const res = P.resources[0]?.id;
     const over = P.mode === "time" && state.day === today() && !firstFree(today(), res);   // today has no hour left
@@ -262,7 +264,7 @@
     if (moved) Object.assign(f, { id: moved.id, resource: moved.resource });
     const chosen = timesOf(f.resource)?.[slot];
     if (chosen) f.time = chosen.time;
-    const minutes = chosen?.minutes || moved?.minutes || (SITE.items || []).find(i => i.id === item)?.minutes;
+    const minutes = chosen?.minutes || moved?.minutes || (SITE.items || []).find(i => i.id === item)?.minutes || P.arrival;
     if (f.endDate && f.endDate < f.date) f.endDate = f.date;
     if (!YT.isFree({ ...f, minutes })) {
       e.target.querySelector(".error").textContent = "Bu zaman dolu, kapalı veya geçmişte. Başka bir zaman seçin.";
