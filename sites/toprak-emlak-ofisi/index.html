@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<!-- Crawlers (WhatsApp previews) do not run JS: title, description and OG tags must be filled in here, not from config.js. -->
+<title>Toprak Emlak Ofisi, Beylikdüzü</title>
+<meta name="description" content="Beylikdüzü Cumhuriyet Mahallesi'nde emlak ofisi. İlanlara bakın, görmek istediğiniz ev için gün seçin ya da evinizi değerlendirelim.">
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#12284B">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Toprak Emlak Ofisi, Beylikdüzü">
+<meta property="og:description" content="Beylikdüzü Cumhuriyet Mahallesi'nde emlak ofisi. İlanlara bakın, görmek istediğiniz ev için gün seçin ya da evinizi değerlendirelim.">
+<meta property="og:url" content="https://toprak-emlak-ofisi.yaytechstudio.com/">
+<meta property="og:image" content="https://toprak-emlak-ofisi.yaytechstudio.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800;900&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js"></script>
+<!-- Theme and photo preload before first paint: no palette flash, and the first sheets in the window arrive together. -->
+<script>
+  for (const [k, v] of Object.entries(SITE.theme)) document.documentElement.style.setProperty(`--${k.replace(/[A-Z]/g, c => "-" + c.toLowerCase())}`, v);
+  document.querySelector('meta[name="theme-color"]').content = SITE.theme.accent;
+  if (SITE.images.logo) document.head.append(Object.assign(document.createElement("link"), { rel: "icon", href: SITE.images.logo }));
+  for (const it of SITE.items.slice(0, 3)) if (it.image) document.head.append(Object.assign(document.createElement("link"), { rel: "preload", as: "image", href: it.image.src }));
+</script>
+<script src="/_shared/booking.js" defer></script>
+<script src="app.js" defer></script>
+<script src="/_shared/preview-badge.js" defer></script>
+<script src="/_shared/preview.js" defer></script>
+</head>
+<body>
+
+<header class="sign" id="top">
+  <a class="brand" href="#top" data-brand></a>
+  <nav aria-label="Bölümler">
+    <a href="#vitrin">İlanlar</a>
+    <a href="#evim">Ev sahipleri için</a>
+    <a href="#masraflar">Masraflar</a>
+    <a href="#yorumlar">Yorumlar</a>
+    <a href="#adres">Adres</a>
+  </nav>
+  <a class="call" data-tel><span data-text="business.phone"></span><b>Ara</b></a>
+</header>
+
+<main>
+  <section class="front">
+    <div class="entrance">
+      <h1 data-text="copy.hero.title"></h1>
+      <p class="lead" data-text="copy.hero.text"></p>
+      <div class="doors" id="doors">
+        <a class="leaf" href="#vitrin" data-door="vitrin"><b>Ev arıyorum</b><span>İlanlara bakmak istiyorum</span></a>
+        <a class="leaf" href="#evim" data-door="evim"><b>Evim var</b><span>Satmak veya kiraya vermek istiyorum</span></a>
+      </div>
+      <p class="open-now" data-open></p>
+    </div>
+
+    <div class="window" id="vitrin" tabindex="-1">
+      <h2 class="vh">Vitrindeki ilanlar</h2>
+      <div class="filters">
+        <div class="seg" role="group" aria-label="İlan türü" id="f-group"></div>
+        <label class="pick"><span aria-hidden="true"></span><select id="f-rooms" aria-label="Oda sayısı"></select></label>
+        <label class="pick"><span aria-hidden="true"></span><select id="f-max" aria-label="En yüksek fiyat"></select></label>
+        <p class="count" id="count" aria-live="polite"></p>
+        <div class="arrows" id="arrows" hidden>
+          <button type="button" data-slide="-1" aria-label="Önceki ilanlar">‹</button>
+          <button type="button" data-slide="1" aria-label="Sonraki ilanlar">›</button>
+        </div>
+      </div>
+      <p class="gone" id="gone" role="status" hidden>Aradığınız ilan yayından kaldırılmış. Diğer ilanlar aşağıda.</p>
+      <p class="tap">Bütün bilgiler için bir ilana dokunun.</p>
+      <div class="pane">
+        <div class="cols" id="cols"></div>
+      </div>
+      <p class="fine owner-note" id="owner-note" hidden>Önizleme bilgisi: Yeni ilanı WhatsApp'tan fotoğraf ve bilgileriyle gönderirsiniz, siteye biz ekleriz. Fiyatı <a href="panel?sekme=fiyat" data-yt-action="panel">panelden</a> siz değiştirir, satılan ilanı siz kapatırsınız.</p>
+    </div>
+  </section>
+
+  <section class="band" id="highlight" hidden><div class="wrap"><h2></h2><p></p></div></section>
+
+  <section class="mine" id="evim">
+    <div class="wrap">
+      <div class="mine-head">
+        <h2>Evinizi satalım veya kiraya verelim</h2>
+        <p>Bilgilerini yazın, bir gün ve saat seçin. Gelip yerinde görelim, fiyatı orada konuşalım.</p>
+      </div>
+      <div class="hang" id="own" aria-live="polite"></div>
+      <div class="mine-form" id="sell"></div>
+      <p class="mine-note fine">Söylediğimiz fiyat ön görüştür, resmi değerleme raporu yerine geçmez. İlan yayına girmeden önce e&#8209;Devlet'ten yetki vermeniz gerekir, nasıl yapıldığını ziyarette gösteririz.</p>
+    </div>
+  </section>
+
+  <section class="costs" id="masraflar">
+    <div class="wrap">
+      <div class="costs-main">
+        <h2>Fiyatın dışında ne ödenir</h2>
+        <div class="seg" role="group" aria-label="İşlem" id="cost-kind"></div>
+        <label class="field cost-price"><span id="cost-label"></span><span class="with-unit"><input id="cost-price" inputmode="numeric" autocomplete="off"><i>TL</i></span></label>
+        <div id="cost-rows" aria-live="polite"></div>
+      </div>
+      <figure class="keys" id="keys" hidden></figure>
+    </div>
+  </section>
+
+  <section class="reviews" id="yorumlar" hidden>
+    <div class="wrap">
+      <h2>Google yorumları</h2>
+      <div class="quotes" id="quotes"></div>
+    </div>
+  </section>
+  <div class="rating" id="rating" hidden></div>
+
+  <section class="office" id="adres">
+    <figure id="office" hidden></figure>
+    <div class="office-text">
+      <h2></h2>
+      <address data-text="business.address"></address>
+      <p id="hours"></p>
+      <div class="row">
+        <a class="btn" data-maps target="_blank" rel="noopener">Yol tarifi alın</a>
+        <a class="btn line" data-wa target="_blank" rel="noopener">WhatsApp'tan yazın</a>
+        <a class="btn line" data-tel>Arayın</a>
+        <a class="btn line" data-ig target="_blank" rel="noopener" hidden>Instagram</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div>
+    <b data-text="business.name"></b>
+    <span id="license" hidden></span>
+  </div>
+  <div>
+    <a href="panel" data-yt-action="panel">İşletme paneli</a>
+    <span data-yt-preview>Tasarım: <a href="https://yaytechstudio.com" target="_blank" rel="noopener">YayTech Studio</a></span>
+  </div>
+</footer>
+
+<div class="bar away" id="bar">
+  <a class="btn" id="bar-main" href="#evim">Evimi satmak istiyorum</a>
+  <a class="btn line" data-wa target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<dialog class="near" id="near" aria-labelledby="near-title"></dialog>
+
+</body>
+</html>
