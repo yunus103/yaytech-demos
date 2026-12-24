@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<!-- Crawlers (WhatsApp previews) do not run JS: title, description and OG tags must be filled in here, not from config.js. -->
+<title>__TITLE__</title>
+<meta name="description" content="__DESCRIPTION__">
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#E6EBED">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="__TITLE__">
+<meta property="og:description" content="__DESCRIPTION__">
+<meta property="og:url" content="__SITE_URL__/">
+<meta property="og:image" content="__SITE_URL__/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Encode+Sans:wdth,wght@75..100,400..700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js"></script>
+<!-- Theme and hero preload before first paint: no palette flash, and the preload always matches the configured photo. -->
+<script>
+  for (const [k, v] of Object.entries(SITE.theme)) document.documentElement.style.setProperty(`--${k.replace(/[A-Z]/g, c => "-" + c.toLowerCase())}`, v);
+  document.querySelector('meta[name="theme-color"]').content = SITE.theme.surface;
+  if (SITE.images.logo) document.head.append(Object.assign(document.createElement("link"), { rel: "icon", href: SITE.images.logo }));
+  document.head.append(Object.assign(document.createElement("link"), { rel: "preload", as: "image", href: SITE.images.view.src }));
+</script>
+<script src="/_shared/booking.js" defer></script>
+<script src="balcony.js" defer></script>
+<script src="app.js" defer></script>
+<script src="/_shared/preview-badge.js" defer></script>
+<script src="/_shared/preview.js" defer></script>
+</head>
+<body>
+
+<a class="skip" href="#kesif">Keşif formuna geçin</a>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top" data-brand></a>
+    <nav aria-label="Bölümler">
+      <a href="#olcu">Balkon ölçüsü</a>
+      <a href="#isler">Diğer işler</a>
+      <a href="#surec">Keşiften montaja</a>
+      <a href="#sorular">Sorular</a>
+      <a href="#yorumlar">Yorumlar</a>
+      <a href="#adres">Adres</a>
+    </nav>
+    <a class="call" data-tel><span data-text="business.phone"></span><b>Ara</b></a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="olcu">
+    <div class="shade" id="shade"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1 data-text="copy.hero.title"></h1>
+        <p data-text="copy.hero.text"></p>
+      </div>
+      <div class="scene">
+        <div id="stage-mark"></div>
+        <div class="stage-box"><div class="stage" id="stage"></div></div>
+        <div class="scene-foot">
+          <p id="stage-hint"></p>
+          <button type="button" class="text-btn" id="toggle">Camları açın</button>
+        </div>
+      </div>
+      <form class="controls" id="controls" aria-label="Balkon ölçüsü ve cam seçimi" onsubmit="return false">
+        <p class="result" id="result" aria-live="polite"></p>
+        <div class="fields" id="fields"></div>
+        <fieldset class="opts" id="opt-shape"><legend>Balkonun şekli</legend></fieldset>
+        <fieldset class="opts" id="opt-side" hidden><legend>Yan taraf</legend></fieldset>
+        <fieldset class="opts" id="opt-type"><legend>Cam yapısı</legend></fieldset>
+        <fieldset class="opts" id="opt-glass"><legend>Cam rengi</legend></fieldset>
+        <fieldset class="opts" id="opt-profile"><legend>Profil rengi</legend></fieldset>
+        <div class="controls-end">
+          <p id="total"></p>
+          <a class="btn" href="#kesif" data-balcony>Bu ölçüyle keşif isteyin</a>
+          <a class="btn line" data-wa="balcony" target="_blank" rel="noopener">Fiyatı WhatsApp'tan sorun</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="highlight" id="highlight" hidden>
+    <div class="wrap">
+      <h2 data-text="highlight.title"></h2>
+      <p data-text="highlight.text"></p>
+      <p id="rating"></p>
+    </div>
+  </section>
+
+  <section class="visit" id="kesif">
+    <div class="wrap">
+      <div class="visit-head">
+        <h2>Keşif günü seçin</h2>
+        <p data-text="copy.visit"></p>
+      </div>
+      <form id="form" novalidate>
+        <div class="col">
+          <div class="part">
+            <label class="field"><span>Ne yaptıracaksınız?</span><select name="product"></select></label>
+            <div id="chosen"></div>
+            <div class="pair" id="sizes" hidden>
+              <label class="field"><span data-size="0"></span><span class="unit"><input name="sizeA" inputmode="numeric" autocomplete="off" maxlength="4"><i>cm</i></span></label>
+              <label class="field"><span data-size="1"></span><span class="unit"><input name="sizeB" inputmode="numeric" autocomplete="off" maxlength="4"><i>cm</i></span></label>
+              <p class="help" id="size-help"></p>
+            </div>
+          </div>
+          <div class="part">
+            <h3 id="when-title">Size uyan gün ve saat aralığı</h3>
+            <table class="week" id="week" aria-labelledby="when-title"></table>
+            <button type="button" class="text-btn" id="more-days">Sonraki günleri gösterin</button>
+            <p class="help" id="sample-note">Önizleme: dolu görünen zamanlar örnektir.</p>
+            <p class="error" id="err-when" role="alert"></p>
+          </div>
+        </div>
+        <div class="col">
+          <div class="part">
+            <h3>Adres ve iletişim</h3>
+            <label class="field"><span>Adres</span><input name="address" autocomplete="street-address" placeholder="Mahalle, sokak, bina ve daire no" aria-describedby="err-address"><em class="error" id="err-address" role="alert"></em></label>
+            <label class="field short"><span>Kaçıncı kat?</span><input name="floor" autocomplete="off" maxlength="12" placeholder="Örnek: 5"></label>
+            <label class="field"><span>Ad soyad</span><input name="name" autocomplete="name" aria-describedby="err-name"><em class="error" id="err-name" role="alert"></em></label>
+            <label class="field"><span>Cep telefonu</span><input name="phone" type="tel" autocomplete="tel" placeholder="05xx xxx xx xx" aria-describedby="err-phone"><em class="error" id="err-phone" role="alert"></em></label>
+            <div class="field">
+              <span id="photo-label">Balkonun veya yerin fotoğrafı (isteğe bağlı, en fazla 3)</span>
+              <div class="photos" id="photos"></div>
+              <label class="file" id="add-photo"><input type="file" accept="image/*" multiple aria-labelledby="photo-label"><span>Fotoğraf ekleyin</span></label>
+              <em class="error" id="err-photo" role="alert"></em>
+            </div>
+            <label class="field"><span>Not (isteğe bağlı)</span><textarea name="note" rows="2"></textarea></label>
+          </div>
+          <div class="part send">
+            <p id="recap" aria-live="polite"></p>
+            <button class="btn">Keşif isteyin</button>
+          </div>
+        </div>
+      </form>
+      <div id="done" hidden></div>
+    </div>
+  </section>
+
+  <section class="works" id="isler">
+    <figure class="wide" id="finished"></figure>
+    <div class="wrap">
+      <h2>Cam balkon dışında yaptığımız işler</h2>
+      <p>Bir iş seçin, keşif formu o iş için açılsın.</p>
+      <ul id="works"></ul>
+    </div>
+  </section>
+
+  <section class="process" id="surec">
+    <div class="wrap"><h2>Keşiften montaja</h2></div>
+    <div class="track" id="track"></div>
+  </section>
+
+  <section class="questions" id="sorular">
+    <div class="wrap">
+      <h2>Sık sorulan sorular</h2>
+      <div id="questions"></div>
+    </div>
+  </section>
+
+  <section class="reviews" id="yorumlar">
+    <div class="wrap">
+      <div class="reviews-head">
+        <h2>Google yorumları</h2>
+      </div>
+      <div id="quotes"></div>
+    </div>
+  </section>
+
+  <section class="place" id="adres">
+    <div class="wrap">
+      <h2>Adres ve çalışma saatleri</h2>
+      <div><address data-text="business.address"></address><p id="hours"></p></div>
+      <div class="place-links">
+        <a class="btn" data-maps target="_blank" rel="noopener">Yol tarifi alın</a>
+        <a class="btn line" data-tel><span data-text="business.phone"></span></a>
+        <a class="btn line" data-ig target="_blank" rel="noopener" hidden>Instagram</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span data-text="business.name"></span>
+    <a href="panel" data-yt-action="panel">İşletme paneli</a>
+    <span data-yt-preview>Tasarım: <a href="https://yaytechstudio.com" target="_blank" rel="noopener">YayTech Studio</a></span>
+  </div>
+</footer>
+
+<div class="bar" id="bar">
+  <a class="btn" href="#kesif">Keşif isteyin</a>
+  <a class="btn line" data-wa target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+</body>
+</html>
