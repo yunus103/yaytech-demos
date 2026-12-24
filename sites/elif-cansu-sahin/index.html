@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<!-- Crawlers (WhatsApp previews) do not run JS: title, description and OG tags must be filled in here, not from config.js. -->
+<title>Elif Cansu Şahin Güzellik Salonu, Beylikdüzü</title>
+<meta name="description" content="Beylikdüzü'nde lazer epilasyon, cilt bakımı, kaş ve tırnak. Seans tarihlerinizi görün, ilk randevunuzu isteyin.">
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Elif Cansu Şahin Güzellik Salonu, Beylikdüzü">
+<meta property="og:description" content="Beylikdüzü'nde lazer epilasyon, cilt bakımı, kaş ve tırnak. Seans tarihlerinizi görün, ilk randevunuzu isteyin.">
+<meta property="og:url" content="https://elif-cansu-sahin.yaytechstudio.com/">
+<meta property="og:image" content="https://elif-cansu-sahin.yaytechstudio.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js"></script>
+<!-- Theme and hero preload before first paint: no palette flash, and the preload always matches the configured photo. -->
+<script>
+  for (const [k, v] of Object.entries(SITE.theme)) document.documentElement.style.setProperty(`--${k.replace(/[A-Z]/g, c => "-" + c.toLowerCase())}`, v);
+  document.querySelector('meta[name="theme-color"]').content = SITE.theme.bg;
+  if (SITE.images.logo) document.head.append(Object.assign(document.createElement("link"), { rel: "icon", href: SITE.images.logo }));
+  for (const [href, media] of (({ src, wide }) => (wide ? [[src, "(max-width: 899px)"], [wide, "(min-width: 900px)"]] : [[src, "all"]]))(SITE.groups[0].image))
+    document.head.append(Object.assign(document.createElement("link"), { rel: "preload", as: "image", href, media }));
+</script>
+<script src="/_shared/booking.js" defer></script>
+<script src="app.js" defer></script>
+<script src="/_shared/preview-badge.js" defer></script>
+<script src="/_shared/preview.js" defer></script>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top" id="brand"></a>
+    <nav aria-label="Bölümler">
+      <a href="#takvim">Seans takvimi</a>
+      <a href="#islemler">İşlemler</a>
+      <a href="#gelmeden">Gelmeden önce</a>
+      <a href="#yorumlar">Yorumlar</a>
+      <a href="#adres">Adres</a>
+    </nav>
+    <a class="call js-call"><span data-text="business.phone"></span><b>Ara</b></a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-text">
+      <h1 id="hero-title" data-text="copy.hero.title"></h1>
+      <p data-text="copy.hero.text"></p>
+    </div>
+    <div class="tabs hero-tabs" id="hero-tabs" role="group" aria-label="İşlem türü"></div>
+    <a class="thread" id="thread" href="#takvim"></a>
+    <div class="hero-photo" id="hero-photo"></div>
+    <div class="hero-foot">
+      <p id="hero-caption"></p>
+      <a class="btn" href="#takvim">Seans günlerinizi görün</a>
+    </div>
+  </section>
+
+  <section class="note" id="note" hidden>
+    <div class="wrap"><h2 data-text="highlight.title"></h2><p data-text="highlight.text"></p></div>
+  </section>
+
+  <section class="plan" id="takvim" aria-labelledby="plan-title">
+    <div class="wrap">
+      <div class="plan-pick">
+        <h2 id="plan-title">Seans takviminiz</h2>
+        <div class="tabs" id="plan-tabs" role="group" aria-label="İşlem türü"></div>
+        <div class="kinds" id="plan-kinds" role="group" aria-label="İşlem"></div>
+      </div>
+
+      <div class="plan-say" id="plan-say"></div>
+
+      <div class="year" id="year">
+        <div class="months" id="months" aria-hidden="true"></div>
+        <div class="marks" id="marks" aria-hidden="true"></div>
+        <ol class="vh" id="dates"></ol>
+      </div>
+
+      <div class="plan-start">
+        <div class="start-head"><label for="start">Başlama <span>günü</span></label><output id="start-text" for="start"></output></div>
+        <div class="slide">
+          <button type="button" class="step" data-shift="-1" aria-label="Bir gün önce"></button>
+          <div class="range"><input type="range" id="start" min="0" step="1"><div class="range-months" id="range-months" aria-hidden="true"></div></div>
+          <button type="button" class="step plus" data-shift="1" aria-label="Bir gün sonra"></button>
+        </div>
+      </div>
+      <div class="plan-end">
+        <div class="wait" id="wait-plan"></div>
+        <p class="fine" id="plan-info"></p>
+        <a class="btn" href="#randevu" id="to-book"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="book" id="randevu" aria-labelledby="book-title">
+    <div class="wrap">
+      <h2 id="book-title"></h2>
+      <form id="form" novalidate>
+        <div class="book-steps">
+          <fieldset class="areas" id="step-areas">
+            <legend>Hangi bölgeler?</legend>
+            <div class="audience" id="audience" role="group" aria-label="Kimin için"></div>
+            <div id="areas"></div>
+            <p class="err" id="err-areas" role="alert"></p>
+          </fieldset>
+          <fieldset id="step-time">
+            <legend>Gün ve saat</legend>
+            <div class="day" id="day"></div>
+            <div class="wait" id="wait-book"></div>
+            <div class="times" id="times"></div>
+            <p class="err" id="err-time" role="alert"></p>
+            <p class="fine" id="hours-note" hidden>Kesin saati onay mesajında yazarız.</p>
+            <p class="fine" id="sample-note" hidden>Önizleme: dolu görünen zamanlar örnektir.</p>
+          </fieldset>
+        </div>
+        <div class="book-send">
+          <h3>Seçiminiz</h3>
+          <div class="chosen" id="chosen" aria-live="polite"></div>
+          <div class="field">
+            <label for="f-name">Adınız soyadınız</label>
+            <input id="f-name" name="name" autocomplete="name" aria-describedby="err-name">
+            <p class="err" id="err-name" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="f-phone">Cep telefonunuz</label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" aria-describedby="err-phone">
+            <p class="err" id="err-phone" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="f-note">Notunuz <small>isteğe bağlı</small></label>
+            <textarea id="f-note" name="note" rows="2" maxlength="300" aria-describedby="note-hint"></textarea>
+            <p class="fine" id="note-hint">Sağlık bilgilerinizi buraya yazmayın, bizi arayın.</p>
+          </div>
+          <p class="warn" id="send-warn" hidden></p>
+          <button class="btn">Randevu talebini gönderin</button>
+        </div>
+      </form>
+      <div class="sent" id="sent" tabindex="-1" hidden></div>
+    </div>
+  </section>
+
+  <section class="list" id="islemler" aria-labelledby="list-title">
+    <div class="wrap">
+      <div class="list-head">
+        <h2 id="list-title">Hangi işlem için ne sıklıkla gelirsiniz?</h2>
+        <p>Her satır bir yılı gösterir. Bir işleme dokunun, tarihleri takvimde görün.</p>
+      </div>
+      <div id="list"></div>
+      <p class="fine" id="price-note"></p>
+    </div>
+  </section>
+
+  <section class="before" id="gelmeden" aria-labelledby="before-title">
+    <div class="wrap">
+      <h2 id="before-title" data-text="prep.title"></h2>
+      <p data-text="prep.text"></p>
+      <ol class="prep" id="prep"></ol>
+      <p class="warn" data-text="prep.warn"></p>
+    </div>
+  </section>
+
+  <section class="reviews" id="yorumlar" aria-labelledby="reviews-title">
+    <div class="wrap">
+      <div class="reviews-head"><h2 id="reviews-title">Google yorumları</h2><p class="rating"></p></div>
+      <div class="reviews-list" id="reviews"></div>
+    </div>
+  </section>
+
+  <section class="place" id="adres" aria-labelledby="place-title">
+    <figure id="place-photo"></figure>
+    <div class="place-text">
+      <h2 id="place-title">Adres ve saatler</h2>
+      <p class="address" id="address"></p>
+      <p class="open" id="open"></p>
+      <p class="rating" id="rating"></p>
+      <div class="place-links" id="place-links"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b data-text="business.name"></b>
+    <a href="panel" data-yt-action="panel">İşletme paneli</a>
+    <span data-yt-preview>Tasarım: <a href="https://yaytechstudio.com">YayTech Studio</a></span>
+  </div>
+</footer>
+
+<div class="bar" id="bar">
+  <a class="btn" id="bar-main" href="#takvim">Seans günlerinizi görün</a>
+  <a class="btn line js-wa" id="bar-wa" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+</body>
+</html>
