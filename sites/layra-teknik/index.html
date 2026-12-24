@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<!-- Crawlers (WhatsApp previews) do not run JS: title, description and OG tags must be filled in here, not from config.js. -->
+<title>Layra Teknik, Beylikdüzü kombi ve klima servisi</title>
+<meta name="description" content="Beylikdüzü'nde kombi, klima ve beyaz eşya için özel servis. Arızayı seçin, geliş saatini belirleyin.">
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Layra Teknik, Beylikdüzü kombi ve klima servisi">
+<meta property="og:description" content="Beylikdüzü'nde kombi, klima ve beyaz eşya için özel servis. Arızayı seçin, geliş saatini belirleyin.">
+<meta property="og:url" content="https://layra-teknik.yaytechstudio.com/">
+<meta property="og:image" content="https://layra-teknik.yaytechstudio.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js"></script>
+<!-- Theme before first paint, so the page never flashes the default palette. -->
+<script>
+  for (const [k, v] of Object.entries(SITE.theme)) document.documentElement.style.setProperty(`--${k.replace(/[A-Z]/g, c => "-" + c.toLowerCase())}`, v);
+  document.querySelector('meta[name="theme-color"]').content = SITE.theme.bg;
+  if (SITE.images.logo) document.head.append(Object.assign(document.createElement("link"), { rel: "icon", href: SITE.images.logo }));
+</script>
+<script src="/_shared/booking.js" defer></script>
+<script src="gauge.js" defer></script>
+<script src="app.js" defer></script>
+<script src="/_shared/preview-badge.js" defer></script>
+<script src="/_shared/preview.js" defer></script>
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="brand" href="#top" data-brand></a>
+  <nav aria-label="Bölümler">
+    <a href="#servis">Servis isteyin</a>
+    <a href="#bakim">Yıllık bakım</a>
+    <a href="#durum" data-text="copy.status.tag"></a>
+    <a href="#adres">Adres</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <h1 data-text="copy.hero.title"></h1>
+      <a class="number" data-tel><span data-text="business.phone"></span></a>
+      <p class="hero-facts"><span data-text="hoursText"></span> <span data-text="copy.status.line"></span></p>
+      <div class="hero-links">
+        <a class="btn ink" href="#servis">Servis isteyin</a>
+        <a class="btn line" data-wa target="_blank" rel="noopener">WhatsApp'tan yazın</a>
+      </div>
+    </div>
+
+    <div class="meter" id="meter" hidden>
+      <div class="meter-head">
+        <h2 id="meter-title">Kombinizin ibresi nerede?</h2>
+        <p>İbreyi kombinizdeki yere getirin.</p>
+      </div>
+      <div class="result" id="result">
+        <p class="bar-value"><b id="bar-value">1,5</b> bar</p>
+        <h3 id="verdict"></h3>
+      </div>
+      <div class="gauge" id="gauge"></div>
+      <div class="answers" id="answers"></div>
+      <p class="meter-foot">İbresi olmayan kombilerde basınç ekranda bar olarak yazar. İbreye kombi soğukken bakın.</p>
+      <p class="vh" id="meter-live" aria-live="polite"></p>
+    </div>
+    <figure class="hero-photo" id="hero-photo" hidden></figure>
+  </section>
+
+  <section class="gas" id="gaz" hidden>
+    <a class="gas-number" href="tel:187" aria-label="187 Doğal Gaz Acil'i arayın">187</a>
+    <div>
+      <h2>Gaz kokusu alıyorsanız</h2>
+      <p>Elektrik düğmesine dokunmayın, ateş yakmayın. Pencere ve kapıları açın, gaz vanasını kapatın, dışarı çıkın ve 187 Doğal Gaz Acil'i dışarıdan arayın.</p>
+    </div>
+  </section>
+
+  <section class="tip" id="ipucu" hidden>
+    <div>
+      <h2 data-text="highlight.title"></h2>
+      <p data-text="highlight.text"></p>
+    </div>
+    <figure id="tip-photo"></figure>
+  </section>
+
+  <section class="request" id="servis">
+    <form class="slip" id="form" novalidate>
+      <header class="slip-head">
+        <h2>Servis isteyin</h2>
+        <p>Cihazı ve sorunu işaretleyin, ustanın geleceği aralığı seçin.</p>
+      </header>
+      <p class="sofar" id="sofar" hidden></p>
+
+      <fieldset id="c-device">
+        <legend>Cihaz</legend>
+        <div class="ticks" id="devices"></div>
+        <p class="err" id="err-device" role="alert"></p>
+      </fieldset>
+
+      <fieldset id="c-job" hidden>
+        <legend>Ne yapılsın?</legend>
+        <div class="ticks" id="jobs"></div>
+      </fieldset>
+
+      <fieldset id="c-fault" hidden>
+        <legend>Sorun <small>birden fazla seçebilirsiniz</small></legend>
+        <div class="ticks wide" id="faults"></div>
+        <p class="err" id="err-fault" role="alert"></p>
+        <label class="field" for="f-note">Kendi cümlenizle yazın
+          <textarea id="f-note" name="note" rows="2" maxlength="300"></textarea>
+        </label>
+        <p class="gas-line" id="gas-line" hidden>Gaz kokusu varsa formu bırakın, dışarı çıkıp <a href="tel:187">187'yi arayın</a>.</p>
+      </fieldset>
+
+      <fieldset id="c-brand" hidden>
+        <legend>Marka ve model <small>isteğe bağlı</small></legend>
+        <div class="pair">
+          <label class="field" for="f-brand">Marka<input id="f-brand" name="brand" autocomplete="off" maxlength="40"></label>
+          <label class="field" for="f-model">Model<input id="f-model" name="model" autocomplete="off" maxlength="60"></label>
+        </div>
+        <div class="photo-row">
+          <label class="btn line add-photo" id="add-photo"><input type="file" accept="image/*" multiple aria-describedby="label-hint err-photo">Etiketin fotoğrafını ekleyin</label>
+          <p id="label-hint"></p>
+        </div>
+        <div class="photos" id="photos"></div>
+        <p class="err" id="err-photo" role="alert"></p>
+      </fieldset>
+
+      <fieldset id="c-time">
+        <legend>Ustanın geleceği aralık</legend>
+        <div id="times"></div>
+        <p class="err" id="err-time" role="alert"></p>
+        <p class="small" id="sample-note" hidden>Önizleme: dolu görünen zamanlar örnektir.</p>
+        <p class="small" id="urgent" hidden>Hemen gelinmesi gerekiyorsa arayın: <a data-tel data-text="business.phone"></a></p>
+      </fieldset>
+
+      <fieldset id="c-contact">
+        <legend>Adres ve iletişim</legend>
+        <div class="field">
+          <label for="f-address">Adres</label>
+          <textarea id="f-address" name="address" rows="2" autocomplete="street-address" maxlength="200" placeholder="Mahalle, sokak, bina ve daire no" aria-describedby="err-address"></textarea>
+          <p class="small" id="areas" hidden></p>
+          <p class="err" id="err-address" role="alert"></p>
+        </div>
+        <div class="pair">
+          <div class="field">
+            <label for="f-name">Ad soyad</label>
+            <input id="f-name" name="name" autocomplete="name" maxlength="60" aria-describedby="err-name">
+            <p class="err" id="err-name" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="f-phone">Cep telefonu</label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" aria-describedby="err-phone">
+            <p class="err" id="err-phone" role="alert"></p>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="slip-end">
+        <button class="btn">Talebi gönderin</button>
+        <p data-text="copy.after"></p>
+      </div>
+    </form>
+
+    <div class="slip done" id="done" hidden></div>
+
+    <aside class="draft" id="draft">
+      <h3>Talebinizde yazanlar</h3>
+      <dl id="draft-rows"></dl>
+      <p data-text="copy.after"></p>
+    </aside>
+  </section>
+
+  <section class="care" id="bakim" hidden>
+    <div class="care-list">
+      <h2 id="care-title"></h2>
+      <ul id="care"></ul>
+    </div>
+    <div class="care-photos" id="care-photos"></div>
+  </section>
+
+  <section class="status" id="durum">
+    <figure id="status-photo"></figure>
+    <div>
+      <h2 data-text="copy.status.title"></h2>
+      <p data-text="copy.status.text"></p>
+      <p id="brands" hidden></p>
+      <p>Cihazınız garantideyse önce üreticinin yetkili servisini arayın. Yetkili servislerin listesi <a href="https://www.servis.gov.tr" target="_blank" rel="noopener">servis.gov.tr</a> adresinde.</p>
+    </div>
+  </section>
+
+  <section class="quotes" id="yorumlar" hidden>
+    <h2>Müşterilerin yazdıkları</h2>
+    <div id="quotes"></div>
+  </section>
+</main>
+
+<footer class="foot" id="adres">
+  <div class="foot-main">
+    <div>
+      <h2>Adres</h2>
+      <p data-text="business.address"></p>
+      <a class="btn line" data-maps target="_blank" rel="noopener">Yol tarifi alın</a>
+    </div>
+    <div>
+      <h2>Telefon</h2>
+      <p><a class="foot-number" data-tel data-text="business.phone"></a></p>
+      <p data-text="hoursText"></p>
+      <p><a data-wa target="_blank" rel="noopener">WhatsApp'tan yazın</a><span data-insta-row hidden><br><a data-insta target="_blank" rel="noopener">Instagram sayfamız</a></span></p>
+    </div>
+    <div id="rating" hidden></div>
+  </div>
+  <div class="foot-end">
+    <span data-text="business.name"></span>
+    <span data-text="copy.status.line"></span>
+    <a href="panel" data-yt-action="panel">İşletme paneli</a>
+    <span data-yt-preview>Tasarım: <a href="https://yaytechstudio.com">YayTech Studio</a></span>
+  </div>
+</footer>
+
+<div class="bar" id="bar">
+  <a class="btn" data-tel data-bar="call">Hemen arayın</a>
+  <a class="btn" href="#servis" data-bar="form">Servis isteyin</a>
+  <a class="btn line" data-wa data-bar="wa" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+</body>
+</html>
