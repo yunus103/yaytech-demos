@@ -18,7 +18,7 @@ const YT = (() => {
   const fmt = (s, opts = { day: "numeric", month: "long", weekday: "long" }) => parse(s).toLocaleDateString("tr-TR", opts);
   const toMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + (m || 0); };
   const toTime = m => `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
-  const money = n => `${Number(n).toLocaleString("tr-TR")} TL`;
+  const money = n => `${Number(n).toLocaleString("tr-TR", { minimumFractionDigits: n % 1 ? 2 : 0 })} TL`;
 
   // ---- store ----
   // Sample bookings make the panel and the calendar readable on first open; both places label them "örnek".

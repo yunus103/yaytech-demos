@@ -21,14 +21,14 @@ panel: {
   capacity: 1,                  // jobs that may overlap on the same resource
   holdNew: true,                // false: a new request does not take the date until the owner confirms it (quotes)
   resourceLabel: "Çalışan",     // what a resource is
-  resources: [{ id: "a", name: "…" }],   // staff, halls or cars; [] if none. capacity on one of them overrides the general one;
+  resources: [{ id: "a", name: "…" }],   // staff, halls or cars; [] if none. call: true marks a request that needs somebody to come (waiter, bill): one "İlgilenildi" button instead of an approval; capacity on one of them overrides the general one;
                                 // times: [{ label: "Akşam", time: "19:00", minutes: 300 }] makes "Kayıt ekle" ask for a session
   itemLabel: "Hizmet", itemsTitle: "Hizmetler ve fiyatlar", itemsTab: "Fiyatlar", prices: true, // false: no price fields, only the on/off switch
   dateLabel: "etkinlik tarihi", // optional, Müşteriler tab; default "son <noun>"
   rowFields: ["Araç", "Plaka"], // optional, summary labels shown in every record row; "Kayıt ekle" asks for them too
   weekly: true,                 // optional: "Kayıt ekle" offers "Her hafta aynı saat"
   rangeWords: ["Araç gelecek", "Araç teslim edilecek"],   // optional, "range" only: what happens on the first and last day
-  messages: {                   // WhatsApp texts; placeholders {ad} {tarih} {bitis} {saat} {hizmet} {sonraki} {isletme} and any summary label, e.g. {Araç}
+  messages: {                   // WhatsApp texts; placeholders {ad} {tarih} {bitis} {saat} {hizmet} {sonraki} {isletme} {adres} and any summary label, e.g. {Araç}
     confirm: { label: "Onay mesajı", text: "Merhaba {ad}, …" },   // after "Onayla"; decline: after "Reddet" or "İptal et" (has a default)
     remind: { label: "Hatırlatma", text: "…" },
     ready: { label: "Araç hazır", text: "…" },  // any other key shows on confirmed and completed records
@@ -36,6 +36,8 @@ panel: {
   },
   recall: {                     // optional list at the end of "Talepler": past customers whose repeatDays or own `due` date is near (14 days) or past
     title: "Bakım zamanı gelenler", hint: "Son bakımı üzerinden 6 ay geçen müşteriler. Dokunun, mesajı gönderin.", message: "care"   // care: a key of messages, sent only from this list
+    // early: 0, days before the date a customer is listed (default 14). every: 30, the reminder returns every 30 days (fees);
+    // start: "Üye oldu", with every: a button on the record that starts the reminder, so guests who never joined are not listed
   },
   samples: [                    // shown as "örnek" in the panel; inDays is relative to today (negative = past, for recall), days > 1 makes a range, dueInDays sets `due`
     { name: "Ayşe K.", inDays: 0, time: "14:00", minutes: 45, resource: "a", items: ["kesim"], status: "ok" }

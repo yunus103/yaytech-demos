@@ -14,7 +14,9 @@
   const long = d => fmt(d, { day: "numeric", month: "long", weekday: "long", ...(isFar(d) && { year: "numeric" }) });
   // Rentals: every item is itself the resource (a car), so asking for both would be asking twice.
   const sameList = P.resources.length > 0 && P.resources.every(r => (SITE.items || []).some(i => i.id === r.id));
-  const stateText = r => ({ new: "Onay bekliyor", ok: "Onaylandı", done: "Tamamlandı", off: r.was === "new" ? "Reddedildi" : "İptal edildi" })[r.status];
+  // A call (waiter, bill) needs no approval, only somebody who goes there.
+  const isCall = r => !!P.resources.find(x => x.id === r.resource)?.call;
+  const stateText = r => ({ new: isCall(r) ? "Bekliyor" : "Onay bekliyor", ok: "Onaylandı", done: "Tamamlandı", off: r.was === "new" ? "Reddedildi" : "İptal edildi" })[r.status];
   const resName = id => P.resources.find(r => r.id === id)?.name || "";
   const itemNames = r => r.items.map(id => itemOf(id)?.name).filter(Boolean).join(", ");
   const when = r => [fmt(r.date, { day: "numeric", month: "long", weekday: "short", ...(isFar(r.date) && { year: "numeric" }) }), r.endDate && `– ${fmt(r.endDate, { day: "numeric", month: "long" })}`, r.time].filter(Boolean).join(" ");
@@ -25,18 +27,20 @@
   const itemOf = id => (SITE.items || []).find(i => i.id === id);
   const dueOf = r => { const days = Math.max(0, ...r.items.map(id => itemOf(id)?.repeatDays || 0)); return r.due || (days ? addDays(r.endDate || r.date, days) : ""); };
   const sameCustomer = (a, b) => (YT.digits(a.phone) || a.name) === (YT.digits(b.phone) || b.name);
-  const recalls = () => people().filter(r => ["ok", "done"].includes(r.status) && !r.recalled && !r.weekly && r.date < today() && dueOf(r) && dueOf(r) <= addDays(today(), 14)
+  const recalls = () => people().filter(r => ["ok", "done"].includes(r.status) && !r.recalled && !r.weekly && r.date < today() && dueOf(r) && dueOf(r) <= addDays(today(), P.recall.early ?? 14)
     && !people().some(x => x.date > r.date && x.status !== "off" && sameCustomer(x, r) && (!r.items.length || x.items.some(id => r.items.includes(id))))).sort((a, b) => dueOf(a).localeCompare(dueOf(b)));
+  // Monthly fees: the reminder comes back `every` so many days instead of leaving the list.
+  const nextDue = r => { let due = dueOf(r) || today(); do due = addDays(due, P.recall.every); while (due <= today()); return due; };
   const isRecall = r => recalls().some(x => x.id === r.id);
 
   // The visits planned with this one (`dates`) make a "Plan" row; like `due` they move along when the owner changes the date.
   const facts = r => [...r.summary, ...(r.dates ? [["Plan", r.dates.map(d => fmt(d, { day: "numeric", month: "long" })).join(", ")]] : [])];
 
-  // {ad} {tarih} {bitis} {saat} {hizmet} {sonraki} {isletme} and {<summary label>}, e.g. {Araç}, are the placeholders messages may use.
+  // {ad} {tarih} {bitis} {saat} {hizmet} {sonraki} {isletme} {adres} and {<summary label>}, e.g. {Araç}, are the placeholders messages may use.
   // A weekly record is about its next date, not its first one.
   const nextDate = r => { let day = r.date; while (r.weekly && day < today()) day = addDays(day, 7); return day; };
   const message = (key, r) => (P.messages[key]?.text || "")
-    .replace("{ad}", r.name).replace("{tarih}", long(nextDate(r))).replace("{saat}", r.time || "").replace("{bitis}", long(r.endDate || r.date)).replace("{sonraki}", dueOf(r) ? long(dueOf(r)) : "").replace("{hizmet}", itemNames(r) || resName(r.resource)).replace("{isletme}", SITE.business.name)
+    .replace("{ad}", r.name).replace("{tarih}", long(nextDate(r))).replace("{saat}", r.time || "").replace("{bitis}", long(r.endDate || r.date)).replace("{sonraki}", dueOf(r) ? long(dueOf(r)) : "").replace("{hizmet}", itemNames(r) || resName(r.resource)).replace("{isletme}", SITE.business.name).replace("{adres}", SITE.business.address || "")
     .replace(/\{([^{}]+)\}/g, (_, label) => facts(r).find(([k]) => k === label)?.[1] || "")
     .replace(/ {2,}/g, " ").replace(/ ([.,])(?!\.)/g, "$1");
 
@@ -77,7 +81,7 @@
         ${later.length ? `<section><h2>Sonraki günler</h2>${listOf(later, "")}</section>` : ""}
         ${due.length ? `<section><h2>${esc(P.recall.title)}</h2><p class="hint">${esc(P.recall.hint)}</p><ul class="recs">${due.map(r => `
           <li class="rec"><button type="button" class="rec-main" data-open="${r.id}"><span class="rec-when"><small>${short(dueOf(r))}</small></span>
-            <span class="rec-body"><b>${esc(r.name)}</b><small>${esc([itemNames(r), ...r.summary.filter(([k]) => P.rowFields?.includes(k)).map(([, v]) => v)].filter(Boolean).join(", "))}</small></span><span class="mark">${r.sample ? "örnek" : ""}</span></button></li>`).join("")}</ul></section>` : ""}`;
+            <span class="rec-body"><b>${esc(r.name)}</b><small>${esc([itemNames(r), resName(r.resource), ...r.summary.filter(([k]) => P.rowFields?.includes(k)).map(([, v]) => v)].filter(Boolean).join(", "))}</small></span><span class="mark">${r.sample ? "örnek" : ""}</span></button></li>`).join("")}</ul></section>` : ""}`;
     },
     takvim() {
       const first = YT.parse(`${state.month}-01`);
@@ -123,7 +127,7 @@
       return `<section><h2>${P.itemsTitle}</h2><p class="hint">${P.prices ? "Yazdığınız fiyat sitede hemen görünür, boş bırakırsanız fiyat yazmaz. " : ""}Sağdaki anahtarı kapatırsanız o satır sitede görünmez.</p>
         <ul class="recs prices">${YT.items({ all: true }).map((it, i, all) => `${it.group && it.group !== all[i - 1]?.group ? `<li class="group">${esc(it.group)}</li>` : ""}
           <li class="rec"><span class="rec-body"><b>${esc(it.name)}</b>${it.unit ? `<small>${esc(it.unit)}</small>` : ""}</span>
-            ${P.prices ? `<label class="price"><input inputmode="numeric" data-price="${it.id}" value="${it.price?.toLocaleString("tr-TR") ?? ""}" placeholder="Fiyat" aria-label="${esc(it.name)} fiyatı"><span>TL</span></label>` : ""}
+            ${P.prices ? `<label class="price"><input inputmode="numeric" data-price="${it.id}" value="${it.price == null ? "" : money(it.price).replace(" TL", "")}" placeholder="Fiyat" aria-label="${esc(it.name)} fiyatı"><span>TL</span></label>` : ""}
             <label class="switch"><input type="checkbox" data-visible="${it.id}" ${it.hidden ? "" : "checked"} aria-label="${esc(it.name)} sitede görünsün"><i></i></label></li>`).join("")}</ul></section>`;
     },
   };
@@ -140,17 +144,18 @@
     if (P.recall) keys.splice(0, keys.length, ...(recall ? [P.recall.message] : keys.filter(k => k !== P.recall.message)));
     const send = (k, main) => !YT.digits(r.phone) ? `<small>${r.sample ? "Örnek kayıt olduğu için telefon numarası yok." : "Telefon numarası girilmemiş."}</small>`
       : `<a class="btn ${main ? "" : "small line"}" href="${YT.wa(r.phone, message(k, r))}" target="_blank" rel="noopener">WhatsApp'tan gönder</a>`;
-    const clash = r.status === "new" && !YT.isFree(r);
+    const clash = r.status === "new" && !isCall(r) && !YT.isFree(r);
     return `
       <h2 tabindex="-1" autofocus>${esc(r.name)}</h2>
       <p class="state" data-status="${r.status}">${stateText(r)}${r.was ? `<button type="button" data-undo>Geri al</button>` : ""}</p>
       <dl>${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${k === "Adres" ? `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v)}" target="_blank" rel="noopener">${esc(v)}</a>` : esc(v)}</dd></div>`).join("")}${r.phone ? `<div><dt>Telefon</dt><dd><a href="tel:${YT.digits(r.phone) ? `+${YT.digits(r.phone)}` : esc(r.phone.replace(/[^\d+]/g, ""))}">${esc(r.phone)}</a></dd></div>` : ""}</dl>
       ${r.photos?.length ? `<div class="photos">${r.photos.map(p => `<button type="button" data-zoom aria-expanded="false" aria-label="Fotoğrafı büyüt"><img src="${p}" alt="Müşterinin gönderdiği fotoğraf"></button>`).join("")}</div>` : ""}
       ${clash ? `<p class="closed-note">Bu zaman dolu, kapalı veya geçmişte. Onaylamadan önce takvime bakın.</p>` : ""}
-      ${r.status === "new" ? `<div class="actions"><button type="button" class="btn" data-set="ok">Onayla</button><button type="button" class="btn line" data-set="off">Reddet</button><button type="button" class="btn line" data-move>Tarihi değiştir</button></div>` : ""}
+      ${r.status === "new" && isCall(r) ? `<div class="actions"><button type="button" class="btn" data-set="done">İlgilenildi</button></div>` : r.status === "new" ? `<div class="actions"><button type="button" class="btn" data-set="ok">Onayla</button><button type="button" class="btn line" data-set="off">Reddet</button><button type="button" class="btn line" data-move>Tarihi değiştir</button></div>` : ""}
       ${keys.length ? `<h3>${r.status === "new" ? "Hazır mesaj" : "Müşteriye hazır mesaj"}</h3>${keys.map((k, i) => `
         <div class="msg"><b>${esc(P.messages[k].label)}</b><p>${esc(message(k, r))}</p>${send(k, i === 0)}</div>`).join("")}` : ""}
-      ${recall ? `<div class="actions"><button type="button" class="btn line" data-recalled>Haber verdim, listeden çıkar</button></div>` : ""}
+      ${recall ? `<div class="actions"><button type="button" class="btn line" data-recalled>${P.recall.every ? `Haber verdim, ${short(nextDue(r))} günü yine hatırlat` : "Haber verdim, listeden çıkar"}</button></div>` : ""}
+      ${P.recall?.start && !r.due && !isCall(r) && ["ok", "done"].includes(r.status) ? `<div class="actions"><button type="button" class="btn line" data-start>${esc(P.recall.start)}</button></div>` : ""}
       ${r.status === "ok" ? `<div class="actions"><button type="button" class="btn line" data-move>Tarihi değiştir</button>${r.date <= today() ? `<button type="button" class="btn line" data-set="done">İşi tamamlandı say</button>` : ""}<button type="button" class="btn line" data-set="off">İptal et</button></div>` : ""}`;
   };
   // Halls work in sessions and visits in fixed times: a resource may list its own `times`.
@@ -225,7 +230,8 @@
     set: v => { YT.patch(state.sheet, { status: v, was: YT.list().find(r => r.id === state.sheet).status }); drawSheet(); },
     undo: () => { YT.patch(state.sheet, { status: YT.list().find(r => r.id === state.sheet).was, was: null }); drawSheet(); },
     move: () => { state.move = true; drawSheet(); },
-    recalled: () => { YT.patch(state.sheet, { recalled: true }); dialog.close(); },
+    recalled: () => { YT.patch(state.sheet, P.recall.every ? { due: nextDue(YT.list().find(r => r.id === state.sheet)) } : { recalled: true }); dialog.close(); },
+    start: () => { YT.patch(state.sheet, { due: addDays(today(), P.recall.every) }); drawSheet(); },
     zoom: (_, el) => el.setAttribute("aria-expanded", el.getAttribute("aria-expanded") === "false"),
     close: () => dialog.close(),
     clear: () => YT.clearSamples(),
@@ -238,7 +244,11 @@
   document.addEventListener("change", e => {
     const { price, visible } = e.target.dataset;
     if (e.target.name === "resource") dialog.querySelector("[data-times]").innerHTML = timeField(e.target.value, firstFree(e.target.form.elements.date.value, e.target.value));
-    if (price) { const n = parseInt(e.target.value.replace(/\D/g, ""), 10); YT.editItem(price, { price: Number.isNaN(n) ? null : n }); }
+    if (price) { // "1.750" is a thousand, "250,50" and "250.50" are kuruş
+      const [, whole, cents] = e.target.value.trim().match(/^(.*?)(?:[.,](\d{1,2}))?\D*$/);
+      const n = parseFloat(`${whole.replace(/\D/g, "")}.${cents || 0}`);
+      YT.editItem(price, { price: Number.isNaN(n) || !/\d/.test(e.target.value) ? null : n });
+    }
     if (visible) YT.editItem(visible, { hidden: !e.target.checked });
   });
   document.addEventListener("submit", e => {
