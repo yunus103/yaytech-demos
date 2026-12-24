@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<!-- Crawlers (WhatsApp previews) do not run JS: title, description and OG tags must be filled in here, not from config.js. -->
+<title>__TITLE__</title>
+<meta name="description" content="__DESCRIPTION__">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="__TITLE__">
+<meta property="og:description" content="__DESCRIPTION__">
+<meta property="og:url" content="__SITE_URL__/">
+<meta property="og:image" content="__SITE_URL__/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400..800&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js"></script>
+<!-- Theme before first paint, so the page never flashes the default palette. The first slice is the largest thing on screen: preload it. -->
+<script>
+  for (const [k, v] of Object.entries(SITE.theme)) document.documentElement.style.setProperty(`--${k.replace(/[A-Z]/g, c => "-" + c.toLowerCase())}`, v);
+  document.querySelector('meta[name="theme-color"]').content = SITE.theme.bg;
+  {
+    const first = SITE.items.find(i => i.id === SITE.startItem) || SITE.items[0];
+    if (first?.image) document.head.append(Object.assign(document.createElement("link"), { rel: "preload", as: "image", href: first.image.src }));
+  }
+</script>
+<script src="/_shared/booking.js" defer></script>
+<script src="app.js" defer></script>
+<script src="/_shared/preview-badge.js" defer></script>
+<script src="/_shared/preview.js" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-main">
+    <a class="brand" href="#ic" data-brand></a>
+    <nav aria-label="Sayfa bölümleri">
+      <a href="#gorunum">Tasarım</a>
+      <a href="#zaman">Boş günler</a>
+      <a href="#yorumlar" data-nav="yorumlar">Yorumlar</a>
+      <a href="#adres">Adres</a>
+    </nav>
+  </div>
+  <div class="top-side">
+    <a class="call" data-tel><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg><span class="call-short">Ara</span><span class="call-long" data-text="business.phone"></span></a>
+    <a class="side-wa" data-wa target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</header>
+
+<main>
+<form class="order" id="order" novalidate>
+  <div class="build">
+
+    <section id="ic" class="fill" aria-labelledby="h-ic">
+      <div class="fill-head">
+        <h1 id="h-ic" data-text="copy.hero.title"></h1>
+        <p data-text="copy.hero.text"></p>
+      </div>
+      <fieldset class="stage">
+        <legend class="sr">Pastanın içi</legend>
+        <div class="plates" id="plates"></div>
+      </fieldset>
+      <div class="chosen" aria-live="polite">
+        <p class="chosen-name" id="chosen-name"></p>
+        <p id="chosen-layers"></p>
+        <p class="chosen-price" id="chosen-price"></p>
+        <p class="sample-line" id="slice-sample" hidden>Örnek görsel</p>
+      </div>
+    </section>
+
+    <section id="kisi" class="size" aria-labelledby="h-kisi">
+      <div class="size-ask">
+        <h2 id="h-kisi">Kaç kişi yiyecek?</h2>
+        <output class="count" id="count" for="guests"></output>
+        <div class="slider">
+          <button type="button" class="round" data-guests="-1" aria-label="Bir kişi azalt">−</button>
+          <input type="range" id="guests" name="guests" step="1" aria-labelledby="h-kisi">
+          <button type="button" class="round" data-guests="1" aria-label="Bir kişi artır">+</button>
+        </div>
+        <p class="hint" id="more-guests"></p>
+      </div>
+      <figure class="scale">
+        <div class="scale-draw" id="scale" aria-hidden="true"></div>
+        <figcaption><b id="size-text"></b> Renkli dilim bir kişinin payı. Pasta ve tabak aynı ölçekte çizildi.</figcaption>
+      </figure>
+    </section>
+
+    <section class="note" id="highlight" hidden>
+      <h2 data-text="highlight.title"></h2>
+      <p data-text="highlight.text"></p>
+    </section>
+
+    <section id="gorunum" class="look" aria-labelledby="h-gorunum">
+      <h2 id="h-gorunum">Dışı nasıl görünsün?</h2>
+
+      <fieldset class="field">
+        <legend>Pasta ne için?</legend>
+        <div class="chips" id="occasions"></div>
+      </fieldset>
+
+      <fieldset class="field" id="models-field">
+        <legend>Beğendiğiniz bir model var mı?</legend>
+        <div class="models" id="models"></div>
+      </fieldset>
+      <div class="upload">
+        <label class="btn btn-line" for="photo"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 8h3l2-3h6l2 3h3v11H4zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7"/></svg>Kendi fotoğrafınızı ekleyin</label>
+        <input class="sr" type="file" id="photo" accept="image/*">
+        <p class="hint" id="photo-state" role="status"></p>
+        <button type="button" class="again" id="photo-off" hidden>Fotoğrafı fişten çıkarın</button>
+      </div>
+
+      <div class="field">
+        <label for="look">Renk ve tema</label>
+        <textarea id="look" name="look" rows="2" maxlength="160" placeholder="Örneğin pembe ve beyaz, üzerinde tavşan"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="text">Pastanın üzerinde ne yazsın?</label>
+        <div class="plaque"><input id="text" name="text" autocomplete="off" placeholder="İyi ki doğdun Defne"></div>
+        <p class="hint" id="text-count"></p>
+        <p class="error" id="e-text" role="alert"></p>
+      </div>
+    </section>
+
+    <section id="ek" class="extra" aria-labelledby="h-ek">
+      <h2 id="h-ek">Eklemek istediğiniz var mı?</h2>
+      <div id="extras"></div>
+      <div class="field">
+        <label for="allergy">Alerjisi olan misafir</label>
+        <input id="allergy" name="allergy" maxlength="120" autocomplete="off" placeholder="Örneğin fındık, süt, yumurta">
+        <p class="hint" id="allergy-hint"></p>
+      </div>
+    </section>
+
+    <section id="zaman" class="when" aria-labelledby="h-zaman">
+      <h2 id="h-zaman">Pasta ne zaman lazım?</h2>
+      <p class="lead" id="lead-text"></p>
+      <p class="error" id="e-date" role="alert"></p>
+      <div class="when-grid">
+        <div class="cal" id="cal"></div>
+        <div class="when-side">
+          <div class="field">
+            <label for="time">Saat</label>
+            <select id="time" name="time"></select>
+            <p class="error" id="e-time" role="alert"></p>
+          </div>
+          <label class="check" id="yearly-field"><input type="checkbox" id="yearly" name="yearly"><span>Seneye bu tarihten iki hafta önce bana hatırlatma mesajı yazın</span></label>
+          <fieldset class="field" id="delivery-field">
+            <legend>Teslim</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="delivery" value="" checked><span>Gelip alacağım</span></label>
+              <label class="chip"><input type="radio" name="delivery" value="1"><span>Adrese getirin</span></label>
+            </div>
+          </fieldset>
+          <div class="field" id="address-field" hidden>
+            <label for="address">Teslim adresi</label>
+            <textarea id="address" name="address" rows="2" autocomplete="street-address" placeholder="Mahalle, sokak, bina ve daire"></textarea>
+            <p class="error" id="e-address" role="alert"></p>
+            <p class="hint" data-text="order.deliveryNote"></p>
+          </div>
+        </div>
+      </div>
+      <p class="hint" id="demo-line" hidden></p>
+    </section>
+  </div>
+
+  <aside class="rail" id="fis" aria-labelledby="h-fis">
+    <div class="slip" id="slip">
+      <h2 id="h-fis" tabindex="-1">Sipariş fişi</h2>
+      <dl id="lines"></dl>
+      <p class="total" id="total" hidden></p>
+      <div id="sign">
+        <div class="field">
+          <label for="name">Adınız soyadınız</label>
+          <input id="name" name="name" autocomplete="name">
+          <p class="error" id="e-name" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="phone">Cep telefonunuz</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx">
+          <p class="error" id="e-phone" role="alert"></p>
+        </div>
+        <button class="btn btn-main">Siparişi gönderin</button>
+        <p class="fine" id="fine"></p>
+        <p class="fine" id="terms"></p>
+      </div>
+      <div id="done" hidden></div>
+    </div>
+  </aside>
+</form>
+
+<section class="after" id="sonra" aria-labelledby="h-sonra">
+  <figure class="after-photo" id="after-photo"></figure>
+  <div class="after-text">
+    <h2 id="h-sonra" data-text="copy.after.title"></h2>
+    <ul id="after-steps"></ul>
+    <h3>Pastayı taşırken ve saklarken</h3>
+    <p>Kutusunda, düz zeminde ve serin araçta taşıyın. Koltukta veya kucakta taşımayın.</p>
+    <p>Buzdolabında saklayın, servisten kısa süre önce çıkarın. Oda sıcaklığında 2 saatten fazla bekletmeyin.</p>
+    <p>Süslemelerdeki tel, çubuk ve plastik parçaları servisten önce çıkarın.</p>
+  </div>
+</section>
+
+<section class="reviews" id="yorumlar" aria-labelledby="h-yorumlar" hidden>
+  <h2 id="h-yorumlar">Müşteri yorumları</h2>
+  <ul id="review-list"></ul>
+</section>
+
+<section class="place" id="adres" aria-labelledby="h-adres">
+  <div class="place-in">
+    <h2 id="h-adres">Adres ve iletişim</h2>
+    <div class="place-info">
+      <p data-text="business.address"></p>
+      <p data-text="hoursText"></p>
+      <p><a class="place-tel" data-tel data-text="business.phone"></a></p>
+      <p id="rating" hidden></p>
+    </div>
+    <div class="place-act">
+      <a class="btn btn-light" data-wa target="_blank" rel="noopener">WhatsApp'tan yazın</a>
+      <a class="btn btn-ghost" data-maps target="_blank" rel="noopener">Haritada açın</a>
+      <a class="btn btn-ghost" data-insta target="_blank" rel="noopener" hidden>Instagram</a>
+    </div>
+  </div>
+  <footer>
+    <span data-text="business.name"></span>
+    <a href="panel" data-yt-action="panel">İşletme paneli</a>
+    <span data-yt-preview>Tasarım: <a href="https://yaytechstudio.com">YayTech Studio</a></span>
+  </footer>
+</section>
+</main>
+
+<div class="dock" id="dock">
+  <a class="dock-slip" id="dock-slip" href="#fis" hidden><b>Fişiniz</b><span id="dock-text"></span></a>
+  <div class="dock-bar">
+    <button type="button" class="btn btn-main" id="dock-go">Sipariş verin</button>
+    <a class="btn btn-line" data-wa target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</div>
+
+</body>
+</html>
