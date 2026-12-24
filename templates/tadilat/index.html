@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<!-- Crawlers (WhatsApp previews) do not run JS: title, description and OG tags must be filled in here, not from config.js. -->
+<title>__TITLE__</title>
+<meta name="description" content="__DESCRIPTION__">
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#0E4A4F">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="__TITLE__">
+<meta property="og:description" content="__DESCRIPTION__">
+<meta property="og:url" content="__SITE_URL__/">
+<meta property="og:image" content="__SITE_URL__/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js"></script>
+<!-- Theme before first paint, so the page never flashes the default palette. Favicon and hero preload also depend on the config. -->
+<script>
+  for (const [k, v] of Object.entries(SITE.theme)) document.documentElement.style.setProperty(`--${k.replace(/[A-Z]/g, c => "-" + c.toLowerCase())}`, v);
+  document.querySelector('meta[name="theme-color"]').content = SITE.theme.accent;
+  const addLink = attrs => document.head.append(Object.assign(document.createElement("link"), attrs));
+  const { logo, hero, heroMobile } = SITE.images;
+  if (heroMobile) addLink({ rel: "preload", as: "image", href: heroMobile.src, media: "(max-width: 899px)" });
+  addLink({ rel: "preload", as: "image", href: hero.src, media: heroMobile ? "(min-width: 900px)" : "all" });
+  addLink({ rel: "icon", href: logo || "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="${SITE.theme.accent}"/><text x="16" y="23" font-family="Arial" font-weight="700" font-size="20" text-anchor="middle" fill="${SITE.theme.onAccent}">${SITE.business.name.charAt(0)}</text></svg>`) });
+</script>
+<script src="/_shared/booking.js" defer></script>
+<script src="tape.js" defer></script>
+<script src="survey.js" defer></script>
+<script src="app.js" defer></script>
+<script src="/_shared/preview-badge.js" defer></script>
+<script src="/_shared/preview.js" defer></script>
+</head>
+<body>
+
+<a class="skip" href="#kesif">Keşif talebine geç</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" id="brand" href="#top"></a>
+    <nav aria-label="Bölümler">
+      <a href="#yorumlar">Yorumlar</a>
+      <a href="#once-sonra">Önce ve sonra</a>
+      <a href="#isler">Yaptığımız işler</a>
+      <a href="#surec">İş nasıl ilerler</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+    <a class="btn btn-line nav-call js-call" href="#">Ara</a>
+    <a class="btn btn-main nav-cta" href="#kesif">Keşif isteyin</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="hero-text">
+      <h1 data-text="copy.hero.title"></h1>
+      <p data-text="copy.hero.text"></p>
+    </div>
+    <figure class="hero-photo" id="hero-photo"></figure>
+    <div class="hero-measure">
+      <div id="hero-tape"></div>
+      <div class="hero-actions">
+        <p class="tape-hint">Şeridi sola çekin veya sayıya dokunup yazın.</p>
+        <button type="button" class="btn btn-invert" id="hero-start">Bu ölçüyle keşif isteyin</button>
+        <a class="btn btn-ghost js-wa" href="#" target="_blank" rel="noopener">WhatsApp'tan yazın</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="highlight" id="highlight">
+    <div class="wrap">
+      <h2 data-text="highlight.title"></h2>
+      <p data-text="highlight.text"></p>
+    </div>
+  </section>
+
+  <section class="reviews" id="yorumlar">
+    <div class="wrap">
+      <div class="reviews-head">
+        <h2 data-text="copy.reviewsTitle"></h2>
+        <p id="rating"></p>
+      </div>
+      <ul id="reviews"></ul>
+    </div>
+  </section>
+
+  <section class="compare" id="once-sonra">
+    <div class="wrap">
+      <h2>Önce ve sonra</h2>
+      <div id="comparisons"></div>
+    </div>
+  </section>
+
+  <section class="works" id="isler">
+    <div class="wrap">
+      <figure class="works-photo" id="works-photo"></figure>
+      <div class="works-head">
+        <h2>Yaptığımız işler</h2>
+        <p>Yaptıracaklarınızı işaretleyin, hepsi tek keşif talebine eklenir. <span id="price-note"></span></p>
+      </div>
+      <ul id="works"></ul>
+      <p class="works-next" id="works-next" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="process" id="surec">
+    <div class="wrap">
+      <div>
+        <h2>İş nasıl ilerler</h2>
+        <ol id="process"></ol>
+      </div>
+      <div class="process-side">
+        <figure id="process-photo"></figure>
+        <div class="offer" id="offer">
+          <h3>Teklifte neler yazar</h3>
+          <dl id="offer-list"></dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="survey" id="kesif">
+    <div class="wrap">
+      <div class="survey-head">
+        <h2>Keşif talebi</h2>
+        <p>Yazdıklarınız tek bir özette toplanır, keşfe gelmeden önce biz de aynı özeti görürüz.</p>
+      </div>
+      <form class="survey-form" id="survey-form" novalidate></form>
+      <aside class="sheet" id="sheet" aria-label="Keşif özeti"></aside>
+    </div>
+  </section>
+
+  <section class="contact" id="iletisim">
+    <div class="wrap">
+      <h2 data-text="copy.contactTitle"></h2>
+      <dl id="contact"></dl>
+      <a class="btn btn-invert js-maps" href="#" target="_blank" rel="noopener">Yol tarifi</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© <span id="year"></span> <span data-text="business.name"></span></span>
+    <a href="panel" data-yt-action="panel">İşletme paneli</a>
+    <span data-yt-preview>Tasarım: <a href="https://yaytechstudio.com" target="_blank" rel="noopener">YayTech Studio</a></span>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar">
+  <a class="btn btn-main" href="#kesif" id="mbar-start">Keşif isteyin</a>
+  <a class="btn btn-line js-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<!-- Crawlers (WhatsApp previews) do not run JS: title, description and OG tags must be filled in here, not from config.js. -->
+<title>__TITLE__</title>
+<meta name="description" content="__DESCRIPTION__">
+<meta name="theme-color" content="#A9DBF7">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="__TITLE__">
+<meta property="og:description" content="__DESCRIPTION__">
+<meta property="og:url" content="__SITE_URL__/">
+<meta property="og:image" content="__SITE_URL__/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Mulish:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js"></script>
+<!-- Theme before first paint, so the page never flashes the default palette. -->
+<script>
+  for (const [k, v] of Object.entries(SITE.theme)) document.documentElement.style.setProperty(`--${k.replace(/[A-Z]/g, c => "-" + c.toLowerCase())}`, v);
+  document.querySelector('meta[name="theme-color"]').content = SITE.theme.surface;
+  document.head.insertAdjacentHTML("beforeend", `<link rel="preload" as="image" href="${SITE.images.hero.src}">`);
+</script>
+<script src="/_shared/booking.js" defer></script>
+<script src="balloons.js" defer></script>
+<script src="app.js" defer></script>
+<script src="/_shared/preview-badge.js" defer></script>
+<script src="/_shared/preview.js" defer></script>
+</head>
+<body>
+
+<div class="hero" id="top">
+  <header class="nav wrap">
+    <a class="brand" href="#top" id="brand"></a>
+    <nav aria-label="Bölümler">
+      <a href="#plan" data-go="0">Etkinlikler</a><a href="#hizmetler">Hizmetler</a><a href="#mekan" hidden>Mekan</a><a href="#yorumlar" hidden>Yorumlar</a><a href="#iletisim">İletişim</a>
+    </nav>
+    <a class="call js-call" href="#"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span id="call-text"></span></a>
+  </header>
+
+  <div class="hero-in wrap">
+    <div class="hero-text">
+      <h1 data-text="copy.title"></h1>
+      <p data-text="copy.text"></p>
+    </div>
+    <div class="set" id="hero-set">
+      <div class="disc" id="hero-photo"></div>
+      <canvas aria-hidden="true"></canvas>
+    </div>
+    <div class="hero-pick">
+      <p class="pick-title" id="hero-pick-title">Balon renklerini değiştirin, en fazla 3 renk</p>
+      <div class="swatches" role="group" aria-labelledby="hero-pick-title" data-swatches></div>
+      <p class="picked" data-picked aria-live="polite"></p>
+      <a class="btn" href="#plan" data-start>Teklif isteyin</a>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section class="tip" id="tip" hidden>
+    <div class="wrap">
+      <div><h2 data-text="highlight.title"></h2><p data-text="highlight.text"></p></div>
+      <a class="btn btn-white" id="tip-btn" href="#" target="_blank" rel="noopener" hidden></a>
+    </div>
+  </section>
+
+  <section class="plan" id="plan">
+    <div class="wrap">
+      <h2 id="plan-title" tabindex="-1"></h2>
+      <div class="plan-grid" id="planner">
+        <form class="step" id="step" novalidate></form>
+        <div class="done" id="done" tabindex="-1" hidden></div>
+        <aside class="sum" aria-label="Planınız">
+          <div class="set" id="plan-set">
+            <div class="disc sign"><span id="sign"></span></div>
+            <canvas aria-hidden="true"></canvas>
+          </div>
+          <div class="list" id="plan-list">
+            <h3>Planınız</h3>
+            <ul id="list"></ul>
+            <p id="total" hidden></p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="hizmetler">
+    <div class="wrap">
+      <div class="services-head">
+        <h2>Hizmetler</h2>
+        <p class="lead" data-text="copy.services"></p>
+        <figure class="ph" id="services-photo" hidden></figure>
+      </div>
+      <ul id="services" role="list"></ul>
+    </div>
+  </section>
+
+  <section class="venue wrap" id="mekan" hidden>
+    <h2 data-text="copy.venuesTitle"></h2>
+    <ul id="venues"></ul>
+  </section>
+
+  <section class="reviews" id="yorumlar" hidden>
+    <div class="wrap">
+      <div>
+        <h2>Google yorumları</h2>
+        <p class="lead" id="rating" hidden></p>
+        <div class="review-lead" id="review-lead"></div>
+      </div>
+      <ul id="reviews"></ul>
+    </div>
+  </section>
+
+  <section class="contact" id="iletisim">
+    <div class="wrap">
+      <div>
+        <h2>Adres ve iletişim</h2>
+        <p class="addr" data-text="business.address"></p>
+        <a class="link" id="entrance" href="#" target="_blank" rel="noopener" hidden>Giriş ve otopark konumunu isteyin</a>
+        <p id="hours" hidden></p>
+        <p class="tel"><a class="js-call" href="#" data-text="business.phone"></a></p>
+      </div>
+      <div class="contact-btns">
+        <a class="btn btn-white js-wa" href="#" target="_blank" rel="noopener">WhatsApp'tan yazın</a>
+        <a class="btn btn-ghost" id="maps" href="#" target="_blank" rel="noopener">Haritada açın</a>
+        <a class="btn btn-ghost" id="insta" href="#" target="_blank" rel="noopener" hidden>Instagram</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b data-text="business.name"></b>
+    <a href="panel" data-yt-action="panel">İşletme paneli</a>
+    <span data-yt-preview>Tasarım: <a href="https://yaytechstudio.com">YayTech Studio</a></span>
+  </div>
+</footer>
+
+<div class="bar" id="bar"></div>
+</body>
+</html>

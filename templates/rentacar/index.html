@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<!-- Crawlers (WhatsApp previews) do not run JS: title, description and OG tags must be filled in here, not from config.js. -->
+<title>__TITLE__</title>
+<meta name="description" content="__DESCRIPTION__">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="__TITLE__">
+<meta property="og:description" content="__DESCRIPTION__">
+<meta property="og:url" content="__SITE_URL__/">
+<meta property="og:image" content="__SITE_URL__/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js"></script>
+<!-- Theme before first paint, so the page never flashes the default palette. Hero preload and favicon depend on config too. -->
+<script>
+  for (const [k, v] of Object.entries(SITE.theme)) document.documentElement.style.setProperty(`--${k.replace(/[A-Z]/g, c => "-" + c.toLowerCase())}`, v);
+  document.querySelector('meta[name="theme-color"]').content = SITE.theme.bg;
+  const headLink = attrs => document.head.append(Object.assign(document.createElement("link"), attrs));
+  const { hero, logo } = SITE.images;
+  headLink({ rel: "preload", as: "image", href: hero.src, media: hero.mobile ? "(min-width: 1000px)" : "all", fetchPriority: "high" });
+  if (hero.mobile) headLink({ rel: "preload", as: "image", href: hero.mobile, media: "(max-width: 999px)", fetchPriority: "high" });
+  const { accent, onAccent } = SITE.theme;
+  headLink({ rel: "icon", href: logo || `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="${accent}"/><path d="M16 26V8M9 14l7-7 7 7" fill="none" stroke="${onAccent}" stroke-width="4"/></svg>`)}` });
+</script>
+<script src="/_shared/booking.js" defer></script>
+<script src="app.js" defer></script>
+<script src="/_shared/preview-badge.js" defer></script>
+<script src="/_shared/preview.js" defer></script>
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="brand" id="brand" href="#top"></a>
+  <nav aria-label="Bölümler">
+    <a href="#araclar">Araçlar</a>
+    <a href="#rezervasyon">Rezervasyon</a>
+    <a href="#yorumlar" data-if="reviews.0">Yorumlar</a>
+    <a href="#adres">Adres</a>
+  </nav>
+  <a class="call js-call" href="#"><span class="call-word">Arayın</span><span class="call-number" data-text="business.phone"></span></a>
+</header>
+
+<main>
+  <div class="trip">
+    <div class="hero" id="hero">
+      <figure class="hero-photo" id="hero-photo"></figure>
+      <div class="hero-text">
+        <h1 data-text="copy.title"></h1>
+        <p data-text="copy.text"></p>
+      </div>
+    </div>
+
+    <section class="sign picker" id="tarih" aria-label="Kiralama tarihleri" data-picker="page"></section>
+
+    <div class="results">
+      <section class="highlight" data-if="highlight">
+        <h2 data-text="highlight.title"></h2>
+        <p data-text="highlight.text"></p>
+      </section>
+
+      <section id="araclar" aria-labelledby="fleet-title">
+        <div class="fleet-head">
+          <h2 id="fleet-title" aria-live="polite"></h2>
+          <p class="note" id="fleet-note"></p>
+        </div>
+        <div class="datebar" id="datebar"></div>
+        <ul class="cars" id="cars"></ul>
+      </section>
+
+      <div class="monthly" id="monthly">
+        <h3>Bir ay veya daha uzun kiralama</h3>
+        <p>Süreyi ve aracı seçin, fiyatı hazır WhatsApp mesajıyla sorun.</p>
+        <div class="monthly-row">
+          <label>Süre<select id="monthly-length"><option>1 ay</option><option>2 ay</option><option>3 ay</option><option>6 ay</option><option>12 ay</option></select></label>
+          <label>Araç<select id="monthly-car"></select></label>
+          <a class="btn line" id="monthly-link" href="#" target="_blank" rel="noopener">WhatsApp'tan sorun</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="booking" id="rezervasyon" aria-labelledby="booking-title">
+    <div class="wrap booking-grid">
+      <h2 id="booking-title">Rezervasyon talebi</h2>
+      <div class="chosen" id="chosen"></div>
+      <form class="driver" id="driver" novalidate>
+        <div class="field">
+          <label for="name">Ad soyad</label>
+          <input id="name" name="name" autocomplete="name" aria-describedby="name-error">
+          <p class="error" id="name-error" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="phone">Cep telefonu</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" aria-describedby="phone-error">
+          <p class="error" id="phone-error" role="alert"></p>
+        </div>
+        <div class="field" id="address-field" hidden>
+          <label for="address" id="address-label"></label>
+          <input id="address" name="address" autocomplete="street-address" aria-describedby="address-error">
+          <p class="error" id="address-error" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="note">Notunuz <small>(isteğe bağlı)</small></label>
+          <input id="note" name="note" autocomplete="off">
+        </div>
+        <div class="field" id="rules-field" hidden>
+          <label class="check"><input type="checkbox" id="rules" name="rules" aria-describedby="rules-error"><span id="rules-text"></span></label>
+          <p class="error" id="rules-error" role="alert"></p>
+        </div>
+        <button class="btn">Rezervasyon talebini gönderin</button>
+        <p class="after-btn">İşletme talebi onaylayınca araç sizin için ayrılır. Bu adımda ödeme alınmaz.</p>
+      </form>
+      <div class="done" id="done" role="group" aria-labelledby="booking-title" tabindex="-1" hidden></div>
+      <div class="rules" id="rules-info"></div>
+    </div>
+  </section>
+
+  <section class="reviews wrap" id="yorumlar" data-if="reviews.0" aria-labelledby="reviews-title">
+    <div>
+      <h2 id="reviews-title">Google yorumları</h2>
+      <p id="rating"></p>
+    </div>
+    <div class="quotes" id="quotes"></div>
+  </section>
+
+  <section class="place wrap" id="adres" aria-label="Adres ve çalışma saatleri">
+    <a class="sign direction js-map" target="_blank" rel="noopener">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 60V34c0-8 5-13 13-13h14" fill="none" stroke="currentColor" stroke-width="10"/><path d="M40 4l20 17-20 17z" fill="currentColor"/></svg>
+      <span class="direction-text"><b data-text="copy.signTitle"></b><span data-text="business.address"></span></span>
+      <span class="btn invert">Yol tarifi alın</span>
+    </a>
+    <div class="hours" id="hours"></div>
+    <div class="contact">
+      <a class="js-call big" href="#" data-text="business.phone"></a>
+      <a class="js-wa" data-wa href="#" target="_blank" rel="noopener">WhatsApp'tan yazın</a>
+      <a id="instagram" data-if="business.instagram" href="#" target="_blank" rel="noopener"></a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span data-text="business.name"></span>
+  <a href="panel" data-yt-action="panel">İşletme paneli</a>
+  <span data-yt-preview>Tasarım: <a href="https://yaytechstudio.com">YayTech Studio</a></span>
+</footer>
+
+<div class="bar" id="bar">
+  <a class="btn" id="bar-main" href="#araclar"></a>
+  <a class="btn line js-wa" data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<dialog id="dates" aria-label="Tarih seçimi">
+  <div class="sign picker" data-picker="sheet"></div>
+</dialog>
+
+</body>
+</html>
