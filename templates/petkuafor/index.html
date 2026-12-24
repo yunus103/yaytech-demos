@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<!-- Crawlers (WhatsApp previews) do not run JS: title, description and OG tags must be filled in here, not from config.js. -->
+<title>__TITLE__</title>
+<meta name="description" content="__DESCRIPTION__">
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#CFE3FA">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="__TITLE__">
+<meta property="og:description" content="__DESCRIPTION__">
+<meta property="og:url" content="__SITE_URL__/">
+<meta property="og:image" content="__SITE_URL__/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400..800&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js"></script>
+<!-- Theme and line-up preload before first paint: no palette flash, and the animals are there when the page draws. -->
+<script>
+  for (const [k, v] of Object.entries(SITE.theme)) document.documentElement.style.setProperty(`--${k.replace(/[A-Z]/g, c => "-" + c.toLowerCase())}`, v);
+  document.querySelector('meta[name="theme-color"]').content = SITE.theme.surface;
+  if (SITE.images.logo) document.head.append(Object.assign(document.createElement("link"), { rel: "icon", href: SITE.images.logo }));
+  for (const { image } of SITE.sizes) document.head.append(Object.assign(document.createElement("link"), { rel: "preload", as: "image", href: image.src }));
+</script>
+<script src="/_shared/booking.js" defer></script>
+<script src="app.js" defer></script>
+<script src="/_shared/preview-badge.js" defer></script>
+<script src="/_shared/preview.js" defer></script>
+</head>
+<body>
+
+<section class="mine" id="mine" aria-label="Randevunuz" aria-live="polite" hidden></section>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top" data-brand></a>
+    <nav aria-label="Bölümler">
+      <a href="#bakimlar">Bakımlar</a>
+      <a href="#otel" data-needs="hotel">Pet oteli</a>
+      <a href="#yorumlar" data-needs="reviews">Yorumlar</a>
+      <a href="#adres">Adres</a>
+      <a href="#randevu">Randevu</a>
+    </nav>
+    <a class="call" data-tel><span class="call-word">Arayın</span><span class="call-number" data-text="business.phone"></span></a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-text">
+      <h1 id="hero-title" data-text="copy.hero.title"></h1>
+      <p data-text="copy.hero.text"></p>
+    </div>
+    <fieldset class="lineup" id="lineup">
+      <legend class="sr">Hayvanınızın boyu</legend>
+    </fieldset>
+  </section>
+
+  <section class="care wrap" id="bakimlar" aria-labelledby="care-title">
+    <div class="care-head" aria-live="polite">
+      <h2 id="care-title"></h2>
+      <p id="care-example"></p>
+    </div>
+    <ul class="services" id="services"></ul>
+    <p class="care-note" id="care-note"></p>
+  </section>
+
+  <section class="highlight" id="highlight" hidden>
+    <div class="wrap">
+      <h2 data-text="highlight.title"></h2>
+      <p data-text="highlight.text"></p>
+    </div>
+  </section>
+
+  <section class="book" id="randevu" aria-labelledby="book-title">
+    <div class="wrap book-grid" id="book-live">
+      <div>
+        <h2 id="book-title" tabindex="-1">Randevu isteyin</h2>
+        <p class="lead">İşaretlediklerinizi işletme randevudan önce görür. Uygunsa onaylar, size mesajla haber verir.</p>
+      </div>
+      <aside class="slip" id="slip" aria-live="polite"></aside>
+      <form id="form" novalidate>
+        <fieldset class="group kind" id="f-kind" data-needs="hotel"><legend>Ne için geliyorsunuz?</legend><div class="chips wide"></div></fieldset>
+        <fieldset class="group" id="f-size"><legend>Hayvanınızın boyu</legend><div class="chips"></div></fieldset>
+
+        <div data-kind="bakim">
+          <fieldset class="group" id="f-service"><legend>Yapılacak iş</legend><div class="chips"></div></fieldset>
+          <div id="questions"></div>
+          <div class="group" id="f-time" tabindex="-1">
+            <h3>Gün ve saat</h3>
+            <p class="hint" id="time-hint"></p>
+            <ol class="days" id="days"></ol>
+            <button type="button" class="btn line more" id="more-days">Daha sonraki günler</button>
+            <p class="hint" data-needs="samples">Önizleme: dolu görünen zamanlar örnektir.</p>
+            <p class="error" id="e-time" role="alert"></p>
+          </div>
+        </div>
+
+        <div data-kind="otel" hidden>
+          <div class="group">
+            <h3>Kalacağı günler</h3>
+            <div class="stay">
+              <label>Bırakacağınız gün<input type="date" id="stay-date" required></label>
+              <div class="nights"><span id="nights-label">Kaç gece</span>
+                <div role="group" aria-labelledby="nights-label"><button type="button" data-nights="-1" aria-label="Bir gece azalt">−</button><output id="nights"></output><button type="button" data-nights="1" aria-label="Bir gece artır">+</button></div></div>
+            </div>
+            <p class="stay-info" id="stay-info" role="status"></p>
+            <p class="hint" data-needs="samples">Önizleme: dolu görünen zamanlar örnektir.</p>
+          </div>
+          <fieldset class="group" id="f-vaccine"><legend>Aşı karnesi var mı?</legend><div class="chips"></div><p class="hint">Karneyi gelirken yanınızda getirin.</p><span class="error" id="e-vaccine" role="alert"></span></fieldset>
+          <div class="group"><label>Ne yer, günde kaç öğün? <small>İsteğe bağlı</small><input id="feeding" autocomplete="off" placeholder="Örneğin sabah ve akşam birer kap"></label></div>
+        </div>
+
+        <div class="group">
+          <h3>Hayvanınız</h3>
+          <div class="pair">
+            <label>Adı<input id="pet" autocomplete="off" aria-describedby="e-pet"><span class="error" id="e-pet" role="alert"></span></label>
+            <label>Cinsi <small>İsteğe bağlı</small><input id="breed" autocomplete="off" placeholder="Örneğin Maltese"></label>
+          </div>
+          <div class="photos" data-kind="bakim">
+            <label class="photo" data-photo="now"><input type="file" accept="image/*" class="sr"><span>Bugünkü halinin fotoğrafı</span><b>Fotoğraf ekleyin</b></label>
+            <label class="photo" data-photo="wish"><input type="file" accept="image/*" class="sr"><span>İstediğiniz kesimin fotoğrafı</span><b>Fotoğraf ekleyin</b></label>
+          </div>
+          <p class="error" id="e-photo" role="alert"></p>
+        </div>
+
+        <div class="group">
+          <h3>Size nasıl ulaşalım</h3>
+          <div class="pair">
+            <label>Adınız soyadınız<input id="name" autocomplete="name" aria-describedby="e-name"><span class="error" id="e-name" role="alert"></span></label>
+            <label>Cep telefonunuz<input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" aria-describedby="e-phone"><span class="error" id="e-phone" role="alert"></span></label>
+          </div>
+          <label>Notunuz <small>İsteğe bağlı</small><textarea id="note" rows="2" placeholder="Bilmemizi istediğiniz bir şey varsa yazın"></textarea></label>
+        </div>
+
+        <button class="btn solid send" id="send"></button>
+      </form>
+    </div>
+    <div class="wrap done" id="done" hidden></div>
+  </section>
+
+  <section class="works wrap" id="nasil" aria-labelledby="works-title" data-needs="works">
+    <h2 id="works-title">Bakım nasıl yapılıyor</h2>
+    <div id="works"></div>
+  </section>
+
+  <section class="hotel" id="otel" aria-labelledby="hotel-title" data-needs="hotel">
+    <div class="hotel-photo" id="hotel-photo"></div>
+    <div class="hotel-text">
+      <h2 id="hotel-title" data-text="hotel.title"></h2>
+      <p data-text="hotel.text"></p>
+      <p class="hotel-price" id="hotel-price" hidden></p>
+      <div id="bring"><h3>Gelirken getirin</h3><ul></ul></div>
+      <button type="button" class="btn solid" data-book-hotel>Otelde yer isteyin</button>
+    </div>
+  </section>
+
+  <section class="reviews wrap" id="yorumlar" aria-labelledby="reviews-title" data-needs="reviews">
+    <h2 id="reviews-title">Google yorumlarından</h2>
+    <div id="reviews"></div>
+  </section>
+
+  <section class="contact wrap" id="adres" aria-labelledby="contact-title">
+    <h2 id="contact-title">Adres ve çalışma saatleri</h2>
+    <address data-text="business.address"></address>
+    <div class="contact-facts">
+      <p id="hours" data-text="hoursText"></p>
+      <p id="shop" data-text="copy.shop"></p>
+      <p id="rating" hidden></p>
+    </div>
+    <div class="contact-links">
+      <a class="btn solid" data-maps target="_blank" rel="noopener">Yol tarifi alın</a>
+      <a class="btn line" data-tel data-text="business.phone"></a>
+      <a class="btn line" data-wa target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn line" data-insta target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <b data-text="business.name"></b>
+    <a href="panel" data-yt-action="panel">İşletme paneli</a>
+    <span data-yt-preview>Tasarım: <a href="https://yaytechstudio.com">YayTech Studio</a></span>
+  </div>
+</footer>
+
+<div class="bar" id="bar">
+  <a class="btn solid" href="#randevu">Randevu isteyin</a>
+  <a class="btn line" data-wa target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+</body>
+</html>
