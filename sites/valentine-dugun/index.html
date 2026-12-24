@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<!-- Crawlers (WhatsApp previews) do not run JS: title, description and OG tags must be filled in here, not from config.js. -->
+<title>Valentine, Beylikdüzü düğün ve kına salonu</title>
+<meta name="description" content="Beylikdüzü İstanbul Outlet Park'ta iki salon. Boş tarihleri görün, kişi sayınızı yazıp teklif isteyin.">
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#12372A">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Valentine, Beylikdüzü düğün ve kına salonu">
+<meta property="og:description" content="Beylikdüzü İstanbul Outlet Park'ta iki salon. Boş tarihleri görün, kişi sayınızı yazıp teklif isteyin.">
+<meta property="og:url" content="https://valentine-dugun.yaytechstudio.com/">
+<meta property="og:image" content="https://valentine-dugun.yaytechstudio.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500..700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js"></script>
+<!-- Before first paint: theme colours, an icon from the first letter, and a preload for the hero photo that config.js names. -->
+<script>
+  for (const [k, v] of Object.entries(SITE.theme)) document.documentElement.style.setProperty(`--${k.replace(/[A-Z]/g, c => "-" + c.toLowerCase())}`, v);
+  document.querySelector('meta[name="theme-color"]').content = SITE.theme.accent;
+  document.head.append(Object.assign(document.createElement("link"), { rel: "icon", href: SITE.images.logo || `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="5" fill="${SITE.theme.accent}"/><text x="16" y="23" font-family="Georgia,serif" font-weight="700" font-size="21" text-anchor="middle" fill="${SITE.theme.onAccent}">${SITE.business.shortName[0]}</text></svg>`)}` }));
+  for (const [href, media] of [[SITE.images.hero.mobile || SITE.images.hero.src, "(max-width: 899px)"], [SITE.images.hero.src, "(min-width: 900px)"]])
+    document.head.append(Object.assign(document.createElement("link"), { rel: "preload", as: "image", href, media, fetchPriority: "high" }));
+</script>
+<script src="/_shared/booking.js" defer></script>
+<script src="app.js" defer></script>
+<script src="/_shared/preview-badge.js" defer></script>
+<script src="/_shared/preview.js" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#tarih" id="brand"></a>
+  <nav aria-label="Bölümler">
+    <a href="#salonlar" data-nav="salonlar" data-text="copy.halls.nav"></a>
+    <a href="#masa">Masa planı</a>
+    <a href="#teklif">Teklif isteyin</a>
+    <a href="#gezi">Gelip görün</a>
+    <a href="#sorular" data-nav="sorular">Sorular</a>
+    <a href="#ulasim">Ulaşım</a>
+  </nav>
+  <a class="call js-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="call js-call" href="#"><span class="call-word">Ara</span><span class="call-num" data-text="business.phone"></span></a>
+</header>
+
+<main>
+  <section class="hero on-accent" id="tarih">
+    <figure class="hero-photo" id="hero-photo"></figure>
+    <div class="ask">
+      <h1 data-text="copy.hero.title"></h1>
+      <p class="lead" data-text="copy.hero.text"></p>
+      <div id="hero-dates"></div>
+    </div>
+  </section>
+
+  <section class="halls" id="salonlar" hidden>
+    <div class="wrap halls-head">
+      <h2 data-text="copy.halls.title"></h2>
+      <p data-text="copy.halls.text"></p>
+    </div>
+    <div id="hall-list"></div>
+  </section>
+
+  <section class="plan on-accent" id="masa">
+    <div class="wrap plan-grid">
+      <div class="plan-head">
+        <h2 data-text="copy.plan.title"></h2>
+        <p data-text="copy.plan.text"></p>
+      </div>
+      <div class="plan-room" id="plan-room"></div>
+      <div class="plan-side">
+        <div class="tabs" id="plan-halls" role="group" aria-label="Plan seçimi"></div>
+        <div id="plan-count"></div>
+        <button type="button" class="btn" id="plan-go"></button>
+        <p class="fine" data-text="copy.plan.note"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="request" id="teklif">
+    <div class="wrap request-grid">
+      <div class="request-head">
+        <h2 data-text="copy.request.title"></h2>
+        <p data-text="copy.request.text"></p>
+        <p class="fine js-samples" hidden>Önizleme: dolu görünen zamanlar örnektir.</p>
+      </div>
+      <div class="request-main" id="request"></div>
+      <div class="summary" id="summary" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="included" id="neler" hidden>
+    <figure class="included-photo" id="included-photo"></figure>
+    <div class="included-text">
+      <h2 data-text="copy.included.title"></h2>
+      <dl id="included-list"></dl>
+    </div>
+  </section>
+
+  <section class="visit" id="gezi">
+    <div class="wrap visit-grid">
+      <div class="visit-head">
+        <h2 data-text="copy.visit.title"></h2>
+        <p data-text="copy.visit.text"></p>
+        <figure class="visit-photo" id="visit-photo"></figure>
+      </div>
+      <div class="visit-main" id="visit"></div>
+    </div>
+  </section>
+
+  <section class="reviews" id="yorumlar" hidden>
+    <div class="wrap">
+      <h2>Burada düğün yapanların Google yorumları</h2>
+      <div id="review-list"></div>
+      <a class="link js-maps" href="#" target="_blank" rel="noopener" id="review-more"></a>
+    </div>
+  </section>
+
+  <section class="faq" id="sorular" hidden>
+    <div class="wrap faq-grid">
+      <div>
+        <h2>Sık sorulan sorular</h2>
+        <p id="faq-ask">Burada olmayan bir sorunuz varsa <a class="link js-wa" href="#" target="_blank" rel="noopener">WhatsApp'tan yazın</a>.</p>
+      </div>
+      <dl id="faq-list"></dl>
+    </div>
+  </section>
+
+  <section class="where on-accent" id="ulasim">
+    <div class="wrap where-grid">
+      <h2>Nasıl gelinir</h2>
+      <div class="where-main">
+        <p class="where-lead" data-text="copy.directions"></p>
+        <p data-text="business.address"></p>
+        <a class="btn js-maps" href="#" target="_blank" rel="noopener">Yol tarifi alın</a>
+      </div>
+      <dl class="where-info" id="where-info"></dl>
+    </div>
+    <footer class="wrap foot">
+      <span>© <span id="year"></span> <span data-text="business.name"></span></span>
+      <a href="panel" data-yt-action="panel">İşletme paneli</a>
+      <span data-yt-preview>Tasarım: <a href="https://yaytechstudio.com" target="_blank" rel="noopener">YayTech Studio</a></span>
+    </footer>
+  </section>
+</main>
+
+<!-- Phones: the date being asked for stays in view while the visitor reads on. -->
+<div class="mbar" id="mbar">
+  <a class="mbar-date" id="mbar-date" href="#hero-dates"></a>
+  <a class="btn" href="#teklif">Teklif isteyin</a>
+</div>
+
+</body>
+</html>
