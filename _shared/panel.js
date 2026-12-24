@@ -33,8 +33,10 @@
   const facts = r => [...r.summary, ...(r.dates ? [["Plan", r.dates.map(d => fmt(d, { day: "numeric", month: "long" })).join(", ")]] : [])];
 
   // {ad} {tarih} {bitis} {saat} {hizmet} {sonraki} {isletme} and {<summary label>}, e.g. {Araç}, are the placeholders messages may use.
+  // A weekly record is about its next date, not its first one.
+  const nextDate = r => { let day = r.date; while (r.weekly && day < today()) day = addDays(day, 7); return day; };
   const message = (key, r) => (P.messages[key]?.text || "")
-    .replace("{ad}", r.name).replace("{tarih}", long(r.date)).replace("{saat}", r.time || "").replace("{bitis}", long(r.endDate || r.date)).replace("{sonraki}", dueOf(r) ? long(dueOf(r)) : "").replace("{hizmet}", itemNames(r) || resName(r.resource)).replace("{isletme}", SITE.business.name)
+    .replace("{ad}", r.name).replace("{tarih}", long(nextDate(r))).replace("{saat}", r.time || "").replace("{bitis}", long(r.endDate || r.date)).replace("{sonraki}", dueOf(r) ? long(dueOf(r)) : "").replace("{hizmet}", itemNames(r) || resName(r.resource)).replace("{isletme}", SITE.business.name)
     .replace(/\{([^{}]+)\}/g, (_, label) => facts(r).find(([k]) => k === label)?.[1] || "")
     .replace(/ {2,}/g, " ").replace(/ ([.,])(?!\.)/g, "$1");
 
@@ -133,7 +135,7 @@
     if (!r) return "";
     const rows = [["Tarih", when(r)], itemNames(r) && [P.itemLabel || "Hizmet", itemNames(r)], resName(r.resource) && [P.resourceLabel || "Kişi", resName(r.resource)], ...facts(r), r.note && ["Not", r.note]].filter(Boolean);
     const shown = { confirm: ["ok"], remind: ["ok"], decline: ["off"] };
-    const keys = Object.keys(P.messages).filter(k => (P.messages[k].on || shown[k] || ["ok", "done"]).includes(r.status) && (!P.messages[k].resources || P.messages[k].resources.includes(r.resource)));
+    const keys = Object.keys(P.messages).filter(k => (P.messages[k].on || shown[k] || ["ok", "done"]).includes(r.status) && (!P.messages[k].resources || P.messages[k].resources.includes(r.resource)) && (!P.messages[k].items || r.items.some(i => P.messages[k].items.includes(i))));
     const recall = P.recall && isRecall(r);
     if (P.recall) keys.splice(0, keys.length, ...(recall ? [P.recall.message] : keys.filter(k => k !== P.recall.message)));
     const send = (k, main) => !YT.digits(r.phone) ? `<small>${r.sample ? "Örnek kayıt olduğu için telefon numarası yok." : "Telefon numarası girilmemiş."}</small>`

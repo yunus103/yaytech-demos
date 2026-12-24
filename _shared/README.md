@@ -32,7 +32,7 @@ panel: {
     confirm: { label: "Onay mesajı", text: "Merhaba {ad}, …" },   // after "Onayla"; decline: after "Reddet" or "İptal et" (has a default)
     remind: { label: "Hatırlatma", text: "…" },
     ready: { label: "Araç hazır", text: "…" },  // any other key shows on confirmed and completed records
-    care: { label: "Bakım kontrolü", on: ["done"], text: "…" }   // on: the statuses it shows for ("new", "ok", "done"); resources: ["gezi"] limits it to records of those resources
+    care: { label: "Bakım kontrolü", on: ["done"], text: "…" }   // on: the statuses it shows for ("new", "ok", "done"); resources: ["gezi"] or items: ["kesim"] limits it to records with those
   },
   recall: {                     // optional list at the end of "Talepler": past customers whose repeatDays or own `due` date is near (14 days) or past
     title: "Bakım zamanı gelenler", hint: "Son bakımı üzerinden 6 ay geçen müşteriler. Dokunun, mesajı gönderin.", message: "care"   // care: a key of messages, sent only from this list
