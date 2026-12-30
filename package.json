@@ -4,5 +4,8 @@
   "description": "Local scripts only; the site itself has no build step.",
   "dependencies": {
     "sharp": "^0.35.5"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.3.0"
   }
 }
