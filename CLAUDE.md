@@ -8,12 +8,12 @@ For building or changing a template, read `templates/README.md` instead; the rul
 - `sites/<slug>/`: one demo = a full copy of a template + filled `config.js` + `assets/` + `site.json`. Served at `https://<slug>.yaytechstudio.com`.
 - `_shared/`: files every demo loads by absolute path (`/_shared/preview-badge.js`), including the booking store and the owner panel (`_shared/README.md`). `templates/<t>/media/` is shared heavy media, served at `/_t/<t>/media/...`.
 - `inbox/<slug>/`: raw images from the user. Not in git.
-- `scripts/`: `new-site.mjs`, `optimize-images.mjs`, `cleanup.mjs`, `notify.mjs`. Plain Node; images need `npm install` once (sharp). `notify.mjs` (also called by `cleanup.mjs`) reports to lead-finder using `LEAD_FINDER_URL` and `DEMOS_API_TOKEN` from `.env` (not in git).
+- `scripts/`: `new-site.mjs`, `optimize-images.mjs`, `cleanup.mjs`, `notify.mjs`, `check-website.mjs`. Plain Node; images need `npm install` once (sharp). `notify.mjs` (also called by `cleanup.mjs`) reports to lead-finder using `LEAD_FINDER_URL` and `DEMOS_API_TOKEN` from `.env` (not in git).
 - Deploy: push to `main`, Vercel deploys in ~1 minute. No build step.
 
 ## Procedure
 1. **Cleanup.** `node scripts/cleanup.mjs`. Tell the user which sites were deleted (they go into this demo's commit). It also marks them deleted in lead-finder; if that fails it prints the `notify.mjs` command to run after the push.
-2. **Prepare.** Read `templates/<template>/TEMPLATE.md`. Check the slug from the prompt: lowercase `a-z 0-9 -`, ≤ 40 chars, Turkish letters transliterated, derived from the business name without filler words ("SVD Pilates Stüdyo" → `svd-pilates`). If `sites/<slug>` exists, append the district (`svd-pilates-kadikoy`).
+2. **Prepare.** Check that the business has no website: `node scripts/check-website.mjs "<phone>" "<name>" "<instagram>"`. "PHONE MATCH" means it has one: drop the lead. Read `templates/<template>/TEMPLATE.md`. Check the slug from the prompt: lowercase `a-z 0-9 -`, ≤ 40 chars, Turkish letters transliterated, derived from the business name without filler words ("SVD Pilates Stüdyo" → `svd-pilates`). If `sites/<slug>` exists, append the district (`svd-pilates-kadikoy`).
    Before copying, ask the user in one list for everything still missing: the prompt's "bana sor" line plus the `TEMPLATE.md` fields whose source is the user (e.g. formats, programs, team). Do not try to scrape Google Maps or Instagram for them.
 3. **Copy.** `node scripts/new-site.mjs <template> <slug> --lead <leadId> --name "<business name>"`.
 4. **Data.** Fill `sites/<slug>/config.js` from the prompt: name, phone, WhatsApp, address, Maps, Instagram, hours, rating. Leave unknown fields empty so their sections hide. `config.js` is public: no notes in it about reviews, complaints or what still has to be checked.
