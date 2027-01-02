@@ -67,6 +67,7 @@ const option = (name, value, label, { checked, disabled, small = "", type = "rad
     <span><b>${esc(label)}</b>${small ? `<small>${esc(small)}</small>` : ""}</span></label>`;
 
 const taught = (group, branch) => classes().some(c => (!group || c.groups.includes(group)) && (!branch || c.branch === branch));
+const singleBranch = () => SITE.branches.filter(b => taught("", b.id)).length < 2;
 function renderQuestions() {
   $("#group-opts").innerHTML = SITE.groups.filter(g => taught(g.id)).map(g => option("group", g.id, g.name, { checked: state.group === g.id })).join("");
   const branches = SITE.branches.filter(b => taught("", b.id));
@@ -81,7 +82,7 @@ function renderAnswer() {
   const which = first && fit.length > 1 ? `, ${lower(state.branch ? agesOf(first.cls) : branchOf(first.cls.branch).name)}` : "";
   const firstText = first ? `İlk boş yer ${dayMonth(first.date)} ${weekday(first.date)} ${first.time}${which}` : "Önümüzdeki haftalarda boş deneme yeri yok";
   $("#answer").innerHTML = !chosen()
-    ? `${SITE.sampleProgram ? "" : `Haftada ${classes().flatMap(lessonsOf).length} ders var. `}Yaşı ve branşı seçin, size uyan dersler öne çıksın.`
+    ? `${SITE.sampleProgram ? "" : `Haftada ${classes().flatMap(lessonsOf).length} ders var. `}${singleBranch() ? "Yaşı" : "Yaşı ve branşı"} seçin, size uyan dersler öne çıksın.`
     : `<b>${fit.length === 1 ? `${esc(className(fit[0]))}: ${esc(weekText(fit[0]))}` : `Size uyan ${fit.length} grup var`}</b> <span class="first">${esc(firstText)}</span>`;
   // On a phone the bar says it: the answer itself can lie below the first screen.
   $("#bar-answer").hidden = !chosen();
@@ -339,7 +340,7 @@ function renderBranches() {
       <div class="branch-text"><p>${esc(b.text)}</p>${b.coach ? `<p>Antrenör: ${esc(b.coach)}</p>` : ""}<p class="for">${agesAndFees(b)}</p></div>
       <button type="button" class="btn line" data-show="${esc(b.id)}" aria-label="${esc(b.name)} derslerini görün">Dersleri görün</button></li>`).join("");
   $("#price-note").hidden = classes().every(hasFee) || !YT.digits(B.whatsapp);
-  $("#price-note").innerHTML = `${classes().some(hasFee) ? "Ücreti yazmayan gruplar" : "Aylık ücretler"} için <a href="${YT.wa(B.whatsapp, "Merhaba, aylık ücretleri öğrenmek istiyorum. Branş ve yaş: ")}" target="_blank" rel="noopener">WhatsApp'tan yazın</a>.`;
+  $("#price-note").innerHTML = `${classes().some(hasFee) ? "Ücreti yazmayan gruplar" : "Aylık ücretler"} için <a href="${YT.wa(B.whatsapp, `Merhaba, aylık ücretleri öğrenmek istiyorum. ${singleBranch() ? "Yaş" : "Branş ve yaş"}: `)}" target="_blank" rel="noopener">WhatsApp'tan yazın</a>.`;
   const { kids } = SITE;
   showSection("cocuklar", kids && SITE.groups.some(g => g.child && taught(g.id, kids.branch)));
   $("#kids-go").textContent = kids ? `${branchOf(kids.branch)?.name} derslerini görün` : "";
